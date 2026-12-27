@@ -1,5 +1,5 @@
-Further updates to PlasmaAI's results on Collatz's conjecture as of Dec. 27, 2026. 
-Progress is achieved using the novel Ram Calculus theory. These results consolidates the Christoffel-word results, 
+Further updates to PlasmaAI's results on Collatz's conjecture as of Dec. 27, 2026. Earlier results were posted at https://github.com/muralisubbarao2/Collatzs-Conjecture-PlasmaAI-results-extended.
+Further progress is achieved again using the novel Ram Calculus theory. These results consolidate the Christoffel-word results, 
 rational denominator improvements, 9/8 escape model, signed-energy estimates, inverse-mass methods, and first-intersection results.
 A comprehensive technical report as well as supporting material including Lean formalization source code are provided. This work is based on the novel 
 Ram Calculus theory which is described in part on www.integralresearch.net. The results here were prepared with the assistance of OpenAI's GPT 6.3 Astra at Extra High effort level.
