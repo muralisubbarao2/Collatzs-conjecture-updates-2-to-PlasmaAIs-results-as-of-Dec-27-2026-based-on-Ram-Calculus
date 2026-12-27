@@ -1,0 +1,1232 @@
+\chapter{Inverse mass}
+\label{mass:inverse}
+
+A point of mass one moving to a fresh site at each step has average
+height at most $1/n$ in a window of length $n$. Yet the average
+still has mass one. Two consecutive windows have disjoint supports;
+their half-distance in $\ell^1$ is one. The same experiment on a
+finite cycle gives half-distance tending to zero. Report II turns
+this distinction into a measurement on the odd Collatz tree. Its
+second use here is to identify precisely which mass must be accounted
+for when the tree is cut at a finite height.
+
+\section{The source and its boundary}
+
+Write $\mathcal O$ for the positive odd integers. Throughout these
+chapters, unless a different clock is specified,
+\[
+ g(x)=\nu_2(3x+1),\qquad Sx=(3x+1)2^{-g(x)},\qquad
+ (\mathcal L f)(y)=\sum_{Sx=y}f(x).
+\]
+In particular $S1=1$. Let $h(x)=1/x$, $M_j=\mathcal L^jh$ and
+$\Delta_j=M_{j+1}-M_j$. The transfer pushes weights forward;
+evaluation at $y$ sums over its ancestors. These are not first visits:
+$5$ contributes $1/5$ to $M_j(1)$ for every $j\ge1$. Plasma's
+\code{mass_one_sided} asks for each $\epsilon>0$ for arbitrarily
+large $j$ with $\Delta_j(y)\le\epsilon$ \emph{simultaneously} for
+all odd $y>1$. Its equivalence to Collatz does not allow the date
+to depend on $y$.
+
+Set $b(x)=3x/(3x+1)$ and $\mathcal W f=\mathcal L(bf)$. Use $R_i$
+for the periodic weights called $\Pi_i$ in Report II:
+\begin{equation}\label{mass:row}
+ R_0=1,\qquad
+ R_{i+1}(y)=\sum_{\substack{g\ge1\\2^gy\equiv1\pmod3}}
+       3\,2^{-g} R_i\bigl((2^gy-1)/3\bigr).
+\end{equation}
+Every indicated parent is odd. Simplifying $b(x)/x$ gives
+$\mathcal W^ih=R_i h$. The row has period $3^i$ and mean one:
+for fixed $g$ the admissible residues modulo $3^{i+1}$ run through
+the preceding period bijectively after inversion. The coefficient
+sum at a site is $0,1$ or $2$, so $0\le R_i\le2^i$. Repetition of
+$2^g$ modulo $3^{i+1}$ reduces each sum to a rational geometric sum.
+
+Define $\beta_0=h$ and
+\begin{align*}
+ \beta_i(y)&=\mathbf1_{\{y>3^{i-1}\}}\frac{R_i(y)-R_{i-1}(y)}{y}
+ \quad(i\ge1),\\
+ \psi_i&=\mathcal L\beta_i-\beta_{i+1}-\mathbf1_{\{i=0\}}h
+ \quad(i\ge0).
+\end{align*}
+Then
+\begin{equation}\label{mass:decompose}
+ \Delta_j=\beta_{j+1}+\sum_{i=0}^j\mathcal L^{j-i}\psi_i .
+\end{equation}
+Indeed $\Delta_0=\beta_1+\psi_0$; apply $\mathcal L$ and substitute.
+These are pointwise operations: the parent sizes grow geometrically,
+$|\beta_i|\le2^i h$, and $\mathcal Lh\le(4/3)\mathcal Wh\le(8/3)h$.
+There is no subtraction of two infinite total masses.
+
+\status{The four inputs.}
+We follow the separation of hypotheses in Report II, Fb52 revision,
+Section 2.2. A component consists of paths that eventually meet,
+possibly at unequal times. Include even starts by stripping initial
+powers of two. Invariance means membership is unchanged in both
+directions along a step. Write
+$\kappa=\frac12\log(4/3)=0.1438410362\ldots$; unmarked logarithms
+are natural. The following are Plasma inputs at zero frequency,
+recorded as tier 0 in Fb52, not Lean conclusions of this route.
+\begin{enumerate}[label=(I\arabic*)]
+\item Invariant unions have natural densities among all positive
+integers, countably additive on disjoint such sets (L13778).
+Write $\rho_C$ for component density, $\rho$ for the basin of one,
+$\delta_c$ for attraction to other cycles and $\delta_e$ for escape.
+A nonrepeating trajectory leaves every finite set, so
+$\rho_{\rm bad}=1-\rho=\delta_c+\delta_e$.
+\item Every nonempty invariant set $F$ has
+$\rho_F\ge c/(2\min F)$ for an absolute $c>0$ (L14133).
+Only positivity is needed to pass from density zero to emptiness.
+\item For every $A>0$,
+$\|\psi_i\|_1\ll_A(1+i)^{-A}+(2/3)^i$
+(L14170, \code{mass_source}). Norms sum over odd sites with no
+normalizing factor. Only summability is needed for the window limit.
+\item For invariant $F$,
+$\sum_i\sum_{x\in F\cap\mathcal O}\psi_i(x)=\kappa\rho_F$
+(L14170, \code{mass_flux}, \code{mass_component}). This formula
+without a boundary correction is not asserted for arbitrary sets.
+\end{enumerate}
+
+\section{Windows and component totals}
+
+Let $P_Y$ restrict to $y\le Y$ by zero extension, $Q$ delete site
+one, and $\mathbf e_x$ denote unit mass. For $n,\ell\ge1$, $1\le
+Y\le3^n$, and $s\ge0$ integral, put
+\[
+ V_{n,\ell,Y}=P_Y\frac{M_{n+\ell}-M_n}{\ell},\qquad
+ B_s=Q\mathcal L^s V_{n,\ell,Y},\qquad
+ \mathcal R(s)=\sum_y (B_s(y))_+ ,
+\]
+where $u_+=\max(u,0)$. The Ram operator step is to difference
+in depth \emph{before} restricting targets. For the depth shift $E$,
+$E^\ell-I=(E-I)\sum_{j=0}^{\ell-1}E^j$; in contrast,
+$P_Y$ need not commute with transfer ($5\mapsto1$ crosses $Y=3$).
+For each cyclic component let $\pi_{C,n,\ell}$ be uniform on its
+$k_C$ cycle sites. For each escaping component fix a ray
+$z_{C,j}=S^jz_{C,0}$ and take the uniform measure on its indices
+$[n,n+\ell)$. Set $G_{n,\ell}=\kappa\sum_C\rho_C\pi_{C,n,\ell}$.
+
+\begin{theorem}[Report II, Theorem 3.1, Fb52 form]\label{mass:windows}
+Under (I1), (I3), (I4), if $\ell\to\infty$ and
+$Y(3/2)^{-n-\ell}\to\infty$ with $Y\le3^n$, then
+\[
+ \|V_{n,\ell,Y}-G_{n,\ell}\|_1\to0,\qquad
+ \sup_{s\ge0}\|B_s-Q\mathcal L^sG_{n,\ell}\|_1\to0 .
+\]
+\end{theorem}
+\begin{proof}
+For $j\ge n$ the boundary $\beta_{j+1}$ vanishes on the panel.
+By \eqref{mass:decompose},
+\[
+ V_{n,\ell,Y}=\sum_{i,x}\psi_i(x)K_{i,x},\qquad
+ K_{i,x}=\frac1\ell\sum_{\substack{n\le j<n+\ell\\j\ge i}}
+             P_Y\mathbf e_{S^{j-i}x}.
+\]
+The kernels have mass at most one. By (I4), replacing each by its
+component measure gives $G_{n,\ell}$. Fix a source and let $a$
+be a time at which $x$ reaches the cycle or joins the chosen ray,
+say at index $c$ in the latter case. Require
+\[
+ n\ge i+a,\qquad (3/2)^{n+\ell-1-i}(x+1)\le Y+1 .
+\]
+Then all dates are present since $Sx+1\le3(x+1)/2$. On a cycle of
+length $k$ write $r=\ell\bmod k$. Counting the $r$ sites visited
+once more than the others gives exact distance
+$2r(k-r)/(\ell k)\le k/(2\ell)$, sharpening $2k/\ell$.
+On a ray the index shift is $c-a-i$, giving distance
+$2\min(1,|c-a-i|/\ell)$. Thus a finite error bound is the sum
+of these distances times $|\psi_i(x)|$, using distance bound two
+whenever either requirement fails. Each fixed source eventually
+qualifies and its error vanishes. Apply (I3), then the contraction
+$Q\mathcal L^s$; the triangle inequality over parents proves
+contractivity independently of $s$.
+\end{proof}
+
+Write $B_{n,s}$ and $\mathcal R_n(s)$ for $\ell=n$, $Y=3^n$.
+The fixed point makes $Q\mathcal L^sQ=Q\mathcal L^s$. For any
+common shift $s=s_n$, on the union of the transported supports,
+\begin{align*}
+ \|B_{n,s}\|_1,\ \mathcal R_n(s)&\longrightarrow\kappa\rho_{\rm bad},\\
+ \tfrac12\|B_{n,s}-B_{2n,s}\|_1&\longrightarrow\kappa\delta_e,\\
+ \sum_y\min\{(B_{n,s}(y))_+,(B_{2n,s}(y))_+\}
+   &\longrightarrow\kappa\delta_c .
+\end{align*}
+Indeed the comparison cycles coincide and the ray segments are
+disjoint even after the common shift. Positive part is Lipschitz
+and $2\min(u,v)=u+v-|u-v|$. Alternatively, for $\lambda_n\downarrow0$
+and $n\lambda_n\to\infty$, $\sum_y(B_{n,s}(y)-\lambda_n)_+$
+tends to $\kappa\delta_c$: ray atoms are at most $\kappa/n$,
+and dominated convergence applies to the summable cycle masses.
+For $1<p<\infty$ the same comparison gives
+\[
+ \lim_n\|B_{n,s_n}\|_p^p=\kappa^p
+    \sum_{\substack{C\ {\rm cyclic}\\1\notin C}}\rho_C^p k_C^{1-p},
+\]
+since the ray contribution is at most $\kappa^p n^{1-p}$ and
+$\ell^1$ error bounds $\ell^p$ error. Small energy need not
+control escape.
+
+\status{Two cutoffs.}
+Plasma's revision \code{e501190a} incorporates the window argument
+as L15020, \code{mass_windows}. Fb52 stresses that a common target
+cutoff must work for the later window too. With
+$\ell=\lfloor\sqrt n\rfloor$, take adjacent starts $n,n+\ell$
+and $Y=(3/2)^{n+3\ell}$; the exponent $n+2\sqrt n$ alone leaves
+no growing margin at the second endpoint. The separate Plasma
+result L15021, \code{mass_cutoff}, truncates the \emph{ancestors}
+in both endpoint sums at $2^{n+t_n\sqrt n}$. For each full row
+including one, the resulting $\ell^1$ error tends to zero exactly
+when $t_n\to+\infty$; it is $O_A(n^{-A})$ for every $A>0$ at
+$t_n=n^{1/6}$. This additional input is not a consequence of
+restricting targets.
+
+\begin{proposition}[Fb52, Theorem 4.1 and Section 5]\label{mass:rate}
+Let $\mathcal P$ sum by component. Under the same inputs, for
+integers $0\le I\le n$, $H\ge\max(2,3^I)$ with
+$(3/2)^{n+\ell-1}(H+1)\le Y+1$, set
+\[
+ \epsilon(I,H)=\frac{2^{I+1}-1}{3\lfloor H/2\rfloor}
+                     +\sum_{i>I}\|\psi_i\|_1 .
+\]
+Then $\|\mathcal P V_{n,\ell,Y}-\kappa(\rho_C)_C\|_1\le\epsilon(I,H)$.
+Writing $\tau_1(x)=\inf\{j\ge0:S^jx=1\}$, with empty infimum
+infinite, one has
+\[
+ \kappa\rho_{\rm bad}-\epsilon(I,H)
+ \le\mathcal R(s)\le
+ \sum_{i\ge0}\sum_{\tau_1(x)>(n-i)_++s}|\psi_i(x)|.
+\]
+\end{proposition}
+\begin{proof}
+In component coordinates only the missing fraction of a kernel
+matters. It vanishes for $i\le I$, $x\le H$ and is at most one
+otherwise. For $y>H$ and $1\le i\le I$ every parent exceeds
+$3^{i-1}$, so $\mathcal W\beta_i(y)=\beta_{i+1}(y)$.
+For $i=0$ use $\mathcal Wh=h+\beta_1$ there. Thus
+$\psi_i=(\mathcal L-\mathcal W)\beta_i$ on this tail; its norm
+there is bounded by
+$\sum_{x>H/2}2^i/[x(3x+1)]\le2^i/(3\lfloor H/2\rfloor)$
+since $Sx\le2x$. Sum over dates. On the invariant set of misses,
+transport preserves the signed total, bounded above by the positive
+remainder. For the other inequality every retained point has
+already taken at least $(n-i)_++s$ steps by observation.
+\end{proof}
+
+For $Y=3^n$, $1\le\ell\le n$, use $I=\lfloor n/5\rfloor$,
+$H=\lfloor(4/3)^n\rfloor-1$. Fb52 lowers the threshold from
+$n\ge12$ to $n\ge4$: check $4\le n\le8$ directly, then advance
+by five using $(4/3)^5>3$. The error is $O_A(n^{-A})$ for every
+$A>0$, even at $\ell=1$. For $Y=(3/2)^{n+\ell}Z\le3^n$,
+$Z\ge4$, take $H=\lfloor3Z/2\rfloor-1$, $I=\lfloor\frac12\log_2 H\rfloor$.
+The spatial term is at most $8/(3\sqrt Z)$ and the error is
+$O_A((\log Z)^{-A})$. Verification through $Y$ would give
+$\kappa\rho_{\rm bad}\le\epsilon(I,H)$ by taking $s$ large on
+that finite support. The late-source constants are not explicit.
+Fast convergence by component says nothing about time to one
+\emph{within} its basin.
+
+For fixed row, $\mathcal R(s)$ decreases weakly: incoming values
+add before taking positive parts. More precisely, with
+$p=\mathcal L^s(B_0)_+$, $m=\mathcal L^s(-B_0)_+$,
+\[
+ \mathcal R(s)=\|(B_0)_+\|_1-p(1)-\sum_{y>1}\min\{p(y),m(y)\}.
+\]
+The last deduction tends uniformly to zero along the window limit,
+since the comparison row is nonnegative. Under (I2) as well,
+$\liminf_n\mathcal R_n(s_n)=0$ for any prescribed schedule is
+equivalent to Collatz. Monotonicity in $s$ is not monotonicity in $n$.
+
+\section{What a finite row can show}
+
+For odd $y>1$ every ancestor is at least three. Along a parent
+edge $x\mapsto y$, $1/x=(3\,2^{-g}/y)(1+1/(3x))$. Multiplication gives
+\[
+ R_t(y)\le yM_t(y)\le(10/9)^t R_t(y)\le(20/9)^t.
+\]
+The all-one gap word on the residue $-1\bmod 3^t$ forces
+$\sup_{y>1}yM_t(y)\ge(3/2)^t$. Signs already matter at five:
+its parents begin $3,13,53$, but three has no parent. Hence
+$M_2(5)\le(20/9)(4/9-1/3)=20/81<1/3<M_1(5)$.
+
+Fb52 closes the omitted tail without summing all its branches.
+At depth $t\ge1$ subtract the retained first-parent terms in
+\eqref{mass:row} from $R_t(y)$, leaving $D$. If the first omitted
+parent is $u$ and all larger parents are omitted, put
+$\xi=\max(3,\lceil(2/3)^{t-1}(u+1)\rceil-1)$. Every subsequent
+ancestor is at least $\xi$ by the translated growth bound. Thus
+the omitted contribution to $M_t(y)$ is between $D/y$ and
+\[
+ \frac D y\left(1+\frac1{3u}\right)
+           \left(1+\frac1{3\xi}\right)^{t-1}.
+\]
+For a multiple of three the tail is empty. Fb52's
+\code{flux_independent.py} uses parent cutoff $2^{24}$ and
+outward rounding at scale $2^{128}$. All 358 original target-depth
+comparisons through $n=5$ overlapped. Selected new enclosures
+follow; the last column gives a shift with zero upper remainder.
+\begin{center}
+\small
+\begin{tabular}{@{}rccc r@{}}
+\toprule
+$n$ & $\sum_y B_{n,0}(y)$ & $\mathcal R_n(0)$ & $\mathcal R_n(32)$ & $s$\\
+\midrule
+5 & $[-.03374431,-.03374430]$ & $[.06235730,.06235731]$ & $[.00302573,.00302574]$ &33\\
+6 & $[.01277534,.01277536]$ & $[.08479655,.08479656]$ & $[.00027256,.00027257]$ &62\\
+7 & $[.02070571,.02070572]$ & $[.09097862,.09097863]$ & $[.00019531,.00019532]$ &63\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=7$ the returning orbit of $27$ carries between $.07552004$
+and $.07552005$ of the positive mass. For $(3,6)$ the half-distance
+is in $[.10403548,.10403549]$ with zero positive overlap. The
+odd maps formed from $3x-1$ and $3x+5$ instead have positive
+overlaps in $[.03322676,.03322677]$ and $[.05813066,.05813068]$,
+respectively, with half-distances about $.101$ and $.159$.
+Both have additional cycles (for instance $5,7$ in the first and
+$19,31,49$ in the second). These are finite controls; the density
+hypotheses have not been transferred to the two maps.
+
+\status{A structural obstruction (Fb52, Section 8).}
+On all positive integers send odd sites down by two to a fixed
+one, multiples of four down by four until $4\mapsto2$, and
+$2\bmod4$ sites up by four. Give the odds and multiples of four
+weight $\kappa/2$ each per site, the rest zero. Counting parents
+gives increment $\frac\kappa2(\mathbf e_1+\mathbf e_{2+4j})$
+at date $j$. There is only a date-zero source, no subsequent
+boundary, and the flux agrees with both component densities
+$1/2$. Yet $8n-2\le3^n$ for $n\ge3$, so the entire moving segment
+survives measurement and $\mathcal R_n(s)=\kappa/2$ for every $s$.
+Contraction, summability, growth control and component flux alone
+cannot prove absorption.
+
+\status{Plasma lead 9 (Fb52, Section 9).}
+Distinguish the reported working-text test
+\[
+ Q_m=\sum_{y\in\mathcal O,\ y\le3^m}\frac{R_m(y)-1}{y},
+ \qquad D_j=\sum_{y\in\mathcal O}\frac{R_j(y)}{y(3y+1)}.
+\]
+The lead reports $Q_m=\sum_{j<m}(\kappa-D_j)+O(1)$ and
+$Q_m/m\to E$, with $E/\kappa$ the odd natural mean of
+$\prod_{i\ge0}b(S^ix)$, and $E=0$ exactly for absence of divergence.
+The product vanishes on eventually periodic paths; the odd density
+of an invariant union equals its full density by subtracting even
+lifts. Thus, conditional on the report, $0\le E\le\kappa\delta_e$.
+A cofinal constant upper bound for $Q_m$ asks more in rate than
+zero slope; neither test for divergence excludes other cycles.
+Fb52's \code{lead9_check.py} confirms
+$10^6Q_{13}\in[-1292457,-1292456]$ and
+$D_{13}\in[.14317228,.14317234]$; $Q_{14}\simeq-1.291881>Q_{13}$.
+This checks numbers, not the working-text deductions.
+
+\chapter{Positive entrances}
+\label{mass:positive}
+
+\section{From dated sources to a charge}
+
+The window method follows a signed source for a prescribed number
+of steps. To ask where weight \emph{enters} a finite tree, sum
+the dates at a fixed site first. The operation is justified locally
+even though the resulting background need not be summable. Define
+\begin{align*}
+ J(x)&=\lceil\log_3 x\rceil,\quad
+ w(x)=\frac{R_{J(x)}(x)}x,\quad
+ v(x)=\frac{R_{\max(0,J(Sx)-1)}(x)}x,\\
+ c(x)&=b(x)v(x),\quad d(x)=w(x)-c(x).
+\end{align*}
+The last admissible index of $\beta_i(x)$ is $J(x)$, so
+$\sum_i\beta_i(x)=w(x)$. Also $\sum_i|\beta_i(x)|\ll
+x^{-1+\log_3 2}$, summable over the parents of any one site.
+Since $v$ uses a common row index for all parents of $y$,
+\eqref{mass:row} gives $\mathcal Lc=w$, including at one by
+$\sum_{g\ge2,\ g\ {\rm even}}3\,2^{-g}=1$. Consequently
+\begin{equation}\label{mass:bridge}
+ \Psi:=\sum_i\psi_i=\mathcal Lw-w=\mathcal Ld .
+\end{equation}
+This identifies Report II's summed source with the image of the
+v41 charge, not necessarily with the charge at the same site.
+
+\status{Additional estimates used from v24 and v39.}
+Let $T_0$ be the shortcut, halving evens and sending odds to
+$(3x+1)/2$, without stopping at one. Use
+\begin{align*}
+ V(x)&=\max_{0\le j\le\lfloor\log_2 x\rfloor}
+     \{\log_2(T_0^jx)+j/64\},\\
+ \mathcal B&=\{x\in\mathcal O:64(V(Sx)-V(x))>-1\}.
+\end{align*}
+Here $V$ is a potential, not a window row. For each $A>0$ we
+use the earlier fine-scale and gate estimates
+\begin{align*}
+ \eta_i&=3^{-i}\sum_{y\bmod3^i}|R_i(y)-R_{i-1}(y)|
+             \ll_A(1+i)^{-A}\quad(i\ge1),\\
+ &\sum_{x\in\mathcal O}(1+\log x)^A
+       \bigl(|w(x)-v(x)|+\mathbf1_{\mathcal B}(x)w(x)\bigr)<\infty .
+\end{align*}
+The first is the periodic mixing input used in v24 from Tao's
+Proposition 1.14. Since $w,v\ll x^{-1+\log_3 2}$ and
+$d=w-v+v/(3x+1)$, $|d|$ also has all logarithmic moments.
+Now summing \eqref{mass:bridge} on an invariant union is legitimate:
+$\sum_{F\cap\mathcal O}d=\kappa\rho_F$ by (I4). Summing
+$\mathcal Lw$ and $w$ separately would lose the flux.
+
+\section{A finite law without clipping}
+
+For any finite odd domain $D$, take the weight at $y\in D$ to be
+\begin{equation}\label{mass:entrance}
+ f_D(y)=w(y)-\sum_{\substack{x\in D\\Sx=y}}c(x)
+       =\sum_{\substack{x\notin D\\Sx=y}}c(x)\ge0 .
+\end{equation}
+Compute the first expression. It includes the entire exterior
+through an exact identity, not a cutoff of signed terms. If
+$1\in D$, arbitrarily large parents $(4^j-1)/3$ of one have
+$c(x)>0$, so $M_D:=\sum_D f_D>0$.
+
+Let $H(x)$ be the first gate in $\mathcal B$ visited from $x$,
+allowing time zero, and $Gz=H(Sz)$ the next gate from a gate $z$.
+The bound $\log_2 x\le V(x)\le(129/64)\log_2 x$ follows from
+$T_0x\le2x$. Off the gates $64V$ drops by at least one, so $H$
+exists. One is an absorbing gate. Require $D$ to contain one
+and retain $Sx$ whenever $x\in D\setminus\mathcal B$. Then
+routing $f_D$ to $H$ is finite triangular substitution: process
+nongates by decreasing potential, adding each accumulator to its
+successor before clearing it. Later returns under $G$ are
+\emph{unrestricted}.
+
+\begin{proposition}[v40, boundary error]\label{mass:gate}
+Write $F$ for restriction to gates, $P=I-F$, and also use sets
+as restriction operators. Let $H_s$ push to $H$ with a factor
+$b(x)^s$ at each departure before arrival, $s\ge0$. Put
+\[
+ d_s=b^sPw-c,\quad e_s=Fw+H_s\mathcal Ld_s,\quad
+ \Gamma_{D,s}=H_s f_D,\quad O_D=\{x\in D:Sx\notin D\}.
+\]
+For $\bar D=I-D$,
+\[
+ e_s-\Gamma_{D,s}
+ =\bar D Fw+H_s\mathcal L(\bar D d_s)-H_s\mathcal L(O_D c).
+\]
+If $D$ contains every odd site through $Y$, uniformly on
+$0\le s\le s_0$ this has norm $O_{A,s_0}((1+\log Y)^{-A})$ for
+every $A>0$.
+\end{proposition}
+\begin{proof}
+One departure on nongates gives
+$H_sDw=DFw+H_s\mathcal L(b^sDPw)$. In \eqref{mass:entrance}
+only parents with internal images are subtracted, so
+$D\mathcal L(Dc)=\mathcal L(Dc)-\mathcal L(O_Dc)$. Substitution
+gives the sign of the last term. By contractivity and
+$1-b^s\le s/(3x)$, a norm bound is
+\[
+ E_D=\sum_{x\notin D}
+ \left(2(Fw)(x)+|w(x)-v(x)|+\frac{s_0w(x)+v(x)}{3x}\right)
+ +\sum_{x\in O_D}c(x).
+\]
+Each outgoing site is a gate above $Y/2$, where $c\le w+|d|$.
+Apply the moment estimates.
+\end{proof}
+
+For $X=3^N$ write $I_X=\mathcal O\cap[1,X]$. The v40 domains
+\begin{align*}
+ D_-(X)&=\{x\in\mathcal O:V(x)\le\log_2 X\},\\
+ D_+(X)&=\{x\in I_X:\text{the path through }H(x)\text{ stays in }I_X\}
+\end{align*}
+satisfy $I_{X^{64/129}}\subseteq D_-\subseteq D_+\subseteq I_X$
+by descent. Both exhaust the odd sites. Thus $e_0\ge0$, and
+summing its formula on a component union gives the sum of
+$Fw+d_0=d$ there. In particular $\sum e_0=\kappa$. For the
+probabilities $p_D=\Gamma_{D,0}/M_D$ and $\pi=e_0/\kappa$,
+\[
+ \|p_D-\pi\|_1\le (|M_D-\kappa|+E_D)/\kappa\le2E_D/\kappa .
+\]
+The error on any event is at most $E_D/\kappa$ by equality of
+the total masses. For either domain at any $N(n)\to\infty$, put
+$p_n=p_{D(3^{N(n)})}$. Then
+\begin{equation}\label{mass:delay}
+ D_n^*=p_n\{z:G^nz\ne1\}\longrightarrow\rho_{\rm bad}.
+\end{equation}
+Indeed replace $p_n$ by $\pi$ uniformly, then use decreasing
+events at the fixed law. A change of domain need not preserve
+monotonicity. Here and below cofinal smallness of a nonnegative
+sequence means that for every $\epsilon>0$ and every initial
+index there is a later value below $\epsilon$.
+
+\status{The recovery correction (v41).}
+For a set of $k\le n$ gates, let $E$ denote leaving the set
+at some time $0,\ldots,k$, $J$ staying throughout but missing one
+at $k$, and $R=E\cap\{G^nz=1\}$. A path staying for $k+1$
+observations repeats, so
+\[
+ D_n^*+p_n(R)=p_n(J)+p_n(E).
+\]
+For sets eventually containing every fixed finite set of gates,
+the three masses of $J,E,R$ tend to $\delta_c,\delta_e,0$:
+the indicators settle pointwise and the event error is uniform.
+A bounded gate orbit gives a bounded odd orbit, since only
+finitely many finite inter-gate segments occur. An exit is not
+by itself evidence of escape.
+
+\section{Removing early exits}
+
+Let $\tau_X(y)=\inf\{j\ge1:S^jy>X\}$ for $y\in I_X$. Write
+$W_X$ for starts reaching one without exit, including one, and
+$f_X=f_{I_X}$. The interval itself need not be closed on nongates.
+For any test $\phi$ zero outside $D$, exchange the finite sums:
+\begin{equation}\label{mass:pair}
+ \sum_D f_D\phi=\sum_{x\in D}
+       \bigl[w(x)\phi(x)-c(x)\phi(Sx)\bigr].
+\end{equation}
+For $x\in I_X$, $x\in W_X$ exactly when $Sx\in W_X$. Since
+$W_X\subseteq D_+(X)$, either $D=I_X$ or $D=D_+(X)$ gives
+\[
+ B_X:=\sum_{W_X}f_D=\sum_{W_X}d
+     =\sum_{x>X,\ Sx\in W_X}c(x)
+       \longrightarrow\kappa\rho .
+\]
+Indeed $W_X$ increases to the basin of one and $d$ is absolutely
+summable. The charge itself is not monotone: $W_9=\{1,3,5\}$,
+$w(5)=4/35$, $c(5)=3/16$, $d(3)=0$, so
+$B_9=99/560<B_3=1/4$. On the schedule
+$N(n)=\lceil\log_3(n+1)\rceil$, at $n=X-1$ one has
+$M_{D_+}D_n^*+B_X\le M_{D_+}$: resolved paths have at most
+$(X-1)/2$ distinct odd sites before one. Equality would ignore
+possible recovery outside the box. In particular a cofinal bound
+$B_X\ge\kappa-o(1)$ suffices for cofinal smallness in
+\eqref{mass:delay} since $M_{D_+}\to\kappa$. The limit of $B_X$
+gives the converse.
+
+Use $T=\log_2 X$, $L=\lfloor T/8\rfloor$, $K=\lfloor4T\rfloor$.
+Define the unnormalized survivors and two residuals by
+\[
+ U_{X,h}=\sum_{\tau_X(y)>h,\ y\in I_X}f_X(y),\qquad
+ \mathcal E_X=U_{X,L}-B_X,\qquad \mathcal S_X=U_{X,K}-B_X.
+\]
+Both are nonnegative. In the remainder of the argument
+$\varepsilon_N$ denotes a nonnegative error bound, allowed to
+change at each occurrence, of order $O_A(T^{-A})$ for every
+fixed $A>0$ as $N\to\infty$. Constants are not effective here.
+
+\begin{theorem}[v41 short window; v42 extension]\label{mass:long}
+Let $\alpha=2-\log_2 3$, $r=\log_2(3/2)$ and
+$c_*=1/\alpha+1/r=4.118932\ldots$. Under the mixing and moment
+inputs, $|U_{X,L}-\kappa|\le\varepsilon_N$ and, uniformly for
+integral $L\le h\le c_*T-C\sqrt T\log T$ with sufficiently
+large absolute $C$,
+\[
+ 0\le U_{X,L}-U_{X,h}\le\varepsilon_N .
+\]
+In particular $\mathcal E_X,\mathcal S_X\to\kappa\rho_{\rm bad}$
+using the component identity. No endpoint estimate at $c_*T$
+is asserted.
+\end{theorem}
+
+\begin{proof}
+\emph{Entrance comparison.}
+An exterior parent contributes $3\,2^{-g}R_{j(y)}((2^gy-1)/3)/y$
+with $j(y)=\max(0,J(y)-1)$, $g\ge2$ and
+$(3X+1)2^{-g}<y\le X$ on its admissible class. Truncating at
+$g\le G_0$ and at row $\min(j(y),k)$ costs, on any target subset,
+at most
+\[
+ 3(G_0+2)2^{-G_0}+\tfrac92\sum_{i>k}\eta_i .
+\]
+Indeed at fixed $g$ there are at most $g$ ternary shells including
+the singleton one. In $3^{a-1}<y\le3^a$, $a\ge2$, the odd
+admissible sites advance by six, the parents by $2^{g+1}$.
+Their at most $3^{a-2}$ terms fit in full periods of total length
+at most $3^{a-1}$ for each row $i\le a-1$. Division by $y$
+therefore costs at most one for a mean-one row and $\eta_i$ for
+a row difference. The smallest shells use $R_0$. Telescope and
+use $\sum_{g\ge2}g2^{-g}=3/2$.
+
+Take $G_0=k=\lfloor T/40\rfloor$, $q=\lfloor T/2\rfloor$;
+retained $y$ eventually have $j(y)\ge k$. For a word of gaps
+$a_1,\ldots,a_L$ write $H_j=\sum_{i=1}^j a_i$, $H_0=0$,
+$Z_j=j\log3-H_j\log2$, $Z_j^*=\max_{0\le i\le j}Z_i$,
+$M=Z_L^*$.
+Prescribing each successive gap fixes that many new bits by
+invertibility of three; the word uses one odd class modulo
+$2^{H_L+1}$. Iteration gives
+\begin{equation}\label{mass:affine}
+ S^jy=e^{Z_j}\left(y+\sum_{i=1}^j2^{H_{i-1}}3^{-i}\right).
+\end{equation}
+For $H_L\le q$ the survival endpoint lies between $Xe^{-M}-2^q$
+and $Xe^{-M}$. The joint period of the class and the admissible
+ternary factor is $2^{H_L+1}3^{k+1}$, of total weight $3^k$ by
+coprimality. Summation by parts against $1/y$ gives its mean
+$1/(6\cdot2^{H_L})$ times the positive log interval length,
+with error $O(3^k2^g/X)$ per word before the exterior coefficient.
+There are at most $2^q$ words. Replacing the endpoints by
+$3X2^{-g},Xe^{-M}$ costs $O(2^{g+q}/X)$ in the means after
+summing word probabilities. Total discrepancy is
+$O(G_0\,3^k2^q/X)$.
+
+Under independent comparison gaps of law $2^{-a}$, $a\ge1$,
+the complementary classes modulo $2^{q+1}$ have odd fraction
+$\Pr(H_L>q)\le2^{-q/2}(\sqrt2-1)^{-L}=O(X^{-.09})$
+by an exponential moment. Covering these classes by the same
+joint period incurs the same aggregate discrepancy. Extending
+the geometric tail back, with $U=g\log2-\log3$ from a fresh
+independent gap, gives
+\[
+ U_{X,L}=\tfrac12\mathbb E(U-M)_++O_A(T^{-A}).
+\]
+Prepending $-U$ gives maximum $(M-U)_+$ in law at length $L+1$.
+Using $x_+=x+(-x)_+$ and $\mathbb E U=2\kappa$, reflection gives
+\[
+ \tfrac12\mathbb E(U-M)_+
+ =\kappa+\tfrac12\mathbb E(Z_{L+1}^*-Z_L^*).
+\]
+On a common walk the difference is at most $(Z_{L+1})_+$, so
+the excess is at most $[\sqrt3/(2^{3/2}-1)]^{L+1}$ by
+$x_+\le2e^{x/2}$. This proves the first estimate.
+
+\emph{Transport of exceptional sets.}
+For $A_0\subset I_X$ and marks $0\le b_0\le1$, define
+$v_0=0$, $v_{j+1}=\mathbf1_{A_0}(b_0+v_j\circ S)$.
+This counts marks before departure; $v_j\le v_{j+1}\le j+1$.
+In \eqref{mass:pair} with $\phi=v_H$, terms outside $A_0$ are
+nonpositive and inside $v_H(x)\le b_0(x)+v_H(Sx)$. Hence
+\begin{equation}\label{mass:visits}
+ \sum_{I_X}f_Xv_H\le\sum_{A_0}wb_0+H\sum_{A_0}|d|.
+\end{equation}
+Only the defect is multiplied by time. For indicator marks this
+bounds all incoming mass seeing even one mark.
+
+Take $Y=2^{\sqrt T}$, $A_0=I_X\setminus I_Y$, $H=\lceil10T\rceil$.
+Here $H$ is a visit horizon. In the binary shell
+$m=\lfloor\log_2 x\rfloor$, use local length
+$l=\lfloor m/8\rfloor$ and bit budget $q=\lfloor m/2\rfloor$.
+Mark $x$ if its actual gap totals satisfy $H_l>q$ or
+$\max_{j\le l}|H_j-2j|>\sqrt m\log T$. This is a residue test
+modulo $2^{q+1}$, stopping at budget exhaustion. For a comparison
+gap $a$, $\log\mathbb E e^{t(a-2)}=\log(e^{-t}/(2-e^t))=O(t^2)$
+near zero. Use both signs of $t=c\log T/\sqrt m$ for small $c$,
+then sum over prefixes; $q-2l>\sqrt m\log T$ eventually.
+The marked odd fraction is $\ll m e^{-c'(\log T)^2}$ for $c'>0$.
+
+Replace the variable row in $w$ by $R_{\lfloor m/40\rfloor}$.
+The shell cost on any subset is at most $7\sum_{i>\lfloor m/40\rfloor}\eta_i$:
+a full-period cover has length $\le2^m+3^i\le7\cdot2^m$
+for each relevant difference. The joint period is
+$2^{q+1}3^{\lfloor m/40\rfloor}=o(2^m)$, so the remaining
+marked weight is bounded by a constant times the marked fraction.
+Sum over $O(T)$ shells with $m\ge\sqrt T-1$ and use the moments
+in \eqref{mass:visits}. Starts below $X2^{-\sqrt T}$ cost at
+most $3\sum_{g>\sqrt T}g2^{-g}$ by the exterior estimate.
+All exclusions together cost at most $\varepsilon_N$.
+
+\emph{Descent and return.}
+Until first departure from $A_0$ or time $H$, start a fresh block
+at the end of each complete block. In any prefix $j\le l$ of an
+unmarked block, the offset in \eqref{mass:affine} is below $2^q$;
+thus the binary log change differs from $-\alpha j$ by at most
+$1+\sqrt m\log T$. A full block reduces starting log height by
+at least the fraction $\alpha/20$ for large $T$. The square roots
+of successive log heights therefore sum to $O(\sqrt T)$. Including
+the final partial block and its endpoint gives
+\[
+ \log_2 S^jy=T-\alpha j+O(\sqrt T\log T)
+\]
+through the stop. For a survivor at $L$ this excludes an upper
+exit after $L$ before inner entry, and staying until $H$ would
+give negative log height. Inner entry occurs at
+$T/\alpha+O(\sqrt T\log T)$. From there an exit requires more
+than $(T-\sqrt T-1)/r$ additional steps since
+$Sx+1\le(3/2)(x+1)$. This proves the uniform claim.
+\end{proof}
+
+\status{The short residual cannot be identically zero.}
+For $N\ge5$, v42 gives
+$\mathcal E_X\ge3^{-L}(3/16)^{N-1}/1152>0$.
+Indeed choose integers
+\[
+ \frac{X+1}{18\cdot3^L}<k\le\frac{X+1}{12\cdot3^L},
+ \qquad y=2^{L+2}3k-1 .
+\]
+Then $S^jy+1=2^{L+2-j}3^{j+1}k$ through $L+1$, so exit occurs
+exactly then. For a unit modulo three, $R_i\ge(3/16)^i$ by
+induction: among four successive gaps two are valid, and their
+parents cannot both be multiples of three since the two powers
+differ by a factor four modulo nine. Use gaps one through four
+for induction. Starting instead with the least $g$ with
+$2^gy>3X+1$, the next four choices including $g$ give an exterior
+unit parent contributing at least $(3/16)^{N-1}/[16(X+1)]$.
+The interval for $k$ has length $(X+1)/(36\cdot3^L)\ge2$,
+so contains at least half its length in integers. This decreasing
+lower bound does not obstruct a zero limit.
+
+\section{Where the residual can go}
+
+Write $C_X^\infty=\{y\in I_X:\tau_X(y)=\infty\}$ and
+$J_X^\infty=\sum_{C_X^\infty}f_X=\sum_{C_X^\infty}d$ by
+\eqref{mass:pair}. These sets increase to the bounded orbits.
+Absolute summability and Theorem~\ref{mass:long} give the split
+\[
+ \mathcal S_X=(U_{X,K}-J_X^\infty)+(J_X^\infty-B_X),
+ \qquad
+ \begin{cases}
+ U_{X,K}-J_X^\infty\to\kappa\delta_e,\\
+ J_X^\infty-B_X\to\kappa\delta_c .
+ \end{cases}
+\]
+The first term includes late exits that recover; the second includes
+the entire internal basin of each additional cycle.
+
+There is also a smaller input set (v42). For $1\in D\subseteq I_X$
+let $\lambda(z)$ be incoming mass first hitting $D$ at $z$ before
+exit. Extend a payoff $a:D\to[-1,1]$ by its first-entry value
+$\phi$, zero on failure and off $I_X$. Subtracting the two
+pairings and using $\phi=\phi\circ S$ on $I_X\setminus D$ gives
+\[
+ \sum_D(\lambda-f_D)a
+ =\sum_{I_X\setminus D}d\phi-\sum_{x\in D,\ Sx\notin D}c(x)\phi(Sx).
+\]
+Take signs to bound $\|\lambda-f_D\|_1$ by
+$\sum_{I_X\setminus D}|d|+\sum_{O_D}c$. For $D=D_-(2^{\sqrt T})$
+this and $|M_D-\kappa|$ are at most $\varepsilon_N$ by the gate
+tails. Since $B_X=\sum_{D\cap W_X}\lambda$, it follows that
+\[
+ \left|\mathcal E_X-\sum_{D\setminus W_X} f_D\right|
+ \le |U_{X,L}-M_D|+\|\lambda-f_D\|_1\le\varepsilon_N .
+\]
+There are at most $2^{\sqrt T}$ inputs, but the ceiling for their
+subsequent paths is still $X$, not $2^{\sqrt T}$.
+
+\status{Finite checks and formal scope.}
+At $N=11$ the v40 totals on $D_-,D_+$ were $.154889,.163237$,
+with unnormalized vector distance about $.022747$. Thus at least
+one error is about $.01137$ or larger, despite positivity.
+\code{Boundary-v40-Results.txt} also records the independent
+depth-four exterior reconstruction: after the last possible
+internal parent, repeat one block of $2\cdot3^{j(y)}$ gaps and
+sum geometrically. In v41, \code{Delay-v41-Results.txt} gives zero
+scheduled delay for both rules through $n=531440$. At $X=27$ the
+gate $27$ needs eleven returns but has zero weight, explaining
+dates nine and ten. At $X=531441$ about $2.44\%$ of the larger
+domain's entrance weight visits a gate above $X$ and returns.
+The raw masses from \code{Residual-v42-Results.txt} at that box
+are $U_{X,2}\simeq.185491039$, $B_X\simeq.144972130$ and
+$\mathcal E_X\simeq.040518909$, yet $U_{X,76}=B_X$ by set
+equality. The walk comparison gives $.185534110$ at two steps.
+These are different observations, not competing estimates of
+one finite probability.
+
+Report II and v40 give paper arguments. In
+\code{RamCollatzDelayV41.lean}, \code{Delay.moving_limit},
+\code{Delay.cofinal_iff} and \code{Delay.balance} separate
+tracking of laws, visibility and recovery; \code{Delay.charge_identity}
+and \code{Delay.residual_to_delay} check the finite and scalar
+transfers. In \code{RamCollatzResidualV42.lean},
+\code{Residual.pairing}, \code{Residual.occupation},
+\code{Residual.transfer}, \code{Residual.time_barrier} and
+\code{Residual.exit_after_cut} cover the corresponding identities,
+inequality and rising construction. They do not supply mixing,
+the weighted walk approximation or a rate for absorption.
+
+\chapter{The first unresolved start}
+\label{mass:minimum}
+
+\section{One class instead of the sum}
+
+At what resolution can the missing mass be detected? Classify an
+exiting path by its \emph{last odd site inside} $I_X$, a nonexiting
+path by its eventual cycle up to rotation. The class of one is
+$W_X$. Every internal edge preserves the label. For classes $C_j$
+define
+\begin{align*}
+ q_j&=\sum_{C_j}d,\qquad
+ p_j^{(h)}=\sum_{x\in C_j,\ \tau_X(x)>h} f_X(x),\\
+ m_X^{(h)}&=\max_{C_j\ne W_X}p_j^{(h)},\quad m_X=m_X^{(0)}
+\end{align*}
+with empty maximum zero. By \eqref{mass:pair},
+$p_j^{(0)}=q_j+c(z_j)$ for an exit at $z_j$ and $p_j^{(0)}=q_j$
+otherwise. Since $z_j>(2X-1)/3$ and $J(Sz_j)\le N+1$,
+$c(z_j)=O((2/3)^N)$ uniformly. This is a per-class error only.
+
+\begin{lemma}[v43, simultaneous comparison]\label{mass:layers}
+Including $W_X$, $\sum_j|p_j^{(K)}-q_j|\le\varepsilon_N$.
+\end{lemma}
+\begin{proof}
+In an exit class let $a_i,b_i$ be the sums of $w,c$ on layer
+$\tau_X=i+1$. Its incoming mass is $a_i-b_{i+1}$. Subtracting
+the first $L$ layers gives
+$p_j^{(L)}-q_j=b_L-\sum_{i<L}(a_i-b_i)=u_j-v_j$.
+Take both terms zero for nonexiting classes. The early layers
+lie above $\sqrt X$ for large $X$ by the translated growth bound,
+so $\sum_j|v_j|\le\varepsilon_N$. Since $u_j\ge0$,
+\[
+ \sum_j|p_j^{(L)}-q_j|
+ \le U_{X,L}-\sum_{I_X}d+2\sum_j|v_j|\le\varepsilon_N .
+\]
+The additional cost is exactly $U_{X,L}-U_{X,K}$ by monotonicity.
+\end{proof}
+
+It follows that both maxima tend to
+\[
+ M_*=\max\bigl(\{0\}\cup\{\kappa\rho_C:C\text{ misses one}\}\bigr).
+\]
+Indeed, truncate $|d|$ outside a finite set to cost below $\epsilon$.
+On that set the finite partition eventually agrees with genuine
+meeting and resolution: each required meeting or hit has a finite
+prefix with finite peak, and a common label already implies meeting.
+Classes disjoint from the set have charge at most $\epsilon$ in
+absolute value; those meeting it approximate their true component
+charges within $2\epsilon$. A positive supremum is attained by
+summability; include a representative for the lower bound.
+This proves the v42 maximum theorem using v43's stronger comparison.
+It does not follow from a general bound of a sum by its maximum.
+
+For the two-draw test $Q_X^{\rm pair}=\sum_{C_j\ne W_X}(p_j^{(K)})^2$,
+\[
+ (m_X^{(K)})^2\le Q_X^{\rm pair}\le m_X^{(K)}\mathcal S_X,\qquad
+ Q_X^{\rm pair}\longrightarrow\kappa^2\sum_{C\ {\rm bad}}\rho_C^2 .
+\]
+Keep representatives of finitely many bad components carrying all
+but $\epsilon$ of the limiting total. Their individual masses
+converge as above; the remaining sum of squares has limsup at most
+$\epsilon^2$. For a probability of collision under two independent
+raw draws divide by $U_{X,0}^2$.
+
+\section{The cost of a small unresolved unit}
+
+Let $\mathcal U=\{x\in\mathcal O:3\nmid x\}$ and, for $X=3^N$,
+$N\ge3$, define
+\[
+ a_X=\min\{x\in\mathcal U\cap I_X:x\notin W_X\},\qquad A_N=a_{3^N}.
+\]
+One of $X-2,X-4$ is three modulo four and is an eligible immediate
+exit. Hence the minimum exists. We derive the v43 bounds for a
+class which can change with $N$; the fixed-component limit alone
+does not give them.
+
+\begin{lemma}[v43, two observation times]\label{mass:clock}
+Put $B=T/1024$, $D=2^B$, $k=\lfloor B/32\rfloor$,
+$U=\mathcal O\cap[2^{B/2},2^{3B}]$, $a(x)=\mathbf1_{\{x\le D\}}$.
+Uniformly for any union $C$ of finite classes, with $q(C)=\sum_C d$,
+\[
+ q(C)=\frac1k\sum_{u\in U\cap C}
+          \frac{a(S^{2k}u)-a(S^ku)}{u}+O_A(T^{-A})
+\]
+for every $A>0$ and sufficiently large $N$.
+\end{lemma}
+\begin{proof}
+Truncate the charge at $D$, then use \eqref{mass:pair} on
+$\mathbf1_C a$. An edge ending below $D$ preserves membership.
+For $Y\ge D$, all parents above $Y$ entering below $D$ cost
+$O(D^{1+\log_3 2}/Y)$: at each $y\le D$ bound the row by
+$2^{\lceil\log_3D\rceil}$ and sum $2^{-g}$ for $2^gy>3Y+1$.
+Use $Y=X$ for exterior parents and $Y=D^2$ for distant crossings.
+No crossing starts at $x\le D/2$. Replacing $c$ by $w$ now costs
+only the defect tail. Thus, up to $\varepsilon_N$, the charge is
+\[
+ \sum_{\substack{D/2<x\le D^2\\x\in C}}
+       \frac{R_{J(x)}(x)}x\,[a(Sx)-a(x)] .
+\]
+
+For each $k\le i<2k$, replace the row by $R_i$ at cost
+$O(B\sum_{j>i}\eta_j)$ by the shell estimate in
+Theorem~\ref{mass:long}. Unfold the inverse recursion. A word
+ending at $x=S^iu$ with total gap $H_i$ contributes
+\[
+ 3^i2^{-H_i}/x=1/(u+\omega_i),\qquad
+ \omega_i=\sum_{j=1}^i2^{H_{j-1}}3^{-j}.
+\]
+Each word selects one terminal class modulo $3^i$ by successive
+inversion, so the row mean from $H_i>4i$ is the geometric-law
+tail $O(e^{-c i})$ for some $c>0$. Full periods bound its cost
+even on selected sites by $O(Be^{-c i})$. Otherwise $\omega_i\le2^{4i}$,
+$u+1\ge(x+1)(2/3)^i$, $u\le2^{4i}x$, whence $u\in U$.
+All paths from $U$ through $2k$ remain inside $X$ even by
+doubling, so labels agree. Replacing the reciprocal by $1/u$
+costs $O(2^{4i-B/2})$ since each $u$ has only one forward word.
+
+Conversely on $U$, except for harmonic weight $O(Be^{-c'i})$,
+$H_{i+1}\le4i$: cover by binary periods $2^{4i+1}$ and use the
+geometric moment bound. Any crossing then has $D/2<S^iu\le D^2$,
+since for a downward crossing $3S^iu+1\le2^{4i}D$.
+This completes the range. Average the $k$ formulas; on each
+individual path the consecutive differences telescope.
+\end{proof}
+
+\status{Lower bound: Plasma L13795 as used in v43.}
+Write $h=\alpha k$. Off harmonic mass $O(Be^{-c k})$ in $U$,
+$\log_2 S^ju$ differs from $\log_2 u-\alpha j$ by at most $h/8$
+at $j=k,2k$. Indeed require $H_{2k}\le8k$ and
+$|H_j-2j|\le h/16$ at both dates. The failed fraction is
+exponentially small by the same moment estimate, the binary period
+$2^{8k+1}$ fits below $2^{B/2}$, and the log correction in
+\eqref{mass:affine} is at most $\log_2(1+2^{8k-B/2})$.
+Thus the bracket in Lemma~\ref{mass:clock} is nonnegative and
+equals one throughout the good part of
+\[
+ B+5h/4\le\log_2 u\le B+7h/4 .
+\]
+
+Use the following first-visit input at ternary precision zero.
+For $z\in\mathcal U$, $H_*=3750000000$ and
+$\log_2(Y/z)\ge H_*+2^{27}$, at least $Y/(2^{H_*}z)$ odd
+$u\in(Y/4,Y)$ first visit $z$ within $\log_2(u/z)/\alpha$ odd
+steps. For $z\le2^{B/2}$ pack at least $h/8$ disjoint such
+intervals into the displayed band for sufficiently large $N$.
+The paths stay inside $X$ since $3B+3B/\alpha<T$ even with
+doubling. All visitors therefore have the label of $z$.
+Each interval contributes at least $2^{-H_*}/z$ in reciprocal
+weight. Subtract the exceptional set once and divide by $k$:
+\[
+ q(C(z))\ge c_0/z-\varepsilon_N,\qquad
+ c_0=(\alpha/8)2^{-H_*},
+\]
+where $C(z)$ denotes the finite class. For larger $z$ absorb
+$c_0/z$ in the error since $q(C(z))\ge-O((2/3)^N)$.
+Incomparable targets in one class, none visiting another before
+exit, give disjoint visitor sets and permit summing their reciprocal
+bounds. Targets on a common forward branch need not.
+
+\status{Upper bound: the finite input from L13778.}
+Let $P(u)$ be the state at the first minimum of $2^{j/128}T_0^ju$,
+$j\ge0$. It is odd (halving decreases the product), occurs by
+$128\log_2 u$, and is a head, meaning $P(P(u))=P(u)$, by
+comparison of the suffix. For $u\in U$ the whole prefix stays
+below $X$ since $129\cdot3B<T$. Thus $P(u)$ has the same label
+as $u$. The additional estimate taken by v43 from the proof of
+L13778, not just its limiting law, is
+\[
+ \sum_{\substack{u\in\mathcal O,\ u\le2^s\\P(u)=z}}\frac1u
+       \le C_1(s+1)/z
+ \quad(s\ge1\text{ integral},\ z\in\mathcal U).
+\]
+For a nonunit head only $u=z$ is possible on odd starts.
+Drop the negative part of the bracket, group by head and take
+$s=\lceil3B\rceil$. Division by $k$ cancels the order of $s+1$.
+
+To bound the resulting head sum, in $[2^m,2^{m+1})$ let $b'$ count
+odd steps in the first $m$ shortcuts from a head $z$. Then
+\[
+ z2^{-m/128}\le T_0^mz\le3^{b'}2^{-m}z+(3/2)^m-1 .
+\]
+The affine correction is exponentially small relative to the left
+side, so $b'\ge\sigma m-O(1)$, $\sigma=127/(128\log_2 3)>1/2$.
+Each length-$m$ parity word occurs once: the two lifts differing
+by $2^j$ agree for $j$ steps, then differ by $3^b$ where $b$
+counts the odd steps of that prefix. They therefore take opposite
+next bits. Hence there are $O(2^{mH_2(\sigma)})$ candidates, since
+each qualifying word has Bernoulli-$\sigma$ probability at least
+a constant times $2^{-mH_2(\sigma)}$. Here
+$H_2(t)=-t\log_2t-(1-t)\log_2(1-t)$.
+Summing reciprocals above $a$ costs $O(a^{-\delta})$ with
+$\delta=1-H_2(\sigma)=0.04630649\ldots$.
+Nonunit heads from $U$ are at least $2^{B/2}$, so contribute
+only $\varepsilon_N$. By Lemma~\ref{mass:layers}, the \emph{total}
+late mass of any union without units through $a$ is at most
+$C_2 a^{-\delta}+\varepsilon_N$. For raw mass this argument
+works for a single class, not arbitrary unions.
+
+Applying the lower bound at $A_N$ and the upper bound with
+$a=A_N-1$ yields, for $m=m_X$ or $m_X^{(K)}$,
+\begin{equation}\label{mass:sandwich}
+ c_0/A_N-\varepsilon_N\le m\le C_3 A_N^{-\delta}+\varepsilon_N .
+\end{equation}
+For qualitative decay the upper input is dispensable. If every
+unit through $a$ is resolved, then $w=0$ at all remaining
+unresolved sites through $a$, so
+$m_X^{(K)}\le m_X\le\sum_{x>a}d(x)_++O((2/3)^N)$.
+Neither the enormous first-visit threshold nor the asymptotic
+error permits numerical decoding of a prefix in the tested boxes.
+
+\status{A separate distributional check.}
+Under the L13778 harmonic shell law used in v43, the head law
+on all starts in shell $m$ has total variation error $O(m^{-1/6})$
+from a fixed law $\pi_{\rm head}$. Since $P(2u)=P(u)$, subtract
+half the preceding shell to obtain odd mass
+$\frac12\log2\,\pi_{\rm head}(C)+O(m^{-1/6})$ for any head set
+$C$. In Lemma~\ref{mass:clock} the bracket can be replaced by
+$\mathbf1_{\{B+h<\log_2u\le B+2h\}}$ at cost
+$O(k^{-1/2}\log k)$ after division: use gap deviations
+$\sqrt k\log k$, leaving two edge bands of that order in log
+width before division. Summing $h+O(1)$ shells yields
+$q(C)=\kappa\pi_{\rm head}(C)+O(T^{-1/6})$ uniformly on unions.
+Taking positive and negative deviations separately gives
+$\sum_j|p_j^{(K)}-\kappa\pi_{\rm head}(C_j)|=O(T^{-1/6})$.
+This compares finite labels to heads, with a weaker error than
+\eqref{mass:sandwich}.
+
+\section{Peak records}
+
+For a unit $x$ let $H(x)$ now denote its largest odd site through
+the first hit of one, assigned infinity for \emph{any} failure
+to hit, including a bounded cycle. Define $P_*(b)$ to be the
+maximum of these peaks for units through $b$, zero if none.
+Since smaller successes persist,
+\[
+ A_N>b\ \Longleftrightarrow\ P_*(b)\le3^N,\qquad
+ A_M>A_N\ \Longleftrightarrow\ H(A_N)\le3^M\quad(M\ge N\ge3).
+\]
+For example $7,11,17,13,5,1$ fails at nine and succeeds at
+seventeen. The four-box plateau $A_4=\cdots=A_7=31$ ends because
+$H(31)=3077$ lies between $3^7$ and $3^8$.
+
+\begin{theorem}[v44, without analytic hypotheses]\label{mass:iff}
+Collatz is equivalent to $\sup_{N\ge3}A_N=\infty$, equivalently
+$A_N\to\infty$. Otherwise $A_N$ eventually equals the least
+eligible start never hitting one.
+\end{theorem}
+\begin{proof}
+Unboundedness clears every fixed prefix by the record identity.
+Conversely finitely many successful paths have a finite common
+peak. Every positive start reaches an odd site by halving and
+then an odd unit by one application of $S$. If $a$ is the least
+failing unit, every $3^N\ge\max(a,P_*(a-1))$ has $A_N=a$.
+\end{proof}
+
+Thus under the respective inputs the common limit tests are
+\begin{align*}
+ \liminf_n\mathcal R_n(s_n)=0
+ &\ \Longleftrightarrow\ \liminf_n D_n^*=0
+ \ \Longleftrightarrow\ \liminf_N\mathcal E_{3^N}=0\\
+ &\ \Longleftrightarrow\ \liminf_N m_{3^N}=0
+ \ \Longleftrightarrow\ A_N\to\infty .
+\end{align*}
+The first and third masses tend to $\kappa\rho_{\rm bad}$,
+the second to $\rho_{\rm bad}$, the fourth to $M_*$. Only the
+last condition's equivalence to Collatz is needed for the rest.
+
+\section{Two clocks and their limits}
+
+An eligible $a>1$ is cleared by induction if $S^ja=S^tv$ for
+some eligible $v<a$ and $j,t\ge0$: the smaller start's future
+is known. Universal existence of such meetings is equivalent to
+Collatz by strong induction and the converse choice $v=1$.
+For instance $103$ goes to $155,233,175$ before any drop,
+but $91\mapsto137\mapsto103$. The competitor can do useful work
+even at left time zero.
+
+For the actual minimum $A_N$, such a meeting is impossible
+through any prefix remaining inside $3^N$, with \emph{no} bound
+on $t$; otherwise append the resolved suffix of $v$. One has
+\[
+ A_N\le3\cdot2^N-1,\qquad
+ S^jA_N+1\le\tfrac89\,3^N\quad(0\le j\le N-3).
+\]
+Indeed the proposed upper witness has translates by one equal
+to $3^{j+1}2^{N-j}$ through $j=N-1$, by successive single
+divisions, ending above the ceiling. The second bound follows
+from translated growth. Thus no eventual lower power bound for
+$a_X$ can have exponent above $\log_3 2$. For even $N$ the
+eligible witness $2^{N+1}-1$ gives the same safety factor
+through $N-2$.
+
+A minimum must be $3\bmod4$ or it drops immediately. If it is
+$2\bmod3$, the smaller parent $(2a-1)/3$ must be ineligible.
+This leaves $a\bmod9\in\{1,4,5,7\}$. Further, for
+$a\bmod27\in\{13,22\}$,
+\[
+ v=(8a-5)/9\ \mapsto\ (4a-1)/3\ \mapsto\ a
+\]
+starts at a smaller odd unit, excluding two more of the twelve
+previously allowed classes modulo $108$. The earlier path is
+already resolved if $a=A_N$. No independent ceiling assumption
+on its intermediate site is needed.
+
+\begin{proposition}[v44, bounded search obstruction]\label{mass:block}
+For nonnegative budgets $F,B$ suppose
+$2^{F+1}\mid a+1$ and $a\equiv1\pmod{3^B}$.
+No smaller positive odd $v$ can meet $a$ with $0\le j\le F$
+and $0\le t\le j+B$.
+\end{proposition}
+\begin{proof}
+On a path $x=x_0,\ldots,x_n=y$ write
+$2q_i x_{i+1}=3x_i+1$, $p_i=\prod_{l<i}q_l$, $p=p_n$.
+Translating by one and telescoping gives
+\begin{equation}\label{mass:path}
+ \frac{2^np}{3^n}(y+1)-(x+1)
+ =\sum_{i=0}^{n-1}(2/3)^{i+1}(p_{i+1}-p_i)
+ \in[0,2(p-1)/3].
+\end{equation}
+Also $y>3^nr$ implies $x>2^npr$ for integral $r\ge0$.
+Indeed prepend $2qz=3x+1$ to a length-$n$ path ending above
+$3^{n+1}r$. Induction gives $z\ge2^np(3r)+1$, which forces
+the strict bound for $x$.
+
+Now $2^j(S^ja+1)=3^j(a+1)$ through $F$. Growth excludes
+$t\le j$. Otherwise put $d=t-j$, $u=S^dv$, and let $p,q$
+be the factors of the last $j$ and first $d$ competitor steps,
+respectively. Cancel the common endpoint in \eqref{mass:path}
+to get $pa\le u$ and $u+1\le p(a+1)$. Write $a=1+3^dr$.
+Since $u>3^dpr$, the strict bound and \eqref{mass:path} on
+the first block give, with $D=2^dqp$,
+\[
+ v\ge Dr+1,\qquad 3^d(v+1)\le D(a+1).
+\]
+Consequently $3^d(Dr+2)\le D(3^dr+2)$, hence $D\ge3^d$ and
+$v\ge a$, impossible.
+\end{proof}
+
+For $F,B\ge1$ there is a whole progression modulo $2^{F+1}3^B$
+by coprimality. For $F=B=2$, $55\mapsto83\mapsto125\mapsto47$
+already drops one step beyond the budget. Taking $F=B=k$ and
+a representative between $2\cdot6^k$ and $4\cdot6^k$ obstructs
+budgets $k=\log_6 a+O(1)$. The start changes with the budget.
+
+\subsection{How many starts evade the search?}
+
+The stronger v44 counting bound concerns eligible $a\in[Z,2Z)$,
+$Z=2^m$, \emph{conditioned} on $2^{F+1}\mid a+1$. For varying
+nonnegative integer budgets satisfying $2^F(29/10)^B=o(Z)$,
+the lower limit of the fraction without an eligible meeting is
+at least $.468473356$, or $.515453714$ for $F=0$.
+Here is the counting argument, including the finite inputs.
+
+Choose a witness of least excess $d=t-j>0$. With $p=2^e$ in the
+last block, \eqref{mass:path} and parity give
+$u=2^ea+s$, $s=2^e-1-2k$,
+$0\le k\le\lfloor(2^e-1)/3\rfloor$. If $e>0$, $k=0$ is impossible
+by strict positivity in \eqref{mass:path}. Thus the offset counts
+are bounded by $w_0=1$, $w_e=\lfloor(2^e-1)/3\rfloor$ for $e>0$;
+use zero for $e>0$ in inverse-only search. No sum over $j$ remains.
+Read the first block backwards as $v_0=u,\ldots,v_d=v$, with
+$3v_i+1=2^{g_i}v_{i-1}$, $G_i=\sum_{l=1}^i g_l$. Minimality
+gives $v_i\ge a$ for $i<d$, and $v_d\ge(2a-1)/3\ge a/2$. Hence
+\[
+ 2^{e+G_d}=\frac{2^ev_d}{u}\prod_{i=1}^d(3+1/v_i)<(3+2/Z)^d .
+\]
+For $d\le512$ and sufficiently large $Z$ this forces
+$2^{e+G_d}<3^d$ by integrality. At $i<d$, the reverse formula
+$v_i<2^{e+G_i}(a+1)/3^i$ would force $v_i<a$ if
+$2^{e+G_i}<3^i$, since $a+1\ge3^i$. With
+$b_i=\lfloor\log_2(3^i)\rfloor$, this is first crossing from
+$e+G_i>b_i$ to $e+G_d=b_d$: the boundary advances by at most
+two, the sums by at least one.
+
+Counting increasing partial sums and subtracting earlier first
+crossings gives the enlarged tuple count
+\[
+ f_d=\sum_{e=0}^{b_d-d}w_e\binom{b_d-e}{d}
+      -\sum_{i=1}^{d-1} f_i\binom{b_d-b_i}{d-i}.
+\]
+Indeed after first crossing at $i$ the remaining $d-i$ partial
+sums are free above $b_i$ up to $b_d$. For each tuple,
+$3^dv_d=2^{G_d}(2^ea+s)-C_d$ with
+$C_0=0$, $C_i=2^{g_i}C_{i-1}+3^{i-1}$. Integrality selects one
+class modulo $3^d$ and eligibility of $v_d$ removes one of three
+lifts. Against the initial count $M_0+O(1)$,
+$M_0=Z/(3\cdot2^F)$, this costs at most $M_0/3^d+O(1)$ by
+coprimality.
+
+Through depth twelve \code{density_v44.py} takes the union of
+lifts modulo $3^{13}$. For $13\le d\le512$ use $\sum f_d/3^d$.
+For longer words the product inequality gives $e+G_d\le8d/5$
+for large $Z$. At $z=3/8$, $\sum w_e z^e\le K_0$, with $K_0=2$
+or one for inverse only, and $\sum_{g\ge1}z^g=3/5$. Thus the count
+is bounded by $K_0 z^{-8d/5}(3/5)^d\le K_0(29/10)^d$.
+The resulting relative tail is at most $30K_0(29/30)^{513}$
+apart from total rounding $O((29/10)^B/M_0)=o(1)$.
+The rational calculation in \code{Density-v44-Results.txt} gives
+the following cover costs (last two columns rounded up).
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Search & Union through 12 & 13 through 512 & Later\\
+\midrule
+Two clocks & $518986/1062882$ & $.043243105$ & $.000001680$\\
+Inverse only & $503312/1062882$ & $.011010284$ & $.000000840$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Subtract the unrounded bounds from one before rounding down.
+For growing $F$ this is a fraction of a shrinking subset of the
+shell, not a density of nonconvergent starts.
+
+\section{From an exit to a record}
+
+The distinction between the mass carrier and the minimum is
+visible in one example. At $N=12$ the v43 enumeration found
+$44287$ exit labels, $A_{12}=4255$, and raw maximum $.000371159$
+at outlet $472391$, the outlet of that minimum. The late maximum
+was zero. Coincidence of the winning label with the minimum's
+label in the small nonzero rows is not a theorem.
+\code{inverse_v43.py} separately matched 8270 inverse paths
+including 581 crossings against forward evaluation on nine
+small panels.
+
+\status{Depth seventeen.}
+The v42 enumeration in \code{ExitBox-v42-Results.txt} found
+$\mathcal S_X=0$ through $N=16$. At $X=3^{17}=129140163$,
+$K=107$, ten starts exited later; five multiples of three had
+zero weight. All ten passed through $69535$ and used the edge
+$87893207\mapsto131839811$. For example $y=69153163$ reaches
+$69535$ after 77 steps and first exits at 111. Its exterior
+unit parent $368816869$ satisfies $3x+1=16y$, so even without
+the enumeration $f_X(y)\ge3(3/16)^{16}/(16y)>0$.
+Using inverse rows through 16, exterior gaps through 80 and
+tail allowance $3\cdot2^{16-80}/y$ per positive target,
+\code{Weights-v42-Results.txt} gives
+\[
+ 16087576944\le10^{18}\mathcal S_X\le16087709363,\qquad
+ m_X^{(K)}=\mathcal S_X .
+\]
+The v43 prefix scan finds $A_{17}=69535$. It exits in just
+34 steps, so the minimum itself is absent from the late sum.
+It reaches one in 109 steps with odd peak $197759717<3^{18}$.
+A positive long residual can therefore be concentrated at one
+outlet and still disappear for those starts in a larger box.
+
+\status{Leastness requires an exhaustive prefix.}
+The v44 scan \code{Records-v44.cpp} extends v43's depth-24
+records by ascending induction. An immediate drop needs only the
+start checked against the running peak. A smaller eligible parent
+already covers the whole suffix. Otherwise follow to the first
+smaller odd unit and combine the prefix peak with the previous
+record. The first record strictly exceeding a ceiling gives its
+least miss, provided that start is in the box. The scan reports
+no overflow or iteration-guard failure. Of $715827882$ eligible
+starts above one through $2^{31}$, $238609294$ required the third
+case, consuming $1428144119$ odd steps excluding replays.
+Selected rows of \code{Records-v44-Results.txt} follow.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & $A_N$ & First exit & Hit of one & Odd peak\\
+\midrule
+24 & $3873535$ & 55 & 116 & $286185056525$\\
+33 & $319804831$ & 60 & 218 & $471412148906647493$\\
+37 & $319804831$ & 76 & 218 & $471412148906647493$\\
+38 & $1410123943$ & 140 & 286 & $2375295040931484053$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last peak is the full scan record and is below $3^{39}$.
+Thus $A_N>2^{31}$ for all $N\ge39$ is one fixed computational
+lower bound. Separately \code{audit_v44.py} left 1867 of 99999
+eligible starts $1<a\le300000$ without a meeting at $F=12,B=8$,
+versus 3471 after twelve-step descent and the original residue
+filters. This is a finite elimination count, not the conditioned
+lower limit above.
+
+\status{Lean boundary, v42--v44.}
+\code{Residual.group_charge}, \code{Residual.channel_limit} and
+\code{Residual.concentration} check the class identity, limit
+under stabilization and approximation hypotheses, and collision
+inequalities. \code{Residual.path_17} and \code{Residual.parent_17}
+check the explicit path and parent. In
+\code{RamCollatzChannelsV43.lean}, \code{Channel.first_layers},
+\code{Channel.layer_error}, \code{Channel.interior_cut} and
+\code{Channel.clock_bridge} check finite steps, not their analytic
+error estimates. \code{Channel.maximum_iff} assumes a positive
+gap for unresolved fixed prefixes and a vanishing upper tail for
+cleared ones, with vanishing errors; \code{Channel.units_iff}
+needs neither. \code{Channel.same_outlet} and
+\code{Channel.recovery_18} concern individual paths.
+
+In \code{RamCollatzMinimumV44.lean}, \code{Minimum.first} takes
+the least unresolved unit without restricting it to the box;
+\code{Minimum.in_box} identifies our convention for $N\ge3$.
+The principal results are \code{Minimum.jump},
+\code{Minimum.growth_iff_collatz}, \code{Minimum.plateau},
+\code{Minimum.join_iff}, \code{Minimum.ceiling},
+\code{Minimum.minimum_separation}, \code{Minimum.two_step_family}
+and \code{Minimum.no_local_merge}. The sharper telescoping offset
+and asymptotic covering count are paper results.
+\code{Minimum.hits_records} verifies failure and recovery for
+the last two distinct starts in the table, not their leastness.
+The v44 single-pass log lists $39+27+32+33=131$ declaration
+dependency checks across the four modules. None proves that
+every plateau ends.

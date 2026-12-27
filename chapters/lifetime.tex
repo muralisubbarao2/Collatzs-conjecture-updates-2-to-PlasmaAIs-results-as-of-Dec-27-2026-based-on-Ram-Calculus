@@ -1,0 +1,815 @@
+\chapter{Periodic and Residual Starts}
+\label{lifetime:starts}
+
+The endpoint of v13 is a question about a single interval. Could
+$[64^u,64^{u+42})$ contain fewer than $1483$ starts surviving
+$3(u+42)$ steps, for arbitrarily large $u$? A path entering from
+below would need every one of those $1483$ places. What if each
+of many consecutive intervals has \emph{exactly} that many places?
+The rounding in a single crossing conceals a further obstruction.
+
+We use the height $x$ at an odd shortcut block start $2x-5$.
+The aligned triples $110,101$ correspond respectively to $b=0,1$ in
+\[
+  8Tx=9x+b,\qquad \rho=9/8,\qquad
+  \rho^j x\le T^jx\le \rho^j(x+1)-1 .
+\]
+Here $T$ is partial: residues $0,7$ modulo $8$ force the respective
+bits; other residues stop. The bounds follow by induction, the
+upper one by adding one before estimating. Write $\mathcal L_n$
+for integers permitting $n$ steps, and $\lambda(n)$ for the least
+such integer at least $3$; $8^n$ suffices for $n>0$.
+We call a property \emph{cofinal} if it holds at least once
+beyond every prescribed lower cutoff. Indices start at zero
+unless specified; $\mathbf1$ denotes an indicator, $z_+=\max(z,0)$,
+and $\nu_p(v)$ for prime $p$ and positive $v$ counts factors of $p$.
+
+In the terminology of the local Fb52 revision of v4, escape is
+Plasma W0 (L9960): no $x\ge3$ survives forever. Equivalently
+$\lambda(n)\to\infty$, or for every $\theta>0$ the distance from
+$\theta\rho^n$ to $\mathbb Z$ exceeds $1/9$ cofinally. This is one
+family within L528, not the whole divergent-orbit problem. In what
+follows, Lean references use namespace \code{Escape}; a module stem
+such as \code{RectangleV14} denotes \code{RamCollatzRectangleV14.lean}.
+
+\section{One extra visit}
+
+Let $I_m=[64^{m-1},64^m)\cap\mathbb Z$, $a_m=\#(I_m\cap
+\mathcal L_{3m})$, and set
+\[
+ N(u,w;n)=\#([64^u,64^{u+w})\cap\mathcal L_n),\qquad
+ W(u)=\sum_{i=1}^{42}a_{u+i}.
+\]
+The common-depth count of v13 is at most $W(u)$: moving the
+survival requirement to the last shell can only remove starts.
+For instance $56\to63\to71\to80\to90$ stops after four steps,
+so $56$ passes its own shell test but fails at depth six.
+
+\begin{proposition}[Overlapping crossings, v14]
+\label{lifetime:cross}
+For integers $u>0$ one has
+\begin{align*}
+ W(u)\le1482&\ \Longrightarrow\ \lambda(39u+1608)\ge64^u,\\
+ \sum_{i=0}^{154} W(u+i)\le229865
+   &\ \Longrightarrow\ \lambda(39u+7536)\ge64^u .
+\end{align*}
+Either hypothesis cofinally implies escape.
+\end{proposition}
+\begin{proof}
+A surviving path from $3\le x<64^u$ reaches $64^u$ within $36u$
+steps since $\rho^{36}>64$. At first entry $y+1\le\rho64^u$.
+If $\rho^l\le64^w$, the next $l$ positions including entry are
+distinct and below $64^{u+w}$. Given $36u+l-1+n$ steps, each
+has depth $n$ left. Take $l=1483$, $w=42$, $n=3(u+42)$.
+
+For the sum, first impose $n=3(u+196)$ throughout. Exchange the
+two finite shell sums to get
+\[
+ \sum_{i=0}^{154}W(u+i)\ \ge\
+ \sum_{i=0}^{154}N(u+i,42;n)=\sum_{j=0}^{41}N(u+j,155;n).
+\]
+Now $\rho^{5473}<64^{155}$ and
+$42\cdot5473=155\cdot1483+1$. Some term on the right is at most
+$5472$ under the hypothesis. The largest required depth is
+$36(u+41)+5472+n=39u+7536$. Monotonicity of $\lambda$ gives
+the cofinal assertion.
+\end{proof}
+
+The length $155$ is minimal for this rounding argument. Write
+$\alpha=\log_\rho64$. The integer power comparisons in v14 give
+$5473/155<\alpha<9463/268<3990/113$. An improvement with $t$
+windows and $l\le\alpha t$ visits requires
+$42l\ge1483t+1$ and $113l\le3990t-1$. Elimination gives
+$t\ge155$ since $42\cdot3990-113\cdot1483=1$.
+See v13 \code{BarrierV13} (\code{barrier13}), v14
+\code{CommonV14} (\code{effective14}),
+\code{RectangleV14} (\code{rect14}, \code{height155_14}) and
+\code{PhaseV14} (\code{first_gain14}).
+
+\section{What a period buys}
+
+Fix integers $D,k\ge0$. For a start in $I_m\cap\mathcal L_{3m}$,
+v14 tests whether its first $2m-D$ bits have a period $p\ge1$
+with $d_p8^D\le2^{7k+4}$, where $d_p=9^p-8^p$. A finite string
+has period $p$ if it agrees with a periodic extension; the last
+copy may be incomplete. The v15 test asks this only on
+$[k,2m-D-k)$, with positions numbered from zero and $2m>D+2k$.
+A residual or \emph{nonperiodic} start is relative to a particular
+test. Even its first $2m$ bits may have a longer period.
+
+\begin{example}
+At $m=4$, $D=0$, $k=1$, the allowed periods are $1,2,3$ since
+$d_p$ begins $1,17,217,2465$. The legal start $7\,017\,920$
+has bits $0\mid010101\mid0$ followed by $1000$, ending at
+$28\,842\,885$. Positions $(0,2)$ disagree, ruling out period
+two on the whole prefix; $(1,2)$ and $(1,4)$ rule out one and
+three. The middle has period two. Thus the enlargement removes
+an actual v14 residual start (\code{ExamplesV15}, \code{new_class15}).
+\end{example}
+
+Suppose a periodic segment starts at time $t$, has length $s$,
+and $t+s+E=2m$. Extend just its word $b_i$ periodically from
+local index zero. Put $d=d_p$ and
+\[
+ c_i=\sum_{l=0}^{p-1}8^l9^{p-1-l}b_{i+l},\qquad 0\le c_i\le d .
+\]
+The two boundary terms give $9c_i-8c_{i+1}=d b_i$.
+Thus $dT^{t+i}x+c_i$ evolves by pure multiplication by $\rho$
+during the segment. Coprimality of $8,9$ gives
+\begin{equation}\label{lifetime:mark}
+ dT^{t+s}x+c_s=9^s q,\qquad
+ q=\frac{dT^tx+c_0}{8^s}\in\mathbb Z_{>0},\qquad
+ q\le d9^t8^E .
+\end{equation}
+The last inequality uses $x+1\le8^{2m}$. A free leading bit
+costs a factor nine, a free trailing place eight. For the v15
+middle $q\le2^{7k+4}72^k$, and the offset in $s$ is $D+2k$.
+
+\begin{lemma}[Spacing of labels]\label{lifetime:spacing}
+Fix an offset $D'$ and $s=2m-D'\ge0$. For $y\in\mathcal L_\ell$
+satisfying $dy+c=9^s q$, $1\le q\le2^K$, record
+$(d,c,q,y\bmod 8^\ell)$, with all parameters integral.
+Equal records at $m<m'$ imply $2^{3\ell-K}\le16(m'-m)$.
+\end{lemma}
+\begin{proof}
+Subtract and cancel the odd power of nine. Then
+$8^\ell\mid q(81^{m'-m}-1)$. For $v>0$,
+$\nu_2(81^v-1)=4+\nu_2(v)$: the odd part gives an odd geometric
+sum, and each doubling contributes one factor two. At most $K$
+factors come from $q$. No inversion of $d$ is needed.
+\end{proof}
+
+There are exactly $2^\ell$ legal residues. Indeed a word specifies
+\[
+ x\equiv-\sum_{i<\ell}8^i9^{-1-i}b_i\pmod{8^\ell}.
+\]
+Reduction modulo each smaller power gives all intermediate
+integrality conditions, and forced bits give uniqueness.
+
+\begin{proposition}[Joint selection, v14--v15]
+\label{lifetime:select}
+For fixed $D,k$, cofinally many $v$ have no qualifying middle
+among admissions in shells $v+1,\ldots,v+196$. At the same time
+every $z=v,\ldots,v+154$ satisfies
+\[
+ 3\cdot2^{8k}(W(z)+42)\le4^{z+43}-4^{z+1}.
+\]
+\end{proposition}
+\begin{proof}
+Take $j\ge2k$, $K=7j+4$, $\ell=3K+6$, $J=2^{51j+41}$.
+In any sufficiently late interval of $J$ rows, a qualifying middle
+gives \eqref{lifetime:mark} with $q,d,c_s\le2^K$ and at least
+$\ell$ legal steps left. Since $16J\le2^{3\ell-K}$, the lemma
+bounds exceptional rows by $(2^K+1)^3 2^\ell\le2^{42j+33}$.
+
+For the unrestricted count use the v14 signed collision bound:
+at most $8j\,8^{8j}3^{17j+15}$ rows fail
+$2^{8j}(a_m+1)\le4^m$. Indeed for $j>0$ a failure gives two
+starts, allowing zero, with the same first $2m-8j$ bits.
+Write their positive difference as $8^t q$ with $8\nmid q$.
+Then $2m-8j\le t<2m$, $q<8^{8j}$, and the difference at time
+$t$ is $9^t q$. The next bit difference must be $\pm1$, so $q$
+is odd. Record $2m-t,q$ and the next $L=17j+15$ signed bits.
+A repeat forces $8^L\mid 81^{m'-m}-1$ by subtracting the
+two difference recurrences, impossible since $16J=8^L$.
+For $j=0$ the first $2m$ bits already give the bound.
+
+Divide both exception bounds by $J$. The ratios tend to zero
+since $3^{17}<8^9$. Even after summing over $196$ translates
+the excluded fraction tends to zero. Choose $j$ large, then
+the interval sufficiently late. On a surviving run sum the
+$42$ row inequalities and telescope $3\cdot4^m=4^{m+1}-4^m$.
+\end{proof}
+
+This proof also gives density one of acceptable beginnings for
+fixed $D,k$: for any error tolerance fix such a $J$ and partition
+a long interval into blocks of that length. Only the initial
+cutoff and a partial block remain. The unrestricted saving is
+\emph{relative} to an exponential count. The exact zero applies
+only to the specified middles.
+
+\status{Sources and test.}
+See v14 \code{CycleV14} (\code{rotate14}), \code{AffineV14}
+(\code{spacing14}), \code{JointV14} (\code{joint_count14});
+v15 \code{MiddleV15} (\code{mid_witness15}), \code{SelectionV15}
+(\code{zeros15}) and \code{DensityV15} (\code{density15}).
+In \code{Block-v14-Audit.txt}, none of $3\,183\,824$ periodic
+prefix representations ($D=0$, periods through ten; $D=1$,
+through seven) at $10^3,10^6,10^{12},10^{20}$ survived twelve
+further steps. Representations can
+repeat a start. In \code{Residual-v15-Audit.txt}, at $v=10^3$,
+$D=0$, $k=2$,
+periods through five gave $2\,568\,384$ candidates reaching the
+middle's end across $196$ shells. Outside the old class $149\,487$
+survived two more steps, $96$ survived eight, four survived twelve
+and none survived sixteen. Full admission required $m+2$ further
+steps. This experiment did not enumerate the unrestricted windows.
+
+\section{Counting without a pattern}
+
+For integers $m\ge1$, $r\ge0$, use the v15 backward counts
+\[
+ C_m(r)=
+ \begin{cases}
+ \#([0,64^m)\cap\mathcal L_{3m-r}),&r<m,\\
+ 4^r,&r\ge m,
+ \end{cases}
+ \qquad S_H=\sum_{m=1}^H(C_m(2)-16).
+\]
+At $r=m$ the exact residue count gives $4^m$; further padding
+is conventional. For $m\ge2$ the mean over translations of the
+interval modulo $8^{3m-2}$ is $64^m/4^{3m-2}=16$. The sum $S_H$
+measures the discrepancy at the \emph{fixed} origin.
+
+Let $T_r(v)=\sum_{m=v+1}^{v+42} C_m(r)$. Zero survives but is
+never admitted, so $W(v)+42\le T_2(v)$. The Ram Calculus
+difference $16T_r-T_{r+2}$ annihilates $42\cdot4^r$. If at one
+$v$ it is at most $2559\cdot2^r$ for every even $2\le r<v+42$,
+put $h_r=(T_r-42\cdot4^r)/2^r$. Then
+$h_r\le h_{r+2}/4+2559/16$. Descending from the padded zeros
+gives $h_2<2559/12$, hence $T_2<672+853=1525$.
+This suffices for the first crossing. The integer coefficient is
+sharp for this recurrence alone: set $E_2=853$ and
+$E_{r+2}=(16E_r-2560\cdot2^r)_+$. These abstract excesses vanish
+from $r=14$ onward but allow $T_2=1525$ at coefficient $2560$
+(\code{ExamplesV15}, \code{mock_miss15}).
+
+Averaging instead gives the v15--v16 sufficient tests for
+the individual and overlapping crossings, respectively:
+\[
+ \liminf_{H\to\infty} S_H/H < 853/42
+ \quad\text{or}\quad
+ \liminf_{H\to\infty} S_H/H < 3148/155 .
+\]
+Indeed take $(t,B)=(1,1525)$ or $(155,236376)$. Sum
+$\sum_{i<t}T_2(v+i)$ over selected beginnings with $v+t+41\le H$.
+Each row appears at most $42t$ times, so the total is at most
+$42t(S_H+16H)$. If all sufficiently late selected beginnings
+cost at least $B$, density one gives a lower bound $B(H-o(H))$.
+This contradicts a strict lower limit below $B/(42t)-16$.
+At a successful beginning subtract $42t$ from $B-1$ and use
+Proposition~\ref{lifetime:cross}. Density one allows $o(H)$
+discarded positions, so a one-unit deficit need not suffice.
+
+\status{Which differences remain?}
+For any $q\ge0$, exact telescoping gives
+\[
+ C_m(2)-16=
+ \sum_{j<q}\frac{16C_m(2j+2)-C_m(2j+4)}{16^{j+1}}
+ +\frac{C_m(2q+2)}{16^q}-16 .
+\]
+At $m=12,q=1$ the two contributions are $-29/16$ and $-3/16$.
+The v16 estimate removes a growing range at the \emph{early}
+end, not the last few continuation tests. Here are its scale and
+the mechanism behind it.
+
+Let $\mu_n$ give mass $2^{-n}$ to each legal residue divided by
+$8^n$ on the circle. Write $\mathrm e(z)=\exp(2\pi iz)$ and
+$\widehat\mu_n(a)=\int\mathrm e(ax)\,d\mu_n(x)$. Set
+$L=\lfloor\log_9 H\rfloor$, $\beta=\log 2/(2\log9)$.
+For $1\le a<9^L$, write $a=9^r A$, $9\nmid A$,
+$p=r+1$, $s=L-r$. Vary the $s$ bits starting at $p$,
+holding the others fixed. Their codes
+$c=\sum_{i<s}8^i9^{s-1-i}b_{p+i}$ form a set $\mathcal C_s$.
+For $n\ge L+1$, subtract the word with zero middle. The
+difference of starts $\Delta x$ satisfies
+$9^{L+1}\Delta x+8^pc\equiv0\bmod 8^n$. Thus, modulo one,
+\[
+ \frac{\Delta x}{8^n}\equiv
+ \frac{u_n8^pc}{9^{L+1}}-\frac{8^pc}{8^n9^{L+1}},
+ \qquad u_n8^n\equiv1\pmod{9^{L+1}} .
+\]
+The second term costs at most $2\pi a8^{-n}$ in the character.
+Descending by two in $n$ multiplies $u_n$ by $64$. For every
+$9\nmid a'$ the grid has exact second moment
+\[
+ \frac1{9^s}\sum_{j<9^s}
+ \left|2^{-s}\sum_{c\in\mathcal C_s}
+ \mathrm e\left(\frac{a'c64^j}{9^{s+1}}\right)\right|^2=2^{-s}.
+\]
+Indeed $\nu_3(64^v-1)=2+\nu_3(v)$ by successive cubing, so the
+multipliers exhaust $1+9l$ modulo $9^{s+1}$. Orthogonality kills
+a cross term unless $9^s\mid a'(c-c')$. Reducing modulo nine
+forces equal last bits even if $3\mid a'$; divide by nine and
+repeat. Only the $2^s$ diagonal terms remain.
+
+Average over the middle bits before taking absolute values;
+the other bits contribute only a common phase for each fixed
+outside word. Apply Cauchy--Schwarz on each cycle, allowing one incomplete
+cycle per parity, with initial multiplier $A8^p u_n$ at the
+largest depth of that parity. Since $9^s\le H$, summing over
+$L<n\le3H$ and dividing by $H$ bounds the mean of
+$|\widehat\mu_n(a)|$ by
+$O(H^{-\beta}2^{r/2})$, including the geometric error above.
+The paper argument in v16, Sections 10--13, smooths interval
+indicators at width $K^{-1/2}$, $K=9^L-1$. Enlarging or shrinking
+before convolution with a uniform interval bounds both endpoints;
+the nonzero coefficients are
+$O(\min(1/a,\sqrt K/a^2))$ for $a>0$. The tail costs
+$O(K^{-1/2})$ and grouping $a=9^r A$ gives
+$\sum_{a\le K}2^{r/2}/a=O(1+\log H)$.
+Thus the mean absolute interval discrepancy, even for intervals
+varying with depth, is $O(H^{-\beta}(1+\log H))$.
+
+Take $L+2\le m\le H$ and $i$ largest of parity $m$ not exceeding
+$\lfloor(\log_2 H)/20\rfloor$. For large $H$, $q=(m-2-i)/2$
+is nonnegative. The telescoping remainder equals
+\[
+ 16\cdot8^i\bigl(\mu_{2m+i}([0,8^{-i}))-8^{-i}\bigr).
+\]
+These depths are distinct and $8^i\le H^{3/20}$. Since
+$3/20<\beta$, the absolute remainders sum to $o(H)$; use $q=m$
+on earlier rows. At final depth $n=3m-2$, orthogonality weights
+each nonzero frequency by $16$ times the normalized interval
+sum $64^{-m}\sum_{x<64^m,\ x\ge0}\mathrm e(-ax/8^n)$.
+On the same late rows the pairs $\pm a$, $1\le a\le H^{3/20}$,
+also cost $o(H)$ by summing the magnitude estimate.
+Indeed $\sum_{a\le K'}2^{r(a)/2}=O(K')$ by the same grouping.
+The early projection uses precisely the nonzero multiples of
+$8^{m-2-i}$: at these frequencies both character factors reduce
+to depth $2m+i$ and each shorter word has equally many extensions.
+Since $8^{m-2-i}\ge8^{L-i}>H^{3/20}$ eventually, the two removals
+are disjoint. They preserve both strict tests but do not control
+the remaining signed sum.
+
+\status{Verification boundary.}
+See \code{TwoStepV15} (\code{strict15}), \code{PrefixV15}
+(\code{prefix_second15}), \code{DepthV16} (\code{telescoping16}),
+\code{BridgeV16} (\code{grid_identity16}), \code{MomentV16}
+(\code{moment16}) and \code{SignedV16} (\code{close_iff16}).
+The complex estimates and limiting deductions above are on paper.
+In \code{Signed-v16-Audit.txt} the signed total through row $23$
+is $6$ against $52$ in absolute row errors. At $H=20$ the first
+twelve frequency pairs from row three give approximately $11.3061$,
+whereas the full sum is $-1$.
+
+\chapter{Lifetimes and Base Counts}
+\label{lifetime:base}
+
+Two roots in v17 reverse the expected order. The start
+$891\,711\,488$ survives through depth $18$, six successful tests
+from its first test at depth $13$. Yet its second iterate
+$1\,128\,572\,352$ already exceeds $64^5$. It contributes two
+visits in row five and three in row six. The shorter-lived
+$5\,545\,023$ survives through depth $14$, five tests from depth
+$10$, but contributes five visits in row four and two in row five.
+The depth test and the height restriction measure different things.
+
+\section{From visits to lifetimes}
+
+Put $n_m=3m-2$, $\mathcal P_m=[3,64^m)\cap\mathcal L_{n_m}$,
+$p_m=\#\mathcal P_m$, and $P_H=\sum_{m=1}^H p_m$.
+Each appearance counts, even across rows. We use v20's convention:
+$p_1=15$, while \code{RowsV17} (\code{population17}) omits
+this row. For $m\ge2$,
+$p_m=C_m(2)-1$ since zero survives and $1,2$ fail. Thus
+$P_H=S_H+15H$, including the padded first row.
+
+For escape alone one can afford quadratic rather than linear
+growth. If $x\ge3$ survives $39H$ steps, then
+\begin{equation}\label{lifetime:horizon}
+ \frac{\alpha}{2}H(H+1)\le P_H+H\log_\rho(x+1).
+\end{equation}
+Indeed in row $m\le H$ either $p_m\ge36m>\alpha m$, or ages
+$0,\ldots,p_m$ have $n_m$ further steps. They cannot all fit
+in the box, so $\rho^{p_m}(x+1)>64^m$. Sum the logarithms.
+Consequently $\liminf S_H/H^2<\alpha/2$ suffices. Even an
+unbounded positive deficit $(\alpha H^2/2-S_H)/H$ suffices,
+since a fixed infinite start bounds that quotient above.
+This is v17's fixed horizon improvement on v16's count-dependent
+$3H+\sum_{m\le H}C_m(2)$; either finite test can be shorter.
+
+The only predecessors are $8v$ for $9v$ and $8v+7$ for $9v+8$.
+Each is smaller and still at least three in our domain.
+Unique descent therefore writes each height as $T^j r$ with
+a unique age $j$ and root $r\not\equiv0,8\pmod9$.
+Let $\mathcal R_H$ be these roots in $[3,64^H)$.
+For $r\in I_a$, call $a$ its birth row. With $M=H+1-a>0$ set
+\[
+ D_H(r)=\#\{0\le t<39M:r\in\mathcal L_{n_a+t}\}.
+\]
+Set $D_H=0$ before birth.
+A failure ends the initial segment of successes. In row $m=a+u$
+an age $j$ needs $j+3u<D_H(r)$ and $T^jr<64^m$.
+These tests are exact: the spatial bound forces $j<36(u+1)$,
+so $j+3u<39M$ and clipping hides no visit.
+
+One can even replace $T^jr<64^m$ by $\rho^jr<64^m$ for the
+strict quadratic criterion. Let $\widehat P_H$ count these
+candidates in rows $2$ through $H$ and $P'_H=P_H-15$ for $H\ge1$.
+A false candidate requires $r<64^m\rho^{-j}<r+1$, so at most
+one root errs per row and age. Also $r\ge56$ by the four-step
+minimum. Since $\rho r\ge r+1$, every earlier age of that root
+is a true visit. Thus at most one age errs per root and row.
+For integer $K\ge1$ charge errors below age $K$ by row, and each
+later error to its own $K$ earlier visits. This gives
+\[
+ 0\le\widehat P_H-P'_H\le KH+P'_H/K .
+\]
+Taking $K=\lceil\sqrt H\rceil$ costs $O(H^{3/2})$ wherever
+$P_H=O(H^2)$. Hence the strict lower-limit test at $\alpha/2$
+is equivalent for $S_H$ and $\widehat P_H$, though this error
+cannot preserve a linear margin (\code{BudgetV17},
+\code{enclosure17}; \code{EquivalentV17}, \code{equivalent17}).
+
+\begin{proposition}[Lifetime score, v17]
+Let $L_H=\sum_r D_H(r)$, $Q_H=\sum_r D_H(r)^2$, with sums over
+$\mathcal R_H$, and $N_H(t)=\#\{r\in\mathcal R_H:D_H(r)>t\}$.
+Then
+\[
+ 78P_H\le Z_H:=12Q_H+75L_H
+       =\sum_{t=0}^{39H-1}(24t+87)N_H(t).
+\]
+In particular $Z_H\le1377H^2$ cofinally implies escape.
+\end{proposition}
+\begin{proof}
+Fix $d=D_H(r)$. At $t=j+3u<d$ a possible row satisfies
+$\lfloor(t+3)/39\rfloor\le u\le\lfloor t/3\rfloor$.
+Ignoring the horizon, sum these interval lengths to obtain $G(d)$.
+The length increases by $12$ under $t\mapsto t+39$, giving
+$G(d+39)=G(d)+12d+270$. For $d=3b+w<39$, $0\le w<3$,
+\[
+ G(d)=3b(b+1)/2+w(b+1)-(d-36)_+ .
+\]
+Substitution gives $78G(d)\le12d^2+75d$ on these $39$ residues,
+with equality at $36$; the slack increases by $117$ each period.
+Sum over roots and difference the polynomial to get the tail
+formula. Finally $\rho^{153}<4^{13}$ gives
+$1377/78=459/26<\alpha/2$, so apply \eqref{lifetime:horizon}.
+\end{proof}
+
+Conversely $Q_H\le1521P_H$. With $b=\lceil d/39\rceil$, each
+$u<b$ admits ages $0$ through $35u$ since $38u<d$ and
+$\rho^{35u}(r+1)\le64^{a+u}$. This supplies at least $b^2$
+visits and $d\le39b$. The comparison preserves vanishing
+quadratic ratios, not arbitrary nonzero thresholds.
+
+There is a stronger use of $Z_H$ for escape alone. If $1\le B\le H$
+and $1\le d\le39(H+1-B)$, a start below $64^B$ at depth
+$3B-3+d$ forces its root to pass at least $d$ tests, provided
+the start is at least three. Thus
+$Z_H<12d^2+75d$ excludes that start. A fixed infinite start
+would contribute at least $18252(H+1-B)^2+2925(H+1-B)$,
+so any fixed coefficient below $18252$ cofinally suffices
+for escape, without proving the $1377$ score test.
+
+\status{Lean map.}
+Compare \code{GrowthV16} (\code{weak_escape16}) with
+\code{HorizonV17} (\code{horizon17}, \code{endpoint17}).
+The descent, row count and envelope use \code{RootsV17}
+(\code{unique17}), \code{CensusV17} (\code{census17}),
+\code{WeightsV17} (\code{sandwich_mass17}) and \code{TailV17}
+(\code{layer17}). The first-row adjustment uses \code{ComparisonV17}
+(\code{comparison17}); see \code{ExamplesV17} (\code{examples17}).
+See also \code{WitnessV18} (\code{least18}) and \code{CriticalV18}
+(\code{endpoint18}).
+
+\section{The cost of the last row}
+
+How much can ordinary visits tell us about $Z_H$? One v18
+comparison uses row $H+1$. For $1\le k\le M$, count visits
+from $r$ in row $a+k$ requiring $\lfloor2k/3\rfloor$ extra
+steps. Write $V$ for their total over roots and $k$. Put
+$f(d)=12d^2+75d$. In block $k$ of a lifetime $d$, let
+$e=\min(39,(d-39(k-1))_+)$. The score increment is
+$I=e(936(k-1)+12e+75)\le936ke$. For $k\ge2$ every integer
+$0\le j<\alpha I/36504$ gives a delayed visit. Indeed
+\[
+ j<\alpha ke/39\le\alpha k-(39-e),\qquad
+ \alpha k+\lfloor2k/3\rfloor\le36k .
+\]
+The first bound uses $\alpha k\ge39$ and ensures spatial
+inclusion; together they give $j+3k+\lfloor2k/3\rfloor<d$.
+For $k=1$, $4\le e\le39$, use $f(e)\le1000(e-3)$ by concavity
+of the difference and $1000\alpha<36504$. Only $d\le3$
+needs separate payment. Since $36504/\alpha<17576/17$,
+\[
+ 17Z_H\le17576V+17\sum_{r:\,D_H(r)\le3}f(D_H(r)).
+\]
+The delayed visits and $N_H(0)$ active births are distinct
+row-height pairs by unique descent. Since $f(3)=333$,
+$17Z_H+11915N_H(0)\le17576P_{H+1}$ (\code{FluxV18},
+\code{integer_flux18}; \code{OrdinaryV18}, \code{ordinary18}).
+
+To stay at horizon $H$, v18 instead counts
+successful depth tests again in every eligible row. The column
+of one root and the total are
+\[
+ K(M,d)=\sum_{u=0}^{M-1}\min\{39(M-u),(d-3u)_+\},
+ \qquad U_H=\sum_r K(M,D_H(r)).
+\]
+The row cap decreases by $39$ while its starting depth increases
+by three. There is also a direct count from the upper boundary.
+Write $b_m(n)=\#([3,64^m)\cap\mathcal L_n)$ and let $g_m(n)$
+count starts in this box surviving $n+1$ steps with $Tx\ge64^m$.
+All other such starts map bijectively to the nonroots counted by
+$b_m(n)$. Thus the root count is $b_m(n)-b_m(n+1)+g_m(n)$.
+Summing over $c_m=39(H+1-m)$ consecutive depths gives
+\[
+ U_H=P_H+\sum_{m=1}^H
+ \left(\sum_{t<c_m,\ t\ge0}g_m(n_m+t)-b_m(n_m+c_m)\right).
+\]
+The boundary term can count one crossing at many depths.
+
+The untruncated column $J(d)=\sum_{u\ge0}(d-3u)_+$ satisfies
+$6J(d)=d^2+3d+2\mathbf1_{3\nmid d}$ by division by three.
+Define $x_H(r)=(d-3M)_+$, zero before birth,
+$Y_H=\sum_r x_H(r)$, $X_H=\sum_r x_H(r)^2$, and
+$G_H=\sum_r(J(d)-K(M,d))$. With $B_H=72U_H+39L_H$,
+\begin{equation}\label{lifetime:loss}
+ \begin{gathered}
+ Z_H+24\#\{r\in\mathcal R_H:3\nmid D_H(r)\}=B_H+72G_H,\\
+ 12X_H\le72G_H\le72X_H .
+ \end{gathered}
+\end{equation}
+Indeed for $x=x_H(r)$ the omitted rows cost $J(x)$ and
+in-range caps cost $\sum_{i=1}^M(x-36i)_+$, bounded by the
+integral $x^2/72$. This proves both bounds for $x\ge2$ by
+substitution; for $x=0,1$ the cap loss is zero.
+
+Two routes to $Z_H\le1377H^2$ emerge. First, each column
+dominates $\sum_{u\ge0}(d-39u)_+\ge(d^2+39d)/78$ by division
+by $39$. Hence $Z_H+393L_H\le936U_H$, and
+$U_H\le(153/104)H^2$ suffices. Second, one may instead have
+$B_H\le(1377-\eta)H^2$ for fixed $\eta>0$ and $X_H=o(H^2)$
+on the \emph{same} unbounded sequence. Then use
+\eqref{lifetime:loss}. For escape alone, $B_H\le1377H^2$
+cofinally needs neither supplement: $Z_H\le13B_H$ and
+$13\cdot1377<18252$.
+
+\subsection{Recovering the history}
+
+Subtract births before differencing. Set $V_H=U_H-L_H$,
+$A_H=\sum_{0\le h<H}Y_h$, taking empty totals as zero.
+For one old root let $e=D_{H+1}(r)$, so $d=\min(e,39M)$.
+Subtracting the two nonbirth columns, including the new row,
+gives the increment
+\[
+ \sum_{i=0}^{M-1}\min\{39,(e-3M-36i)_+\}.
+\]
+Indeed at offset $u=1,\ldots,M$ subtract the old capacity
+$39(M-u)$ from $e-3u$ and put $i=M-u$. Replacing $39$ in
+the minimum by $36$ telescopes to $\min(36M,(e-3M)_+)=x_H(r)$.
+The original sum is at most $13/12$ times this. Newborns add
+nothing to $V$. Thus v19 gives
+\begin{align}
+ Y_H&\le V_{H+1}-V_H\le13Y_H/12,\notag\\
+ 111L_H+72A_H&\le B_H\le C_H:=111L_H+78A_H .
+ \label{lifetime:basecost}
+\end{align}
+Here $C_H$ without an argument is the v20 base count.
+
+The largest excess $b_H=\max_r x_H(r)$ (empty maximum zero)
+obeys the exact test, for integer $t\ge0$,
+\[
+ b_H\le t\quad\Longleftrightarrow\quad
+ \lambda(3H+1+t)\ge64^{(H-\lfloor t/36\rfloor)_+}.
+\]
+Indeed $x_H(r)>t$ requires exactly the test at offset $3M+t$,
+inside the cap precisely when $36M>t$. The minimum is itself
+a root, since a predecessor would be smaller and survive longer.
+
+In the second route one may replace $X_H=o(H^2)$ by $b_H=o(H)$,
+allowing a smaller fixed margin and different horizons. Necessity
+follows from $b_H^2\le X_H$. For sufficiency, fix $k\ge1$ and
+take $t=\max(1,b_H)$. Earlier excesses are at most $t+3(H-h)$,
+so $X_h\le(t+3(H-h))(U_{h+1}-U_h)$. Consider $560k+1$
+intervals $[H-2w,H-w)$ with $w=2^it$, $0\le i\le560k$.
+For fixed $k$ their union lies within $o(H)$ of $H$.
+If $4kX_h>H^2$ throughout, each interval uses more than
+$H^2/(28k)$ of the increase in $U$, since the factor is at most
+$7w$. This contradicts $U_H\le B_H/72<20H^2$. At a successful
+$h$, $kX_h\le h^2$ eventually and $B_h\le B_H$ preserves half
+the margin since $h/H\to1$. Now choose successive witnesses as
+$k$ increases. A bound on the peak at an unrelated horizon
+would not justify the selection.
+
+\status{Sources.}
+The grid uses \code{ConservationV18} (\code{conservation18}),
+\code{ColumnsV18} (\code{two_sides18}) and \code{ExcessV18}
+(\code{exact_total18}). For v19 see \code{FrontV19}
+(\code{missing_bounds19}, \code{minimum19}), \code{LedgerV19}
+(\code{second_base19}), \code{HistoryV19} (\code{cost_escape19}),
+\code{WindowV19} (\code{select19}) and \code{SelectV19}
+(\code{peak_iff19}, \code{least_iff19}).
+
+\section{Three depths per row}
+
+The v20 question is whether $C_H\le1377H^2$ cofinally. Its
+advantage over the second route is that one can work with
+ordinary starts and dispense with a separate terminal hypothesis.
+For $r\in\mathcal R_m$ put
+\[
+ e_{m,r}=\sum_{i=0}^2\mathbf1_{\mathcal L_{n_m+i}}(r),\quad
+ e_m=\sum_r e_{m,r},\quad E_H=\sum_{m=1}^H e_m,\quad
+ F_H=111E_H+78A_H.
+\]
+The first $3M$ tests of a column split into these triples, so
+$L_H=E_H+Y_H$. For $56$ the first triple contributes three,
+leaving one excess. Next row that one enters $E$ and its earlier
+value enters $A$; it no longer belongs to $Y$. Consequently
+\begin{align*}
+ C_h&=F_h+111Y_h,& F_{h+1}-F_h&=111e_{h+1}+78Y_h,\\
+ 37F_{h+1}&=11F_h+26C_h+4107e_{h+1}.
+\end{align*}
+Monotonicity of $L$ gives $Y_h\le e_{h+1}+Y_{h+1}$, whence
+$F_H\le C_H\le F_{H+2}$ by two increments. The normalized lower
+limits agree, but equality of limits does not transfer an exact
+non-strict threshold.
+
+\begin{theorem}[Finite transfer, v20]\label{lifetime:transfer}
+Put $q_h=13F_h+50949h-17901h^2$, $R_h=(47068-q_h)_+$.
+If $N\le H$, $q_H\le47067$ and $3^{H-N}>R_N$, then some
+$N\le h<H$ has $C_h\le1377h^2$.
+\end{theorem}
+\begin{proof}
+The linear term cancels because $26\cdot50949=74\cdot17901$:
+\[
+ 37q_{h+1}=11q_h+338(C_h-1377h^2)
+                 +37\cdot33048+13\cdot4107e_{h+1}.
+\]
+At a failure the parenthesis is at least three by divisibility.
+Since $338\cdot3+37\cdot33048=26\cdot47068+22$,
+$37R_{h+1}\le11R_h$, hence $3R_{h+1}\le R_h$.
+Failure throughout gives $3^{H-N}R_H\le R_N$ although $R_H\ge1$.
+\end{proof}
+
+For fixed $N$ it therefore suffices that $q_H\le47067$ cofinally;
+any fixed quadratic saving for $F_H$ achieves this. One can
+even search the last $1+\lfloor\log_3(17901H^2+47068)\rfloor$
+indices before $H$ when available, since $R_N\le17901H^2+47068$.
+
+\subsection{Two ordinary counts}
+
+Let $p=p_{m,r}$ count ages from $r$ in $\mathcal P_m$,
+$k=m-a$, $x=x_{m-1}(r)$ and $v=111e_{m,r}+78x$.
+Here $j<x$ means $j<36k$ and $r\in\mathcal L_{n_m+j}$.
+The visit test replaces the age cap by $T^jr<64^m$.
+As $459/13<\alpha<36$, the growth bounds give
+\[
+ \min(x,\lceil459k/13\rceil)\le p\le36(k+1),\qquad
+ \min(p,36k)\le x\le36k .
+\]
+If $p=0$ then $v=0$. Otherwise $e_{m,r}\ge\min(3,p)$ and
+$p\le x+36$, giving $111p\le12v$ by splitting at $p=3$.
+At birth $x=0$ and $v\le333$. Later $e_{m,r}=\min(3,x)$.
+If $x\le p$, then $v\le111\min(3,p)+78p$, so
+$v\le333p$ and $v-80p\le327$. If $x>p$, then $p\ge459k/13$,
+$k\ge1$, so $p\ge36$ and
+$v-80p\le333-(216/13)k\le327$; again $v\le333p$.
+
+Let $I_H^{*}=\sum_{m\le H}\#(\mathcal P_m\cap\mathcal R_m)$,
+summing from row one. Each represented root appears at age zero.
+Summing the bounds proves
+\[
+ \frac{111}{12}P_H\le F_H\le
+       \min\{333P_H,80P_H+327I_H^{*}\}.
+\]
+Thus either $P_H\le4H^2$ or $80P_H+327I_H^{*}\le1376H^2$
+cofinally implies the v20 target by Theorem~\ref{lifetime:transfer},
+then escape by \eqref{lifetime:basecost}. In the first test any
+fixed coefficient below $1377/333=153/37$ works. The mixed bound avoids
+charging every age as a new root. The two-row comparison also
+gives $\liminf C_H/H^2=0$ exactly when $\liminf P_H/H^2=0$.
+
+\subsection{Excluding small heights}
+
+Suppose $1\le B\le H$, $M=H+1-B$, $\lambda(n)<64^B$ and
+$n+d\ge3B-3+39M$ for integer deficit $d\ge0$. At full depth
+the minimum root would supply at least $39M$ lifetime units and
+$36(M-i)$ excess units at $H-i$, $1\le i<M$. With deficit $d$
+these lower bounds lose at most $d$ and $(d-39i)_+$ respectively,
+since the required depth decreases by $39$ per row. Thus
+\begin{equation}\label{lifetime:height}
+ 1404M^2+2925M\le C_H+111d+(d-19)_+(d-20)_+ .
+\end{equation}
+Indeed the full cost is $111\cdot39M+78\cdot36M(M-1)/2$.
+Writing $d=39b+w$, $0\le w<39$, gives
+$78\sum_{i\ge1}(d-39i)_+=d^2-39d+w(39-w)$.
+For $d<39$ this vanishes; otherwise use $w(39-w)\le380$.
+
+At any positive passing horizon $C_H\le1377H^2$ this yields
+\begin{align*}
+ \lambda(39H-36\lfloor H/104\rfloor)&\ge64^{1+\lfloor H/104\rfloor},\\
+ \lambda(34H-36\lfloor H/1404\rfloor)&\ge64^{1+\lfloor H/1404\rfloor}.
+\end{align*}
+Take $B$ equal to each displayed exponent. First use $d=0$ and
+$1404(103/104)^2>1377$. Then use $d=5H$:
+$1404M^2\ge(1402+1/1404)H^2$, the quadratic loss is at most
+$25H^2$, and $2925M>555H$. For escape alone it suffices that
+for each integer $K\ge0$, $C_H+KH<1404H^2$ cofinally:
+a fixed infinite start below $64^B$ contradicts this with
+$K=2808B$ by \eqref{lifetime:height}.
+
+\status{Lean map, v20.}
+See \code{BalanceV20} (\code{bill20}, \code{update20}, \code{escape20}),
+\code{WindowV20} (\code{contract20}, \code{locate20}, \code{transfer20}),
+\code{AgesV20} (\code{price20}), \code{CensusV20} (\code{bare20},
+\code{mixed20}, \code{equivalent20}), \code{DeficitV20}
+(\code{barrier20}) and \code{HeightsV20} (\code{full_height20},
+\code{shorter_height20}, \code{critical20}).
+
+\section{Removing rational relations}
+
+The spacing lemma can now count pairs $(m,r)$, not just rows.
+Give each $1\le m\le H$, $r\in\mathcal R_m$ the weight
+\[
+ w_H(m,r)=111e_{m,r}+78x_{m-1}(r)+111\mathbf1_{m=H}x_H(r).
+\]
+These weights sum to $C_H$ and each is at most $7137H$ since
+each excess is at most $36H$. In particular the terminal cost
+is included before any removal.
+
+Fix $j\ge1$, $H\le2^{32j}$ and $\ell=13j+2$. Select pairs with
+$m\ge42$ admitting the following integer witnesses. Choose
+$0\le t\le3m$ legal from $r$, set $u=m+\lceil t/35\rceil$,
+$z=T^tr$, and take $0\le D<2^j$ with $s=2u-D\ge0$.
+For the total map $R(x)=\lfloor(9x+1)/8\rfloor$ require
+\[
+ y=R^s z\in\mathcal L_\ell,\quad dy+c=9^s q,\quad
+ 1\le d\le2^{4j},\quad |c|\le2^{4j},\quad 1\le q\le2^{7j}.
+\]
+Legality between $z$ and $y$ is deliberately unnecessary.
+This includes the v19 moving periodic blocks with $p\le j$,
+$D\le j$ and $t+s+\ell\le n_m$ on legal row starts:
+$\rho^{35}<64$ gives $z<64^u$, and \eqref{lifetime:mark}
+applied at $z$ gives $d=d_p\le2^{4j}$ and $q\le d8^D$.
+No converse from the signed relation to periodicity is used.
+
+Record $(D,d,c,q,y\bmod 8^\ell)$. Distinct translated indices
+would force $2^{32j+6}\le16|u'-u|\le32H$ by
+Lemma~\ref{lifetime:spacing}, impossible. At equal $u$ the
+equation fixes $y$; strict increase of $R$ recovers $z$.
+Unique descent recovers $r,t$, then $m$. This avoids multiplying
+by the number of possible positions. Choosing one record per pair
+bounds their number by
+\[
+ 2^j\,2^{4j}\,2^{4j+2}\,2^{7j}\,2^\ell=2^{29j+4}.
+\]
+The narrower v19 family has the better bound $2^{26j+3}$.
+
+Let $S_{j,H}^{*}$ be the selected weight and $J_{j,H}^{*}$ its
+complement, including early rows. For $H>2^{768}$ take the least
+$j$ with $H\le2^{32j}$. Then $j\ge25$ and $2^{32j}\le2^{32}H$.
+Since $7137<2^{13}$ and $30j+49\le32j$,
+\[
+ 2^j S_{j,H}^{*}\le 2^j\,7137H\,2^{29j+4}\le H^2,
+ \qquad S_{j,H}^{*}\le H^{2-1/32}.
+\]
+This holds at every such horizon. The progression from fixed
+labels to displaced blocks to signed relations is in
+\code{TagsV18} (\code{dictionary18}), \code{ShiftV19}
+(\code{move_unique19}), \code{SparseV19} (\code{sparse19}),
+\code{ShadowsV20} (\code{covers20}, \code{sparse20}) and
+\code{RemovalV20} (\code{scale20}, \code{residual20}).
+
+\section{Numerical checks and open estimate}
+
+The counts include row one. Compare the current excess $Y_H$
+with its accumulated history $A_H$.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$H$&$P_H$&$I_H^{*}$&$L_H$&$U_H$&$Y_H$&$A_H$&$Z_H$&$C_H$&$1377H^2$\\
+\midrule
+1&15&13&17&17&1&0&1647&1887&1377\\
+2&30&26&32&33&0&1&3048&3630&5508\\
+4&70&52&72&73&2&1&7056&8070&22032\\
+5&88&68&92&95&3&3&9156&10446&34425\\
+6&104&81&105&111&0&6&10311&12123&49572\\
+14&218&174&224&231&0&7&21432&25410&269892\\
+23&351&288&359&366&0&7&33777&40395&728433\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $H=23$ the frequencies of lifetimes $1$ through $6$ are
+$229,42,9,2,1,1$. Thus $284$ distinct active roots give $288$
+root incidences, $Q_H=571$, and $Z_H=12\cdot571+75\cdot359$.
+The boundary contributes $15$ with zero terminal subtraction,
+so $U_H=351+15$ and $B_H=40353$, not $C_H=40395$.
+The base inequality passes at $2$ through $23$; the corrected
+$F$ test first passes at $4$, both ordinary tests at $5$.
+
+\status{Extent of verification.}
+See \code{Flux-v18-Starts.txt}, \code{Flux-v18-Audit.txt},
+\code{Terminal-v18-Audit.txt} and \code{Balance-v20-Audit.txt}.
+The v20 audit independently enumerated rows through $12$;
+later completeness relies on the earlier enumeration.
+\code{ExamplesV20} (\code{values20_1} through \code{values20_6})
+certifies $C_H,Y_H$ for the first six horizons. The $502\,480$
+synthetic deficit tests, including $26\,844$ equalities, check
+column arithmetic, not additional orbits. No sampled row reaches
+the rational selection range.
+
+\status{Open at v20.}
+It would suffice to prove
+$2^j J_{j,H}^{*}+H^2\le2^j\cdot1377H^2$ cofinally at the
+specified scales. Simply bounding the complement by $1377H^2$
+leaves no allowance for the removed weight. Even termination of
+each column gives no such estimate from these identities alone:
+an abstract array with $25a$ new lifetimes of one at row $a$
+has no excess but costs $2775H(H+1)/2$. This is not an orbit
+construction. It isolates the missing arithmetic: control how
+often small roots enter the fixed box at the required depth,
+as well as how long the irregular survivors persist.

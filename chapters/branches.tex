@@ -1,0 +1,958 @@
+\chapter{Cycles and Towers}
+\label{branches:cycles}
+
+For the shortcut map $T(x)=x/2$ on even inputs and $(3x+1)/2$ on
+odd inputs, a repeated value forces eventual periodicity. Without
+repetition the orbit visits any finite set only finitely often.
+Thus the two obstructions are a second cycle and divergence.
+In the Plasma snapshot identified in v21 (\code{e501190a8263}),
+L526 concerns cycles; L527 and L528 separate divergence according as
+checkpoint depths tend to infinity or have a bounded subsequence.
+Together the latter exclusions would give L529. The numbered
+\emph{leads} below are research questions, distinct from these
+L-numbers. We first ask what an exact return forces, then what
+survives when only a finite sequence of runs is prescribed.
+
+\section{Where a return can lie}
+
+On a nontrivial positive cycle write the \emph{least} shortcut period
+as $gP$ and the number of odd inputs as $N=gK$, with $(P,K)=1$.
+List the distinct odd sites cyclically, with
+\[
+ 2^{e_i}x_{i+1}=3x_i+1,\quad \sum_i e_i=gP,\quad
+ m=\min_i x_i,\quad M=\max_i x_i .
+\]
+The preceding equation excludes multiples of three. Multiplication
+gives $\prod_i(3+1/x_i)=2^{gP}$, so for $\lambda=P/K$ we have
+$\log_2 3<\lambda<2$ and $m\le X=(2^\lambda-3)^{-1}\le M$.
+The threshold $X$ need not be close to a typical site.
+
+\begin{example}[What a crossing forgets, v25]
+For a proposed single return of length $P$ and odd count $K$, take
+an upward crossing $x<X<y=T(x)$. Put $z=T^{P-4}y$ and subtract
+the odd count up to $z$ from $K$ to get $a$. A return requires
+$0\le a\le4$ and
+\[
+ \lfloor4y/3^a\rfloor-\lfloor z/4\rfloor\in\{0,1\}.
+\]
+Indeed $16y=3^az+S$, where moving all odd inputs to the end
+maximizes the affine constant at $2^{4-a}(3^a-2^a)<4\cdot3^a$.
+At $(67,42)$, $\lfloor X\rfloor=46$. The crossings $41\to62$ and
+$31\to47$ give $(z,a)=(10,4),(8,4)$ with floor differences $1,0$.
+Both pass, although neither even $z$ can begin four odd steps.
+Starting at 62, the only further crossing in 25 steps is the one
+to 47; the lower barrier $1/[3(2^P/3^K-1)]$ is below one.
+This defeats the unrestricted crossing-only test of Lead 6.
+It is not a record row: on eight successive tested record lows of
+$2^{\lceil K\log_2 3\rceil}/3^K$ from $K=971$ to $5626$, none of
+$1{,}903{,}976$ images even passed the first mark.
+\end{example}
+
+There is a restriction that works for \emph{all} multiplicities.
+Write $E_j=\sum_{i<j}e_i$ from index zero and rotate to a maximum of
+$E_j-j\lambda$, resetting the origin. Then
+$d_j=\lfloor j\lambda\rfloor-E_j\ge0$ periodically. Put
+$\rho=2^\lambda/3$, $U=\rho^K$, $p_j=\rho^j/\sum_{i=0}^{N-1}\rho^i$
+and $H=\sum_{d_j>0}p_j$. Iteration around the lap gives
+\[
+ \frac mX\le\frac{x_0}X
+ =\sum_{j=0}^{N-1}p_j2^{-\{j\lambda\}-d_j}
+ \le A-H/4,\qquad A=\sum_j p_j2^{-\{j\lambda\}},
+\]
+where braces denote fractional part. A displacement loses at least
+half a factor greater than $1/2$. At any index with $d_i=0$,
+$E_{i+j}-E_i<1+j\lambda$ gives $x_i<2X$ by the same iteration.
+
+\begin{proposition}[Endpoint defect, v25]
+Choose $1\le r\le K$ with $3^r\ge X$. For each distinct length-$r$
+factor of $a_i=\lfloor(i+1)\lambda\rfloor-\lfloor i\lambda\rfloor$,
+renumber it from zero and count integer paths
+\[
+ b_0=b_r=0,\qquad 0\le b_{j+1}\le b_j+a_j-1.
+\]
+Let $C_s$ be the total with $s$ positive interior entries. For
+any positive integer $t$,
+\[
+ H\ge\frac{tK/U-\sum_{s<t}(t-s)C_s}{K(r-1+2t)} .
+\]
+\end{proposition}
+\begin{proof}
+An actual path between zero displacements specifies gaps
+$e_j=a_j+b_j-b_{j+1}$ in local indices. Equal preceding gap words
+force endpoint differences divisible by $2\cdot3^r$: subtract the
+two iterates and use oddness. Thus each path accounts for at most
+one endpoint in $(0,2X)$. Charge each window $t$ for each nonzero
+end and one per positive interior entry. The shortfall from $t$
+occurs only between zero ends. Average at the right endpoint:
+a shift back by $j\le r$ costs at most $UH$ since $p_{i+j}\le Up_i$
+even across the cut, and $\max p_i\le U/K$ by the last $K$ weights.
+This gives the asserted inequality without paying a factor $U^g$.
+\end{proof}
+
+For example, if $P-K\log_2 3\to0^+$ and $X\le K^{2+o(1)}$ as
+$K\to\infty$, take $r=\lceil\log_3 X\rceil$, $t=\lfloor .124r\rfloor$.
+There are at most $r+1$ phase intervals for the carries $a_i$.
+In a positive excursion of length $l$ the increments $u_j$ into its
+positive sites satisfy $\sum(1-u_j)\le l-1$ with nonnegative
+summands, giving at most $4^l$ choices. Hence
+$C_s\le(r+1)\binom{r-1}{s}4^s$. With $h(c)=-c\ln c-(1-c)\ln(1-c)$,
+$h(.124)+.124\ln4<(\ln3)/2$, so the shortfall sum is $o(K)$.
+The $K$ phases permute the uniform grid and $U\to1$, whence
+$A\to1/(2\ln2)$ and
+$\limsup m/X\le1/(2\ln2)-.124/(4(1+.248))<.69651$.
+The distinct-endpoint argument cannot count merging branches at
+one prescribed exit (Lead 5).
+
+\section{How far apart must odd sites be?}
+
+\begin{lemma}[Shift comparison, v25, v30, v34]
+For $0<h<N$ let $S_{i,h}=\sum_{j<h}\log_2(3+1/x_{i+j})$,
+starting at $j=0$. If $M\le9m+1$, then $h\lambda$ is nonintegral
+and $\lfloor h\lambda\rfloor<S_{i,h}<\lceil h\lambda\rceil$ for every $i$.
+\end{lemma}
+\begin{proof}
+For an integer $b$ put $b_i=b-(E_{i+h}-E_i)$ and
+$1+z_i=2^{S_{i,h}-b}=x_{i+h}/(2^{b_i}x_i)$. Distinct odd sites
+give $z_i\ne0$. The update yields
+\[
+ (3x_i+1)z_{i+1}=3x_i z_i+2^{-b_i}-1.
+\]
+Mixed signs force $z_i>0>z_{i+1}$ somewhere, hence $b_i>0$ and
+$0<3(x_{i+h}-2^{b_i}x_i)<2^{b_i}-1$. The difference is odd,
+so $b_i\ge3$. Below $16m$ only $b_i=3$ and difference one remain.
+Writing $x=x_i$, the next two odd sites after $8x+1$ are
+$6x+1$ and $9x+2$, by exact divisions by four and two. This
+contradicts the width assumption. The common sign for each $b$
+must be the sign of the mean $h\lambda-b$, proving the assertion.
+\end{proof}
+
+For $g>1$ take $h=jK$, $b=jP$, $1\le j<g$. The mean is zero,
+so each shift forces a crossing. This proves $M\ge9m+2$, improving
+the $8m+1$ in v25. Below $16m$ the $g-1$ witnesses $x$ are distinct:
+$x$ fixes its partner and hence its shift. Repeating a shorter lap
+by choice would invalidate this argument.
+
+\begin{theorem}[Joint histories, v38]
+If $m\ge100000$, $M<10m$ and $g\ge3$, then for $\Delta=M-9m-2$,
+\[
+ g-1\le\max\{(\Delta/12)^{1/2},
+                  3^{-62}(\Delta/12)^{149/200}\}.
+\]
+In particular $\Delta\ge12(g-1)^2$ for $g-1\le3^{126}$.
+\end{theorem}
+\begin{proof}
+Each $x$ lies in $[m,m+\Delta/9]$ and is $3\bmod4$, since otherwise
+the next odd site after $9x+2$ would be $(27x+7)/2>10m$.
+Take the least $r\ge0$ with $3^r>\Delta/36$. A preceding history
+fixes $x\bmod 3^r$, hence at most one witness by spacing modulo four.
+Two witnesses force $r>0$, so $3^r\le\Delta/12$.
+
+Follow $x,8x+1$ backwards to $u_i,v_i$; let $a,b$ be the cumulative
+gaps at depth $i$, initialized at $0,3$ respectively. Each gap is
+at most four. Both $2^a/3^i$ and $2^b/3^i$ lie in $[.9,10.01]$:
+the first equals $(u_i/x)\prod_{j=1}^i(1+1/(3u_j))$, the second
+has denominator $x+1/8$ in place of $x$ and uses $v_j$.
+Both denominators are below $10m/9$ and the products are below
+$1.001$ since $r\le1+\log_3 m\le m/1000$.
+
+Set $A=(a-b)_+$, $B=(b-a)_+$, $z=2^Av_i-2^Bu_i$, where
+$t_+=\max(t,0)$. From $(0,3,1)$ extend by gaps $e,f$ from 1 to 4
+to $(a+e,b+f,z')$, retaining the scale bounds and integral
+\[
+ z'=\frac{2^{e+f}z+2^{B+f}-2^{A+e}}{3\cdot2^{\min(A+e,B+f)}} .
+\]
+This follows by substituting $3u_{i+1}=2^e u_i-1$ and its partner.
+Sum path multiplicities, not distinct triples, to get $F_i$.
+At depth six there are four paths but three triples. The v38
+integer certificate (\code{audit_v38.py}) gives
+\[
+ F_i^2\le3^i\ (0\le i\le256),\qquad
+ (69F_{256}3^{62})^{200}<3^{149\cdot256}.
+\]
+Independent uncompressed enumeration agrees through $F_{20}=1833$.
+
+For $r>256$ continue only the first history. Fix one of 23 intervals
+$[\tau,\tau+.005]$, $\tau=1+j/200$, $0\le j\le22$, containing $x/m$.
+Then $.995\le\tau 2^{a_i}/3^i\le10.01$, writing $a_i$ for the
+first cumulative gap. At a cut $s$ choose $d$ so
+$\xi=\tau2^d/3^s\in[1,2)$. Enclose $\xi$ in a grid cell
+$[l/400,(l+1)/400]$. At offset $i$ allow integer levels $h=a_{s+i}-d$
+for which this cell times $2^h/3^i$ meets $[.995,10.01]$.
+Start at the least allowed level and sum preceding weights strictly
+below each new level. This dominates every fixed starting level.
+The maximum total $V_i$ over the 400 cells satisfies, by the second
+v38 calculation,
+\[
+ V_{512}^{200}<3^{149\cdot512},\qquad
+ V_i^{200}\le3^{149i+200}\quad(1\le i\le512).
+\]
+The cell is fixed by $\tau,s$; charge the 23 choices only once.
+Complete blocks and one remainder therefore give
+$g-1\le69F_{256}3^{149(r-256)/200}$. Combine with the short case
+$g-1\le F_r$ for $r\le256$ and use $3^r\le\Delta/12$.
+\end{proof}
+
+\status{Coprime rows.}
+With $g=1$ no aligned shift exists. Assume $M\le9m+1$, rotate
+to $x_0=m$ and write $\log_2(x_i/m)=l_i+u_i$ with integer part
+$l_i$ and fractional part $u_i$. The lemma gives
+$E_i+l_i=\lfloor i\lambda\rfloor$. Subtract at two indices:
+the sign of $u_j-u_i$ must equal that of $R_j-R_i$, where
+$R_i=iP\bmod K$ in $[0,K)$. Thus $R_i$ is the rank of $u_i$.
+For $K>2$,
+\[
+ 2^{u_2}=(3+1/m)(3+1/x_1)/8>(9m+1)/(8m).
+\]
+Level three therefore requires $R_i<R_2=2P-3K$.
+
+Here is the v34 transfer certificate. Count paths with
+$0\le l_{i+1}\le\min(3,l_i+a_i-1)$, deleting level three whenever
+the phase $\{v+i\lambda\}\ge2\lambda-3$, with starting phase $v$.
+For $r$ gaps the cuts $\{-i\lambda\}$, $-2\le i\le r$, fix all
+carries and deletions on each half-open cell. Start with unit counts
+at allowed levels. For $1054/665<\lambda<485/306$ the maximum
+cell total $V_j$ satisfies
+$V_{665}^{100}<3^{73\cdot665}$ and $V_j\le8\cdot3^{.73j}$ through
+665. The mediant $1539/971$ suffices for this finite check:
+the endpoint determinant is one, so no interior denominator is
+below 971, while a cut interchange requires one at most 667.
+
+Take $r=\lceil\log_3(2X)\rceil$. At a fixed terminal level the
+width is at most $4m$ (open at the upper end if equal), so gap
+separation allows one endpoint per path. Within each full cell
+all subblock patterns are fixed. Multiplying block maxima gives
+\[
+ K\le8(r+3)3^{.73r}.
+\]
+Thus $M\ge9m+2$ eventually if $X\le K^{a+o(1)}$ with $a<100/73$
+in this slope interval. In particular $1\le K(P\ln2-K\ln3)^3\le2$
+gives $X\asymp K^{4/3}$, beyond the reach of the v30 estimate
+$gK=O(X^{4/5})$ under $M<16m$. Neither argument excludes wide cycles.
+
+\section{What a tall run determines}
+
+For Lead 7 put $Y=x+1$. A run of $a$ odd steps and one even step
+sends $Y$ to $\lambda_aY+1/2$, $\lambda_a=(3/2)^a/2$.
+The inverse $(2/3)^a(2Y'-1)$ has binary order exactly $a$ in
+$\mathbb Z_2$. A pure tower has $a_j\to\infty$; it diverges since
+eventually $\lambda_{a_j}\ge9/8$. With $b$ odd steps left in a run,
+the present and next entrance give scores
+$3b$ and $3a_{j+1}-2b-2$ for the maximum of
+$3\operatorname{ord}_2(T^k(x)+1)-2k$ from the present state.
+Their maximum is at least $(9a_{j+1}-6)/5$. Thus at checkpoints
+where the present attains the maximum the depths tend to infinity.
+L527 would exclude pure towers; the converse is not supplied by
+v26. The free ramp in the setting of L15006 and the staircase below
+are particular schedules.
+
+\status{The fixed divisor.}
+Each sample is affine in one entrance $t$. Suppose a determinant
+$D(t)$ of size $m$ has leading coefficient $J\ne0$ in degree $m$
+and takes integer values on the progression $t_0+hk$ prescribed
+by the sampled word and its extra runs on either side,
+where $h$ has only primes two and three. Its fixed divisor $G$ is
+the gcd of the first $m+1$ values: Newton differences reconstruct
+all others and the last difference is $m!h^mJ$. Away from six this
+caps all divisibility common to the word, even for positive followers
+alone, by translating to a positive block.
+
+For example take $a_j=2+\lfloor\sqrt j\rfloor$ from $j=0$, so
+depth $d$ lasts $L_d=2d-3$ runs. Write $Y_{d,i}$ for the state after
+$i$ runs of depth $d$. Centering gives
+\[
+ H_{d,i}=(3^d-2^{d+1})Y_{d,i}+2^d=\lambda_d^i H_{d,0}.
+\]
+For the determinant of $H_{m+i+j,i}$, $0\le i,j<m$, with complete
+depths $m-2$ through $3m-1$ prescribed and $t=Y_{m,0}$, v26 obtains
+\[
+ \log_2(|D(t)|/G)\ge
+ \bigl((14/3)\log_2 3-6\bigr)m^4-O(m^3)
+\]
+on positive followers. The two quartic terms come from the odd
+clock $S(d)=\sum_{k=m}^{d-1}kL_k$: convexity minimizes the sum
+on the reverse diagonal and maximizes it on the diagonal.
+Thus $\operatorname{ord}_3 J\ge(14/3)m^4-O(m^3)$ and
+$\operatorname{ord}_2 J\ge-6m^4-O(m^3)$, while the actual orders
+cost only $O(m^3)$ by unique reverse minima: the entry costs at
+two and three are $(d+1)(L_d-i)+d$ and $d-1+id$ respectively
+for $d=m+i+j$, $m\ge4$. Their adjacent mixed differences are
+3 and 1, so exchanging any increasing pair lowers the cost.
+For real magnitudes
+the adjacent mixed log differences are bounded below by a positive
+multiple of $m$ for large $m$; sorting permutations costs that much
+per inversion, so the diagonal dominates for both slopes and values.
+In particular $\log_2|D/J|\ge-O(1)$. The fixed-divisor bound
+then adds $\operatorname{ord}_2 J+(\log_2 3)\operatorname{ord}_3 J$
+and subtracts the actual orders in the same units and $\log_2(m!)$.
+This is an obstruction to this determinant argument, not to towers.
+
+\status{Restricting the height first (v31).}
+A word of $n$ runs and $J$ odd steps has
+$QY'=PY+G$, now with $P=3^J$, $Q=2^{J+n}$ and affine constant
+$G$ initially zero, updated to $3^aG+2^aQ$ using the old $Q$.
+For depths at least two, $G/P=\frac12\sum_{k=1}^n
+(\prod_{j<k}\lambda_{a_j})^{-1}<4$. Split a suffix into halves
+$L,R$. If $r_L$ is its left entrance representative modulo $Q_L$
+and $z$ the corresponding exit, all lifts are
+$(r_L+Q_Lu,z+P_Lu)$. For right entrance $y$ the least compatible
+$u$ is $[(y-z)P_L^{-1}]_{Q_R}$, brackets denoting least residue.
+An entrance below $2^E$ requires $u/Q_R<2^E/(Q_LQ_R)$.
+
+For $a_j=2+j+\varepsilon_j$, $\varepsilon_j\in\{0,1\}$,
+$0\le j<86$, split the last 40 runs into two twenties.
+The v31 sorted residue lists at $E=2722$ reduce $2^{40}$ pairs
+to 1,117 exact reconstructions. Of 50 below the cap, the counts
+at $\operatorname{ord}_3(2Y_{46}-1)=0,1,2$ are $36,12,2$.
+The incoming run requires at least 47 since
+$2Y_{46}-1=3^{a_{45}}Y_{45}/2^{a_{45}}$. Hence
+$2^{2722}\le Y_{46}<(x+5)3^{1173}/2^{1219}$, forcing
+$x>2^{2081}$ instead of the reported $2^{1594}$.
+
+For the staircase through depth 32 the full clock is 22,258.
+A shifted rational entrance $A/B$, $B>0$ odd, gives a vector
+$(A,B)$ in the lattice $A\equiv-GP^{-1}B\bmod Q$.
+Two-dimensional basis reduction in v31 gives minimum squared norm
+strictly above $2^{22255}$, hence $|A|+4B>2^{11127}$.
+Neither finite exclusion proves that every infinite schedule fails.
+
+\chapter{Two Legal Digits}
+\label{branches:digits}
+
+Consider $57\to64\to72\to81\to91$ under
+$f(M)=M+\lfloor M/8\rfloor$. The first four residues modulo eight
+are $1,0,0,1$; the next is 3. In W0, \emph{escape} means leaving
+$\{0,1\}$ in these residues. Write $M_i=f^i(M)$,
+$d_i=M_i\bmod8$, $\rho=9/8$. On legal steps,
+\[
+ 8M_{i+1}=9M_i-d_i,\qquad 8x_{i+1}=9x_i+b_i,\quad
+ x_i=M_i-1,\quad b_i=1-d_i .
+\]
+The shortcut state $2x_i-5$ then reads the parity triple
+$(1,1-b_i,b_i)$ (v21). This is only one aligned itinerary.
+Let $E(n)$ be the least $M\ge2$ legal for $n$ digits.
+W0 is $E(n)\to\infty$, since a bounded nondecreasing integer
+minimum stabilizes. For any octal word $w$ the entrance class is
+\[
+ r_n(w)=\left[\sum_{i=0}^{n-1}8^i9^{-i-1}w_i\right]_{8^n}.
+\]
+Here and below brackets denote least residues with odd denominators
+inverted. Reduction modulo eight forces the first digit; applying
+$f$ removes it. This proves uniqueness in both directions.
+
+\section{When does a finite relation propagate?}
+
+\status{Chains and sections (Lead 1).}
+For $d\ge4$ take edges $M\to f(M)$ from $2\le M\le B=\lfloor8^d/9\rfloor$
+legal for $d$ digits. The $e$ edges form $c$ chains since $f$ is
+injective and increases strictly here. Seek rational polynomials
+$P(z,T)$ of respective degrees $<k,<e+b$, with
+$P(z,f(M))=zP(z,M)$. On chain $i$ of length $\ell_i$ the values
+are $z^jp_i(z)$ at vertices $v_{ij}$, $0\le j\le\ell_i$, with
+$\deg p_i<k-\ell_i$ (zero if $\ell_i\ge k$).
+For $0\le b\le c$ the only further equations are
+\[
+ \sum_{i,j}z^jp_i(z)\frac{v_{ij}^t}{W'(v_{ij})}=0
+ \quad(0\le t<c-b),\qquad W(T)=\prod_{i,j}(T-v_{ij}).
+\]
+Indeed these are the first Laurent coefficients at infinity of
+the vertex interpolant divided by $W$. Their vanishing enforces
+the degree bound exactly. If $\eta$ of the $k(c-b)$ scalar rows
+are redundant, the dimension is
+$\sum_i(\ell_i-k)_++\eta-(e-kb)$ by counting coefficients.
+Dimension $\le D$ therefore gives maximum length
+$s=k+e-kb+D$ as an upper bound, whence
+$E(d+s)>B\rho^{-s}$: otherwise states through time $s$ supply
+$s+1$ edges. For $k=8d$, $b=\lfloor e/k\rfloor$, v21 certifies
+dimension zero at $d=10,\ldots,15$. Indeed, coefficient by
+coefficient in $z$, interpolate at the $e$ targets using the
+previous coefficient's source values (initially zero). Each stage
+adds the target vanishing polynomial times a free polynomial of
+degree $<b$. The final source values must vanish. This terminal
+map has rank $kb$ modulo $32{,}000{,}011$ (distinct vertices
+remain distinct), hence over $\mathbb Q$.
+At $d=15$ the rank is 3,600, but $s=162$ versus
+actual maximum six. The cofinal dimension bound $D=d$ remains open.
+
+A different rank in v35 measures how long a prefix resists a
+low-degree certificate. For sufficiently large multiples $n$ of 512 put
+\[
+ D=n/16,\quad H=\rho^n,\quad G=2^{n/128},\quad
+ \ell=n/512,\quad p=\min\{j:8^j>16G^2H\}.
+\]
+On binary words use multilinear polynomials. Take the rational
+span of integral sections $AX_0-B$ with degrees of $A,B$ at most
+$D-1,D$, respectively, $B\equiv r_nA\bmod 8^n$ and
+$H\|A\|_\infty+\|B\|_\infty<8^n/G$ on the cube.
+Let $C_n$ be the rank modulo this span of indicators $I_z$ of
+prefixes $z=uv$ of length $p$, $|u|=\ell$, for which
+$M=r_{p-\ell}(v)\in(\rho^\ell,H]$. If $N_j$ counts integers
+in that interval legal for $j$ digits, then
+\[
+ \begin{gathered}
+ 2^\ell N_{n-\ell}\le C_n\le2^\ell N_{m-\ell},\qquad
+ m=D-1-J(n/128+2),\\
+ J(k)=\max\{j:j(3j-1)/2+\operatorname{ord}_2(j!)<k\}.
+ \end{gathered}
+\]
+
+To see the degree saving, pull $M$ back along $u$ to $a/g$ in
+lowest terms, $g\le9^\ell$. A full survivor kills all sections
+by evaluation: $gB-aA$ is divisible by $8^n$ and smaller in
+magnitude. The evaluations separate the corresponding indicators.
+Conversely, if the candidate first fails at $f_0<m$, partition
+the cylinder of $z$ by first disagreement $t\le f_0$. Use the
+unreduced affine sum for $r_n$ here. On each such face
+$gr_n-a=2^e L$ with $e=3t+\eta$, $0\le\eta\le2$, and $L$ odd
+affine with later increments of orders $3i-\eta$, $i\ge1$.
+Set $k=\lfloor\log_2(G/g)\rfloor+2$, $C=8^n/2^k$. Solve
+\[
+ A\equiv 2^{3n-e-k}L^{-1}\pmod {2^{3n-e}},\qquad
+ aA\equiv-C\pmod g,\qquad B=(aA+C)/g .
+\]
+In the geometric expansion of $L^{-1}$ a mixed difference of
+order $j$ requires every selected increment and gains at least
+$\operatorname{ord}_2(j!)$ beyond their orders: each repetition
+costs at least one bit, covering the multinomial denominator.
+Thus only degree $J(k)=O(\sqrt n)$ survives. There are
+$\exp(O(\sqrt n))$ possible supports since their weights $3i-2$
+sum to less than $k$ (bound the generating product at
+$e^{-1/\sqrt k}$). Centered coefficient lifts therefore fit the
+size bound since $g/G\le(9/16)^\ell$ and $8^p>16G^2H$.
+Disjoint faces give $gB-aA=C I_z$ after assembly. The slope
+term belongs to the span since $8^{n-p}I_z(gX_0-a)$ times any
+free monomial within the degree budget is a section. Thus $I_z$
+vanishes in the quotient. Cofinal $C_n<2^\ell$ would imply W0:
+an infinite follower's state after $\ell+1$ steps eventually lies
+in the interval by $\rho^i(M-1)\le M_i-1$ and $M_i\le\rho^i M$.
+The upper bound has not excluded the remaining survivors.
+
+\begin{proposition}[Fixed offset, Lead 2, v22]
+Let $R(s,i)$ be one if $s+2$ is legal through the first $i$
+digits and digit $i$ is 1 or 7, zero otherwise. Let $a_m$ be
+the maximum number of initial rows $s=0,1,\ldots$ annihilated by
+a nonzero $\mathbb F_2$-combination of columns $0,\ldots,m-1$, possibly
+infinite. W0 follows if for increasing widths $m_j$,
+\[
+ (a_{m_j}+2)/\rho^{m_{j+1}-1}\longrightarrow\infty .
+\]
+\end{proposition}
+\begin{proof}
+A terminal illegal 7 is visible, but along an infinite legal
+trajectory each row at $M_i-2$ reads the shifted digit sequence.
+Since $M_i\le\rho^i M$, the maximizing monic shift polynomial
+$P_j$ vanishes on that sequence for at least $m_{j+1}$ initial
+shifts eventually. If $P,Q$ have degrees $d,e$, $P$ vanishes
+for $e$ shifts and $Q$ throughout a length-$N$ window, then
+$Q(Pd_\bullet)=P(Qd_\bullet)=0$ wherever both products fit.
+Monicity of $Q$ propagates the initial zeros of $Pd_\bullet$
+through shift $N-d-1$. Work backwards from arbitrarily long
+windows to one fixed $P_j$. A finite binary recurrence is eventually
+periodic. Equal tails at $i<j$ imply
+$8^r(M_{j+r}-M_{i+r})=9^r(M_j-M_i)$ for every $r$, impossible
+since $M_j>M_i$.
+\end{proof}
+
+On one progression of step five, a lower asymptotic frequency of
+$a_{m+5}\ge2a_m$ above $5\log_2\rho=.849625\ldots$ suffices:
+failures still preserve
+$a_m$ by padding, and $a_1=5$. All 595 comparisons over offsets
+and widths fitting 39 columns passed in the fresh v22 computation.
+In namespace \code{Escape}, \code{RamCollatzOverlapV22} proves
+\code{commute22}, \code{propagate22}, \code{overlap22},
+\code{infinite22}, \code{periodic22}, \code{no_jet22} and
+\code{escape22}; \code{RamCollatzCutoffV22} supplies \code{row22},
+\code{window22} and the conditional \code{ladder22}. The frequency
+hypothesis is neither proved nor part of those checks.
+
+\section{How many small starts survive?}
+
+In shifted coordinates let $p_m$ count $3\le x<64^m$ legal for
+$3m-2$ steps, $P_H=\sum_{m=1}^H p_m$. The v33 comparison with
+the v20 lifetime test is $111L_{H-2}+78A_{H-2}\le333P_H$
+for $H\ge3$. Here a root $r\ge3$ has no legal predecessor.
+Write $a=\min\{m\ge1:r<64^m\}$ and let $D_h(r)$ count successful
+prefix lengths $3a-2+j$ for $0\le j<39(h+1-a)$. Then
+$L_h=\sum_r D_h(r)$ and
+$A_h=\sum_{i=0}^{h-1}\sum_{r:a\le i}(D_i(r)-3(i+1-a))_+$.
+Thus $P_H\le4H^2$ cofinally suffices because $1332<1377$.
+
+\begin{theorem}[Two scales, v33 and v37]
+Writing $u_m=(p_m+1)/4^m$, one has
+\[
+ P_H\ll4^HH^{-.0185},\qquad
+ \sum_{m\le H}u_m\ll H^{.843},\qquad
+ \sum_{m\le H}u_m^2\ll H^{.749}.
+\]
+\end{theorem}
+\begin{proof}
+For $m\ge2$, $0\le t\le m-2$, put $n=2m+t$,
+$\delta=8^{-t}$. Let $\mu$ be the distribution of
+$[-r_n(b)]_{8^n}/8^n$ for uniform input bits $b$.
+The interval $[0,\delta)$ selects exactly the ordinary representatives;
+zero is extra, so $u_m\le2^t\mu([0,\delta))$, with equality at
+$t=m-2$. Independence holds before this selection. For integer $a$,
+\[
+ |\widehat\mu(a)|=\prod_{j=1}^n|\cos\pi y_j|,\qquad
+ y_j\equiv\frac{[a9^{j-1-n}]_{8^j}}{8^j}\pmod1
+ \quad(-1/2\le y_j<1/2).
+\]
+
+The long factors give decay even at fixed frequency. For
+$s\ge50000$, $8^s\nmid a$, $19s\le n$, v37 proves
+$\sum_{j=s}^{19s-1}y_j^2\ge.01306$. Indeed the integers
+$z_j=9y_j-8y_{j+1}$ must jump away from zero between $s+400$
+and $19s-402$: otherwise growth by $\rho$ from magnitude at least
+$8^{-s-400}$ violates centering. If $\sum z_j^2\ge4$ within the
+block the energy is at least $4/17^2$. Otherwise there are at most
+three unit jumps. Choose runs of 128 zeros on either side of the
+interior jump, possible since only two others remain. At their
+starts $|y_j|\le(8/9)^{128}/2$. Keeping the intervening jumps
+and extending with zero jumps on the line changes the comparison
+of norms by at most $3(8/9)^{128}/(2\sqrt{1-(8/9)^2})<2\cdot10^{-6}$
+by geometric summation. Backward impulse responses have Gram
+entries $(8/9)^{|i-j|}/17$. Two opposite adjacent jumps minimize
+the energy at $2/153$; three cost at least $1/17$ since their
+energy times 17 is $1+2(1\pm u)(1\pm v)$ for successive gap
+powers $u,v$ of $8/9$. This proves the stated bound.
+
+For $B\le m<2B$, $1\le a\le B$, use successive blocks starting
+at $50000+3\lceil\log_8(2B)\rceil$, multiplying starts by 19.
+Since $|\cos\pi y|\le e^{-\pi^2 y^2/2}$ their product is
+$O((\ln B/B)^\gamma)$, $\gamma=.01306\pi^2/(2\ln19)$.
+On $A\le a<2A$ the disjoint first $\lfloor\log_8 A\rfloor$
+factors average at most a constant times $A^{-\beta}$:
+complete periods and condition down the octal lifts, each costing
+at most $1/(8\sin(\pi/16))=8^{-\beta}$ by geometric summation.
+Smoothing an arc $I$ of length $\delta\ge B^{-1/2}$ at scale
+$B^{-1/2}$ gives Fourier weights
+$O(\min(\delta,1/a,\sqrt B/a^2))$. Splitting bands at $1/\delta$
+gives error
+\[
+ |\mu(I)-\delta|\ll B^{-1/2}+(\ln B/B)^\gamma\delta^\beta.
+\]
+Take $t=\lfloor.02775\log_8 B\rfloor$; the error is $o(\delta)$,
+so $u_m\ll m^{-.0185}$, proving the first estimate by summation.
+
+For the other two estimates fix $t$ across the block and average
+over $m$. After removing powers of eight from $a$, the short
+factors vary through $81^{-m}$; $\operatorname{ord}_2(81^d-1)
+=4+\operatorname{ord}_2 d$ gives full lifts above modulus 16.
+The squared cosine averages to $1/2$. Thus for $p=1,2$ the
+normalized row $L^p$ norms of the short product are
+$O(B^{-\beta_p})$, $\beta_1=\beta$, $\beta_2=1/6$.
+Sum the Fourier weights and take $t=\lfloor(\gamma+\beta_p)
+\log_8 B\rfloor$ to obtain
+$\|u\|_p\ll B^{-2(\gamma+\beta_p)/3}(\ln B)^{1+\gamma}$.
+Dyadic summation gives the claimed powers.
+\end{proof}
+
+The continuation counts at $m=6$ are $1036,256,66,17$ including
+zero, so $p_6=16$. Even $p_m=36m$ eventually would satisfy all
+three estimates but violate the quadratic sufficient condition.
+
+\status{Which tail matters (Lead 8)?}
+For unshifted mixed binary words of length $k$, fix the first
+change $0^j1$ or $1^j0$, leaving $h=k-j-1$ free bits. Continue
+the least marks $r_k$ by $f$ even after failure. For the first
+$1\le t\le(\ln h)/200$ further digits $D_i$, v23 gives
+$\operatorname{Var} C=210t+O(t^2h^{-.008})$ for
+$C=\sum_iD_i(D_i-1)$ as $h\to\infty$:
+the continuation cells have relative error $O(h^{-.008})$
+against uniform octal words by the free-bit cosine product.
+Thus about $2^h4^{-t}$ marks still survive. This is far from the
+test $(2^h-1)\operatorname{Var}C<(\mathbb E C)^2$ on every face
+cofinally at total depth $2^{k-1}$. A single zero would contradict
+that inequality by Cauchy on the other $2^h-1$ marks.
+
+At depth $2k$ let $H$ count forbidden digits in the last $k$.
+Any square $q(H)^2$ with $q(0)=1$ majorizes survival. To see why
+the choice of square matters, put $r=\lceil k/4\rceil$,
+$a=\lceil.35k\rceil$, $n=k-a$ and use the v29 difference
+\[
+ G_j(x)=(-1)^j\Delta^j\left[\binom{x}{j}\binom{x-n-1}{j}\right],
+ \qquad q(H)=G_r(H-a)/G_r(-a),
+\]
+where $\Delta$ is forward difference. The two endpoint zero strips
+allow summation by parts $j$ times, giving orthogonality on
+$0,\ldots,n$ and squared norm
+$D_j=\binom{2j}j\binom{n+j+1}{2j+1}$ by Vandermonde.
+Hence the total for $H\ge a$ is at most $2^kD_r/G_r(-a)^2$.
+Newton expansion gives
+\[
+ G_j(-a)=\sum_{i=0}^j\binom{n-i}{j-i}
+                  \binom{j+i}{i}\binom{a+i-1}{i}.
+\]
+Stirling at $i/k\simeq.1824$ gives
+$\log_2(G_r(-a)^2/D_r)>1.0023k-O(\log k)$.
+At $.348$ instead, v29 bounds $\sum_{j\le r}G_j(-a)^2/D_j$
+by $2^{.9986k+O(\log k)}$; Cauchy at $-a$ then precludes
+uniform suppression of arbitrary histograms by this degree.
+At $k=22$, using $a=10$, only 3,043 marks remain below the cut;
+their score plus the certified discarded bound is below $.139$.
+The actual low-count tail remains uncontrolled asymptotically.
+
+\section{Which frequencies detect a follower?}
+
+\status{Conditioning before taking moments (Lead 3).}
+Let $n$ be a positive multiple of 10,000, $w=\lceil\sqrt n\rceil$,
+$L=19(n-1)+24$. Assume $2\le M\le1+.03n8^{n-1}$ is legal for $L$
+digits. On $0\le i<n$ choose $u_i\in\{0,\ldots,8\}$ uniformly
+subject to sum 300 in each consecutive block of 10,000.
+Set $O_i=f^i(8)$, $H=\sum u_iO_i+U$, $Y=\sum u_iM_i$, with
+independent uniform $U\in\{0,\ldots,w-1\}$. A star conditions two
+independent copies on $H=H'$. For $D=Y-Y'$ and $q=8^j$, write
+$p_q=\Pr_*(\operatorname{dist}(D,q\mathbb Z)\ge q/32)$.
+
+The Ram moment calculation in v27 differentiates the label
+parameter before projection onto equal references. Writing
+$C_r(s)=\mathbb E[\mathbf1_{H=s}Y^r]$ gives
+\[
+ \mathbb E_*D^2=
+ \frac{2\sum_s(C_0(s)C_2(s)-C_1(s)^2)}{\sum_s C_0(s)^2}.
+\]
+More generally, with independent block contributions $(H_a,Y_a)$,
+including noise, let $c_a,R_a$ be the midpoint and length of the
+label range. Integrate the product of
+$A_a(t,x)\overline{A_a(-t,x)}$ over $[0,1]$, where
+$A_a=\mathbb E\exp(t(Y_a-c_a)+2\pi\mathrm i xH_a)$.
+Bounding each product by the mean of the two squared moduli
+restores the same collision after integration. Thus
+\[
+ \mathbb E_*e^{tD}\le
+ \mathbb E_*\prod_a\cosh(t(Y_a+Y'_a-2c_a))
+ \le e^{t^2\sum_a R_a^2/2}.
+\]
+There is no extra reciprocal collision probability.
+
+If two sites in one block have $|O_i-O_l|\le w/2$, move one unit
+from $i$ to $l$ and compensate in $U$. For native separation
+$\operatorname{dist}(M_i-M_l,q\mathbb Z)\ge q/32$, v27 gives
+$p_q\ge1/610000$. Indeed restricting to $u_i\ge1,u_l\le7$ costs
+a factor at most $2+9998/37+9998/9961<274$ in reference histogram
+$\ell^2$ norm by translating donor and recipient classes (at least
+37 donors when $u_i=0,u_l\le7$, at most 37 full sites).
+Two translates cover the noise interval. Squaring and allowing
+multiplicity two gives $1/(2\cdot548^2)$: for separation at least
+$q/16$ compare switched and original differences; otherwise compare
+the two opposite switches on the two copies.
+
+Failure ($p_q<1/610000$) at $q\ge512$ therefore forces close residues through
+the last $O_i\le w/2$ within each block. Drop a final partial block
+shorter than 16 and let $k$ be the last remaining index, raised
+to 22 if smaller (the extra adjacent reference increments are
+at most eight). For $k+j\le L$, v27 and v32 obtain
+\[
+ M\equiv m\pmod{8^{k+j}},\qquad -6q/w\le m\le1+6q/w.
+\]
+Indeed centered adjacent differences $d'_i$ satisfy
+$8d'_{i+1}-9d'_i=d_i-d_{i+1}$ exactly since $17q/32+1<q$.
+The lifts $8d'_i+d_i$ contract towards $[0,1]$ backwards; testing
+both ends of each full block limits its final excess to $q/30$
+and the next initial excess to $q/20$, preventing a wrap at joins.
+
+For $A\ge1$ and $q$ the least octal power at least $Aw$, still
+under these size and length hypotheses, $E(d)>1+48A$ at $d\le k+j$
+leaves only $m=0,1$ by reflection $m\mapsto1-m$. At the first
+change $h$ of the constant prefix, $(M-d_0)/8$ has distance at
+least $8^{h-1}$ from $8^h\mathbb Z$, so sites zero and one work
+at level $8^h$. The cap ensures a change. The v32 fresh $E(38)$
+test gives $A=10^{21}$, improving $10^{16}$ in v27; $10^{38}$
+uses completeness of v18 at depth 67. This does not give every
+fixed $A$.
+
+\status{Rational followers (Lead 4, v32).}
+Independently take any $n\ge2048$ legal digits of $M$. Suppose
+they also admit $p_i/q$ in the recurrence, $p_i$ integral,
+$q>0$ odd, $(p_0,q)=1$, $|p_0|\le276480H$, $q\le3840H$ for a new
+integer $H\ge1$. Let $Q=8^j$ be the least octal power at least
+$(nH)^4$, with $2j\le n$. Subtraction gives $Q\mid qM_i-p_i$ for
+$i<j$; reduction modulo $q$ gives $(p_i,q)=(9^i,q)$.
+Unless $q$ is a power of three, $M_i/Q$ thus differs from a
+nonintegral fraction of denominator $q$ by $p_i/(qQ)$.
+
+A common list of $O(\log(2H))$ frequencies $1\le r\le4096H$
+has mean cosine $\cos(2\pi rt)$ at most $7/16$ at all these
+nonintegral fractions $t$. Indeed the absolute difference of two
+uniform draws from $0,\ldots,4096H$ (replace zero by one) has
+mean response at most $(3840/8192)^2$ by geometric summation.
+Hoeffding and a union bound over fewer than $(3840H)^2$ fractions
+suffice with $\lceil100\ln(3840H)\rceil+1$ draws.
+The phase error costs less than $1/64$ in cosine since
+$|p_i/q|\le\rho^j(276481H)$ and $\rho^j<Q^{1/16}$.
+Some common $r$ therefore gives
+$j^{-1}\sum_{i<j}\cos(2\pi rM_i/Q)<1/2$.
+Lists of 128 frequencies were certified for $H=1,4,16,64$.
+For $q=3^s$ an integer appears at $\lceil s/2\rceil$ if reached;
+$1/9$ goes straight to zero. With a switch between the final two
+bits, neither zero nor one can be that integer if reached by
+$n-2$. Reflection then gives a positive follower between 2 and
+$1+276480H$, since $\rho^{\lceil s/2\rceil}/3^s\le3/8$ for $s>0$.
+For $H\le10^{17}$ it must survive at least 38 steps, contradicting
+the fresh $E(38)=63{,}999{,}470{,}493{,}766{,}898{,}786{,}248$.
+Existence of a short rational follower
+from failure of the full rectangle test is a separate input.
+
+\section{The cost of far displacements}
+
+For Lead 10 (v36, related to L15045) put $N=8^{n-1}$,
+$R=2^{\lfloor401n/200\rfloor}$, $J=N/R=2^a$ for large $n$.
+Among the $B$ signed integers $b\equiv1\bmod8$, $b\ne1$,
+$|b|\le2^{\lfloor\sqrt n\rfloor}$, let $C_d$ count those whose
+$[9^db]_{8^n}$ has $n$ binary digits with nonconstant suffix from
+$\lfloor n/2\rfloor$. Center $d$ modulo $N$ and $c$ modulo $J$.
+The packet vector is
+\[
+ V_c=\sum_{d\equiv c\bmod J} C_dD_R(d),\qquad
+ D_R(d)=R^{-1}\sum_{r=0}^{R-1}\exp(2\pi\mathrm i rd/N).
+\]
+In particular $V_0=C_0$: the other multiples of $J$ vanish exactly.
+
+Write $d=c+Jh$. On a panel $K\le|h|<2K$, $K=2^u\le R/2$,
+let $m_c$ count marks in class $c$. Since
+$\operatorname{ord}_2(9^v-1)=3+\operatorname{ord}_2 v$ for
+$v\ne0$, the first $l$ digits distinguish displacements modulo
+$8^{l-1}$. At stride $2^a$ the first $1+\lfloor a/3\rfloor$
+digits are fixed, as is the next parity if $3\nmid a$. Thus at
+most $\lceil u/3\rceil$ binary choices remain to distinguish
+$2^u$ consecutive indices. Repeating at stride one across classes,
+\[
+ \max m_c\le2B\,2^{\lceil u/3\rceil},\qquad
+ \sum m_c\le2B\,2^{\lceil(a+u)/3\rceil}.
+\]
+The kernel is bounded by $J/(2|d|)\le1/K$. Multiplying the two
+counts bounds squared occupancy; the panel norm is at most
+$4BJ^{1/6}K^{-2/3}$. Summing geometrically for $|d|\ge D=2^{\beta n}$
+gives $O(BJ^{5/6}D^{-2/3})=o(1)$ for $\beta>199/160$.
+Thus $1.25$ replaces $1.49$ if the retained norm stays below
+one by a fixed margin.
+
+For $t=c/J$, $h\ne0$, geometric summation and
+$|\cot x-1/x|\le2/\pi$ for $0<|x|\le\pi/2$ give
+\[
+ D_R(c+Jh)=\frac{e^{\pi\mathrm i t}\sin(\pi t)}{\pi(h+t)}+O(R^{-1}).
+\]
+Retaining the signed sum of $C_{c+Jh}/h$ outside the cut leaves
+weights $O(h^{-2})$ plus total kernel error $O(B2^n/R)$.
+The panel exponent becomes $-5/3$, so $\beta>1.0945$ suffices
+only for the remainder. Neither the signed sum nor the near norm
+is controlled. In \code{RamCollatzPacketsV36}, \code{Packets.shell},
+\code{Packets.join} and \code{Packets.panels} verify finite energy
+inequalities, not the prefix counts or the asymptotic conclusion.
+
+\chapter{Inverse Mass}
+\label{branches:mass}
+
+A path can leave every finite set while losing only a finite
+amount of logarithmic weight. A cycle loses a positive amount on
+every lap, possibly very little. Lead 9 asks for summability;
+detecting the two kinds of exception separately requires different
+limits. We use one set of observation sites for both questions.
+
+\section{From signed sources to positive entrances}
+
+On positive odd sites set
+\[
+ Sx=\frac{3x+1}{2^{\operatorname{ord}_2(3x+1)}},\quad
+ b(x)=\frac{3x}{3x+1},\quad
+ (A_sp)(y)=\sum_{Sx=y} b(x)^s p(x)\quad(s\ge0).
+\]
+Write $A=A_1$, $u_0(x)=1/x$, $u_j=A^ju_0$.
+The inverse law $R_j(y)=yu_j(y)$ has period $3^j$ and is bounded
+by $2^j$: a parent $(2^g y-1)/3$ contributes coefficient $3/2^g$
+for each $g\ge1$ with $2^gy\equiv1\bmod3$. The allowed coefficients
+sum to at most two. Put
+\[
+ J(x)=\lceil\log_3 x\rceil,\quad K(x)=\max(0,J(Sx)-1),\quad
+ w(x)=u_{J(x)}(x),\quad v(x)=u_{K(x)}(x).
+\]
+Then $Av=w$ since the index on parents is common, with $u_1(1)=1$.
+
+\begin{definition}[Gates, v24]
+For positive integers $z$ set
+\[
+ \begin{aligned}
+ V(z)&=\max_{0\le i\le\lfloor\log_2 z\rfloor}
+          \{\log_2(T^iz)+i/64\},\\
+ \mathcal B&=\{x\text{ odd}:64(V(Sx)-V(x))>-1\}.
+ \end{aligned}
+\]
+Let $F$ project onto gates, $P=I-F$. Route each input to its
+first gate, allowing time zero, by $H_s$ with factors $b^s$ on
+departure. On gates $\mathcal R_s=H_s A_s$ gives a strict return;
+write $Gx$ for its destination.
+\end{definition}
+
+Indeed $64V(z)\le129\log_2 z$ and
+$64(V(Sx)-V(x))\le-1+130\mathbf1_{\mathcal B}(x)$.
+An even step shortens the window, and an odd step can add at most
+two indices, each gaining at most $65/64$. Thus every visit exists.
+For $2^n\le x<2^{n+1}$ a gate needs an extra index $t=n+1$ or
+$n+2$ with $T^tx>x2^{-t/64}$. With $k$ odd inputs in the first
+$n$ steps the affine upper bound is
+$3^{k+2}2^{-t}x+(3/2)^t-1$, too small for $k\le31n/50$ at large
+$n$. Each parity word occurs once on the interval (the two lifts
+at each step differ by an odd number after the common prefix).
+Hence the gate count up to $X$ is $O(X^\gamma)$, where
+$\gamma=-p\log_2 p-(1-p)\log_2(1-p)<.96$ at $p=31/50$.
+
+\status{Summability input.}
+Write $\Delta_i=R_i-R_{i-1}$. The fine-scale input used in v24
+(Tao, Proposition 1.14, as quoted there) bounds the period mean
+of $|\Delta_i|$ by $O_D((1+i)^{-D})$ for every $D>0$.
+In particular $w-v=\sum_{i\ge1}p_i$, where
+\[
+ p_i(x)=\mathbf1_{\{x>3^{i-1},\,Sx\le3^i\}}\Delta_i(x)/x .
+\]
+On doubling intervals above $3^{i-1}$ use period covers for the
+first $3i$ intervals; thereafter on interval $k$ the condition
+$2^k\mid3x+1$ leaves mass $O(2^{i-k})$. Thus $\|p_i\|_1$ decays
+faster than any inverse power, even with fixed logarithmic weights.
+Likewise $Fw$ has all logarithmic moments: on ternary shell $i$
+replace $R_i$ by $R_{\lfloor\epsilon i\rfloor}$ using the period
+errors, then use sparsity with $2^\epsilon<3^{1-\gamma}$.
+
+\begin{proposition}[Matched entrance, v24, v28, v39]
+Set $q_s=A_sw-w=A_0(b^sw-bv)$ and
+$e_s=H_s q_s+(I-\mathcal R_s)Fw$. Then
+\[
+ 0\le5^{-s}e_0\le e_s\le e_0,\qquad
+ \sum_{x\in C}e_0(x)=\kappa\rho_C,\qquad
+ \kappa=\tfrac12\ln(4/3),
+\]
+where $C$ is any union of components (paths eventually meeting
+define a component) and $\rho_C$ is its natural density among
+all positive integers, including even starts.
+\end{proposition}
+\begin{proof}
+Put $q'_s=A_sPw-Pw=q_s+(I-A_s)Fw$. These differences have all
+logarithmic moments since $1-b^s\le s/(3x)$ and
+$w,v\le2x^{-1+\log_3 2}$. The first visit costs at most
+$129\log_2 x$ steps, so $g_s=\sum_{t\ge0}(PA_s)^tPq'_s$ converges
+absolutely in $\ell^1$. Telescoping gives
+\[
+ Pw+g_s=\lim_{k\to\infty}(PA_s)^k Pw\ge0,\qquad
+ e_s=H_s q'_s=FA_s(Pw+g_s).
+\]
+Only differences need be summable. Each incoming history has
+distinct nongates at least three; at distance $i$ from the gate
+they are at least $2^{i/129}$ by drift. Its total loss at $s=1$
+is at most
+$\bigl(\tfrac12\ln4097+\sum_{i>2048}2^{-i/129}\bigr)/3<\ln5$
+by using the smallest distinct odds first. Compare histories before
+passing to the limit. At zero discount routing preserves component
+mass and the correction sums to zero. The identification
+$\sum_{x\in C}(w-bv)(x)=\kappa\rho_C$ is the Plasma component formula
+imported in v39, not a consequence of positivity alone.
+\end{proof}
+
+For instance $13\to5\to1$ brings opposite signs of $w-v$ to
+one after unequal times. Their matching saves $9/56$ in absolute
+mass before the gate correction. The v24 lower bound through
+$3^{11}$ is $.94372750$, summing twice the lesser arriving
+magnitude at each destination. This is not a probability.
+
+\section{Summability versus detection}
+
+Put $Q_m=\sum_{y\le3^m,\ y\ {\rm odd}}(u_m(y)-1/y)$,
+$\mu_j=\mathcal R_1^j e_1$ and $a_j=\|\mu_j\|_1$.
+The v24 equivalence is
+\[
+ Q_m\text{ bounded above cofinally}
+ \quad\Longleftrightarrow\quad \sum_{j\ge0}a_j<\infty .
+\]
+To see the clock change, put $C_m=\sum_{t<m}A^t q_1$.
+The low part of $u_{i+1}-u_i$ below or at $3^i$ is $A$ applied
+to the preceding low part plus $Ap_i$, starting with zero.
+Summing gives $\mathbf1_{y\le3^m}(u_m-w)$ with at most $i$ dates
+missing per $Ap_i$ relative to $C_m$, costing at most
+$\sum_i i\|Ap_i\|_1$. The remaining harmonic sum of $w-u_0$
+is bounded by partial summation since each $\Delta_i$ has zero
+period mean. Also $q_1=e_1+(I-A)(g_1-Fw)$ by the entrance proof.
+Thus for $U_m=\sum_{t<m}A^te_1$, $Q_m=\|U_m\|_1+O(1)$.
+Summing drift against these positive iterates gives
+\[
+ \|FU_m\|_1\le\|U_m\|_1\le64\langle V,e_1\rangle+130\|FU_m\|_1,
+ \qquad \|FU_m\|_1\uparrow\sum_j a_j .
+\]
+
+For dyadic $n$ put $h=\lceil n^{.98}\rceil$,
+$H_n=h^{-1}\sum_{j=n}^{n+h-1}\mu_j((j^{1.01},\infty))$.
+The equivalent v28 conditions are
+\[
+ \sum_{n\ {\rm dyadic}} nH_n<\infty,\qquad
+ n(a_n-a_{2n})\longrightarrow0\quad(n\ {\rm dyadic}).
+\]
+Necessity follows by condensation. Conversely let $T_n$ be $e_1$
+mass without a gate repetition through date $n$. Plasma's
+distinct shortcut segment reciprocal bound of 200 gives log loss
+below 67 before repetition. At most $O(n^{1.01\gamma})=o(h)$
+dates are low on each such path through $2n$. Thus
+$H_n\ge e^{-67}(1-o(1))T_{2n}$.
+
+On a cycle with $l$ gates per lap define
+$r_C=l^{-1}\sum_{\rm odd\ lap}-\ln b(y)$. Its minimum $m_C$
+gives $0<r_C\le130/(3m_C)$ by drift. Partial laps cost at most
+67. Choose dyadic $n\in[68/r_C,136/r_C)$. Arrivals by $n$
+retain at least $e^{-270}$ through $n$ and lose at least fraction
+$1-e^{-1}$ thereafter through $2n$. Hence
+\[
+ n(a_n-a_{2n})\ge e^{-270}(1-e^{-1})n(e_1(C)-T_n).
+\]
+The Plasma predecessor bound used in v28 gives $\rho_C\gg1/m_C$,
+so $ne_1(C)$ is bounded below uniformly. Since $nT_n\to0$,
+infinitely many cycles would contradict the second test.
+For finitely many cycles,
+$a_{2n}\le T_n+\sum_C e_1(C)e^{67-nr_C}$, proving summability.
+
+\section{Two observation scales}
+
+Let $L_n(x)$ sum $-\ln b$ over odd departures from gate $x$ up to
+but excluding $G^nx$, counting visits with multiplicity. Set
+$U_n(s)=\kappa^{-1}\sum_x e_0(x)e^{-sL_n(x)}$. The fixed entrance
+changes $\|\mathcal R_s^ne_s\|_1/\kappa$ by at most $s\ln5$.
+Let $\rho_{\rm esc}$ denote the density of divergent starts.
+For $s_n\ge0$ tending to zero, v39 gives
+\[
+ \lim_{n\to\infty}U_n(s_n)=
+ \begin{cases}
+ W(\lambda),&ns_n\to\lambda<\infty,\\
+ \rho_{\rm esc},&ns_n\to\infty .
+ \end{cases}
+\]
+where
+\[
+ W(\lambda)=\rho_{\rm esc}+\sum_{C\ {\rm cyclic}}
+          \rho_C e^{-\lambda r_C}.
+\]
+Indeed on divergence $L_n<67$ by distinctness; on a cycle basin
+$L_n/n\to r_C$ by whole laps. Apply bounded convergence under
+$e_0/\kappa$, not countable additivity of arbitrary natural densities.
+
+Write $\rho_{\rm bad}$ for density never reaching one,
+$a=\ln(4/3)$ for the rate at one and $c=130/(3\cdot1000001)$.
+The v39 check descends below each of 499,999 odd starts from 3
+through 999999 in 1,741,404 odd steps altogether (maximum 111
+at 626331). Induction gives $r_C\le c$ off the trivial cycle.
+For $\lambda>0$,
+\[
+ (e^{-c\lambda}-e^{-a\lambda})\rho_{\rm bad}
+ \le W(\lambda)-e^{-a\lambda}
+ \le(1-e^{-a\lambda})\rho_{\rm bad}.
+\]
+At 31 the lower coefficient exceeds $.9985$. This is contrast per
+unit exceptional mass. Equality $W(31)=(3/4)^{31}$ would exclude
+every exception by positivity of nonempty invariant components
+(the density route in v21, L13778 and L13795).
+
+Truncating $w-bv$ and $Fw$ before routing at $3^N$ gives a
+\emph{signed} approximation. Its normalized readout error is at most
+\[
+ \kappa^{-1}\sum_{x>3^N}\bigl(|w(x)-b(x)v(x)|
+                         +2\mathbf1_{\mathcal B}(x)w(x)\bigr).
+\]
+This tends to zero uniformly in the observation date, without an
+evaluated finite constant. At $N=11$ the total $.14426968$ still
+includes negative mass $.00456376$ in magnitude. A fixed panel
+whose paths all reach one cannot establish the required limit
+along increasing cutoffs.
+

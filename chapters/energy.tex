@@ -1,0 +1,1366 @@
+\chapter{Admissible Heights}
+\label{energy:heights}
+
+At height \(7\) the first two steps are \(7\to8\to9\); the third
+is impossible. At height \(56\) the steps \(56\to63\to71\to80\)
+are all possible. What distinguishes a succession of longer examples
+from a single start that works forever? One long path supplies many
+\emph{different} starts for a shorter test. The location of these
+starts, not just their density, will matter.
+
+\section{From one path to a population}
+
+Use the height \(h=(y+5)/2\) of v4 at a block boundary and put
+\(\rho=9/8\). A legal step is \(8h'=9h+b\), with \(b=0,1\)
+at residues \(0,7\bmod 8\), respectively. Let \(\mathcal L_n\)
+be the integers admitting \(n\) steps, and write
+\[
+ M_n=\min(\mathcal L_n\cap[3,\infty)),\qquad
+ A_n(X)=\#(\mathcal L_n\cap[3,X]),\qquad P_n=A_n(4^n).
+\]
+Intervals in counts contain integers. We have \(M_0=3\), and \(8^n\)
+works for \(n\ge1\). The minima are nondecreasing. If bounded they
+eventually equal the least infinite start: membership at all depths
+gives compatible prefixes by determinism. Thus by v4, \(M_n\to\infty\)
+is precisely escape:
+\[
+ \forall\theta>0\quad\forall N\quad\exists j\ge N:
+ \quad\operatorname{dist}(\theta\rho^j,\mathbb Z)>1/9.
+\]
+This is Plasma's open W0 (L9960, \code{cor_ratio_9_8} in
+\code{two_block_words.tex}), concerning the shortcut itineraries
+in \(\{110,101\}^{\mathbb N}\). It excludes a family covered by L528,
+not all of L528. The Plasma comparisons here follow the local Fb52
+revisions; the later Plasma release discussed there credits v4 for
+the dichotomy, not v5--v9 for the estimates below.
+
+\begin{proposition}[Amplification, v5]\label{energy:population}
+For nonnegative integers \(n,k,X\),
+\[
+ A_n(X)\le k\quad\Longrightarrow\quad
+ M_{n+k}+1\ge (X+2)\rho^{-k}.
+\]
+In particular escape is equivalent to unboundedness above, over
+\(n,X\), of \(\log_\rho(X+2)-A_n(X)\).
+\end{proposition}
+\begin{proof}
+Starting at \(x=M_{n+k}\), use
+\(\rho h\le h'\) and \(h'+1\le\rho(h+1)\).
+If \(\rho^k(x+1)<X+2\), the first \(k+1\) heights are distinct
+integers at most \(X\), each with \(n\) steps left. This contradicts
+the count. Take \(k=A_n(X)\) for one direction of the equivalence;
+for the other, escape lets us take \(A_n(X)=0\) at any fixed cutoff.
+\end{proof}
+
+An infinite start \(x\) therefore forces
+\[
+ P_n> n\log_\rho4-\log_\rho(x+1),\qquad
+ \log_\rho4=11.769898\ldots .
+\]
+Throughout, \emph{arbitrarily large} means \(\forall N\,\exists n\ge N\),
+with the relevant index in place of \(n\). Since \(9^{47}<4^4 8^{47}\),
+\(4P_n\le47n\) at arbitrarily large depths suffices. More generally,
+for \(X_n=\lfloor2^{\beta n}\rfloor\), \(\beta>0\), the sufficient
+slope is any \(c<\beta/\log_2\rho\) in \(A_n(X_n)\le cn\).
+
+Why choose \(\beta=2\)? The legal set modulo \(8^n\), denoted \(R_n\),
+has \(2^n\) elements. Each legal residue and each offset in \([1,X]\)
+determine one translation putting that residue at that offset. Thus
+the mean translated count is \(X/4^n\), exactly one at \(X=4^n\).
+For \(n\ge1\) the untranslated count on \([1,4^n]\) is \(P_n\);
+neither 1 nor 2 is legal. For \(\beta<2\) even the mean decays
+exponentially; for \(\beta\ge3\) complete periods alone preclude
+the linear bound. A mean of one cannot control the chosen origin:
+restricting each of the \(n\) low octal digits to \(0,7\) instead
+gives the same mean but exactly \(2^{\lfloor2n/3\rfloor}-1\) hits
+in the first window. In this comparison 7 survives forever.
+
+\section{Chains and short relations}
+
+A predecessor of \(c\) must have digit \(8c\bmod9\). It exists
+exactly for \(c=9q\) or \(9q+8\), and then equals \(8q\) or
+\(8q+7\), respectively. For \(c\ge3\) it is smaller and at least 7.
+No \(M_n\) can have such a predecessor. In fact two infinite walks
+meeting anywhere agree backwards to the beginning of the shorter
+prefix. Each infinite start descends to a unique predecessor-free
+root in at most \(\log_\rho(h/7)\) backwards steps. If there are
+\(s\) roots with largest among them \(a\), the corresponding disjoint
+chains give
+\[
+ P_n>s\bigl(n\log_\rho4-\log_\rho(a+1)\bigr).
+\]
+Indeed each supplies all indices \(j\ge0\) with
+\(\rho^j(a+1)<4^n+2\). There are no additional branches entering
+a chain. Thus even a slope strictly below \(2\log_\rho4\) along
+a subsequence would leave at most one root.
+
+Fb52 v5 also strengthens rigidity. Let \(T\) denote forward shift
+and \(D=\sum c_jT^j\ne0\) have integral coefficients with
+\(\sum(c_j)_+,\sum(-c_j)_+\le7\), where \(z_+=\max(z,0)\).
+On an infinite path \(v=Dh\) satisfies
+\(8v_{t+1}=9v_t+(Db)_t\). A zero forces \((Db)_t=0\) because
+its absolute value is at most 7. It then forces zeros forever,
+contradicting v4's \code{no_flat_tail}. After cancellation, two
+distinct multisets of at most seven heights each cannot have the
+same sum. The progression \(7,8,9\) shows exactly why a finite
+prefix does not suffice.
+
+\status{Formal sources.}
+Lean identifiers here are in namespace \code{Escape}.
+In v5 see \code{RamCollatzMinimaV5} (\code{plateau_iff},
+\code{amplification}, \code{pop_bound}, \code{deficit_iff}),
+\code{RamCollatzThresholdV5} (\code{thin_subsequence}, \code{threshold})
+and \code{RamCollatzRigidityV5} (\code{rigid}, \code{sidon}).
+Fb52's \code{RamCollatzAddendaL5} adds \code{thin_scale},
+\code{pred_iff}, \code{pred_unique}, \code{common_chain} and
+\code{short_relation}. The multiple-root bound is a deduction.
+
+\section{What the search certifies}
+
+For digits \(b_0,\ldots,b_{n-1}\), iteration gives
+\begin{equation}\label{energy:word}
+ h_0\equiv-\sum_{j<n}8^j9^{-j-1}b_j\pmod{8^n}.
+\end{equation}
+The inverses are modular. Reduction at every shorter length gives
+integrality of each intermediate step. The first differing bit
+distinguishes residues modulo the next power of eight.
+
+A small exact search represents a node by the start \(s+Au\) and
+current state \(v+Bu\), \(u\ge0\), with \(A=8^j,B=9^j\).
+Initially \(s=v=3\). A digit \(b\) restricts \(u\) to \(k+8q\),
+\(k=(-v-b)\bmod8\). Replace \(s,v\) by \(s+Ak,(9(v+Bk)+b)/8\)
+and multiply \(A,B\) by \(8,9\). Below an exclusive bound \(Y\)
+one can discard \(s\ge Y\); once \(A\ge Y\) only \(u=0\) needs
+testing. Exclusion below \(Y\) and a trace from \(Y\) prove
+minimality together. In \code{RamCollatzDepth24V5}, \code{min24}
+gives \(M_{24}=464845552193080\). Fb52's \code{real_floor24}
+gives \(\theta>58105694024135\) for a positive parameter staying
+within \(1/9\) from time zero: the v4 rounding walk starts below
+\(8\theta\). For a tail beginning at \(j\) this bounds
+\(\theta\rho^j\).
+
+The larger v5--v6 computation used four lists of partial sums in
+\eqref{energy:word}. At \(n=62\) write the modulus as \(F2^{64}\),
+\(F=2^{122}\), and each reduced weight as \(Fa_j+e_j\),
+\(0\le e_j<F\). For a hit below \(FH\), the discarded remainders
+sum to less than \(62F\), so
+\((\sum a_jb_j+62)\bmod 2^{64}<H+62\). The widened test protects
+against wraparound; exact weights and direct iteration resolve
+false positives. The Fb52 v6 rerun below \(2^{146}\) retained
+\(4{,}192{,}895\) starts from \(4{,}192{,}910\) candidates. Of these,
+\(223,46,6,0\) reached depths \(69,70,71,72\), respectively.
+The endpoint reaches \(4\cdot9^{48}\equiv4\bmod8\) and fails.
+Thus the search reports \(P_{72}=P_{73}=0\), not a count at 74.
+
+\status{Verification boundary.}
+\code{RamCollatzCountsV6} (\code{finite24}) checks the small
+populations. In the reported \(P_1,\ldots,P_{73}\) there are 27
+zeros and the maximum 5 occurs at 16 and 64. Fb52 distinguishes
+independent population checks through 55 from independent minimum
+checks through 61. Larger exclusions depend on
+\code{escape_join_v5.c}; replaying a witness cannot verify coverage.
+For instance v5's \code{RamCollatzWitnessV5} (\code{transfer72})
+assumes \(M_{72}\ge2^{142}\) to deduce
+\(M_{72}\ge2^{142}+M_{47}\): the endpoint fails after 47 steps
+and subtraction of \(2^{142}\) preserves those first 47 tests.
+Conversely \code{longest_witness} checks a 71-step upper bound
+without the search exclusion. In Plasma's follower coordinate
+\(E(n)=M_n+1\), Fb52 v5 reproduces the reported
+\(E(50)=802803144164391302560775355905\).
+It also replays \(E(85)-1\) from Plasma's \code{open_leads.md}
+for exactly 85 steps, but does not verify the reported minimality
+or the exhaustive exclusion at depth 86 below \(2^{170}\).
+
+\section{One period and its continuations}
+
+Put \(r=2m\), \(X=8^r=64^m\), \(N=2^r=4^m\), and for \(i\ge0\)
+define the row
+\[
+ V_i=[0,X)\cap\mathcal L_{r+i},\qquad C_i=C_{m,i}=\#V_i .
+\]
+We suppress \(m\) within a row. For \(m\ge1\),
+\[
+ N=C_0\ge C_1\ge\cdots\ge1,\qquad p_m:=C_m-1=P_{3m}.
+\]
+Zero is permanent; \(X\) takes \(r\) zero steps to \(9^r\equiv1\bmod8\)
+and fails. For \(m=1\), the four representatives \(0,7,56,63\)
+leave \(0,56,63\), hence \(p_1=2\). In general
+\(P_n+1\le C_{m-2}\) for \(3m-2\le n\le3m,\ m\ge3\).
+
+Pair each representative \(x\) with \(X-1-x\). Complementary
+digits give terminal sum \(9^r-1\). While both continue, this sum
+\(z\) must have residue \(0,7,6\) and becomes \((9z+c)/8\) with
+\(c=0,1,2\), respectively. After the first update it is \(2m\bmod8\)
+by binomial expansion. Thus \(2C_2\le N\) for \(m\equiv1,2\bmod4\).
+More generally once the sum test fails at most one member can
+continue. Fb52 v6 found failure before completing \(m\) updates
+for \(2\le m\le10^6\); the universal assertion remains open.
+
+\begin{lemma}[Signed labels, v6 and Fb52]\label{energy:labels}
+Suppose \(L\ge2,\ m\ge L+2,\ 1\le d\le2m\).
+If \(C_{m-2}>N2^{-d}\), there is a \emph{sharp label}
+\[
+ \begin{gathered}
+ 1\le j\le d,\quad 0<q<8^j,\quad q\equiv\pm1\pmod8,\\
+ z_0=9^{2m-j}q,\qquad 8z_{\ell+1}=9z_\ell+\delta_\ell,\quad
+ \delta_\ell\in\{-1,0,1\}\quad(0\le\ell<L)
+ \end{gathered}
+\]
+with integral states. In any \(8^L/16\) consecutive eligible rows
+the number of incidences of rows with sharp labels is exactly
+\(3^{L-1}(8^d-1)/7\).
+\end{lemma}
+\begin{proof}
+Two survivors share their first \(2m-d\) bits. Strip the largest
+power of eight from their positive difference, writing it as
+\(8^{2m-j}q\). At the first disagreement their gap is \(9^{2m-j}q\);
+the legal residues force \(q\equiv\pm1\bmod8\). Subtraction gives
+the required signed steps. The same extraction works for two such
+starts in \(V_L\).
+
+By \eqref{energy:word} the signed word determines one residue
+\(z(\delta)\bmod8^L\). Its digits are forced successively, so there
+are \(3^L\) residues, exactly \(R_L-R_L\) since every signed word
+is a difference of binary words. The incidence condition is
+\(81^m\equiv z(\delta)9^jq^{-1}\bmod8^L\).
+Repeated squaring gives \(\nu_2(81^a-1)=4+\nu_2(a)\) for \(a>0\);
+hence the powers exhaust the units \(1\bmod16\) once per period.
+There is one incidence precisely when
+\(z(\delta)\equiv9^{-j}q\bmod16\).
+
+Now \(z(\delta)\equiv-\delta_0+8(\delta_0-\delta_1)\bmod16\).
+The classes \(1,7,9,15\) have multiplicities \(2,1,1,2\) times
+\(3^{L-2}\). For \(j\ge2\) the admissible \(q\)'s are equidistributed
+among these classes; for \(j=1\), \(q=1,7\) give classes \(9,15\)
+after multiplication by \(9^{-1}\). Thus each \(j\) contributes
+\(8^{j-1}3^{L-1}\). Sum over \(j\).
+\end{proof}
+
+For \(d=3,L=7\), at most \(53{,}217\) of \(131{,}072\) consecutive
+rows starting at \(m\ge9\) can fail \(8(P_n+1)\le4^m\) at any of
+the three depths. At fixed exceptional fraction, the incidence
+bound permits \(d=(1-\log_8 3)L+O(1)\), a saving of exponent
+\((1-\log_8 3)/3\) in the period length. This is a limit of
+counting incidences, not a lower bound on the true population.
+For \(L\le d\) take \(j=d\) and \(q\) the positive inverse of
+\(9^{2m-d}\) modulo \(8^L\). The difference path from
+\(1+8^Lv\) with all digits \(-1\) exists for \(L\) steps.
+Thus absence of labels with \(L\le m\) requires \(d<L\), leaving
+a certificate no smaller than \(2^{m+1}\).
+
+\status{Source distinction.}
+See \code{RamCollatzCarryV6} (\code{carry_end}),
+\code{RamCollatzCollisionV6} (\code{mark_pair}, \code{mark_excess}),
+\code{RamCollatzSpacingV6} (\code{lte9}, \code{packing}) and
+\code{RamCollatzLimitsV6} (\code{unavoidable}, \code{screening_limit}).
+Fb52's \code{RamCollatzAddendaL6} includes \code{pair_half} and
+\code{rare_triple}. The exact census is a paper result checked
+numerically for 20 parameter pairs. These labels are not Plasma's
+overlapping-block collisions L13773.
+
+\chapter{Signed Energy}
+\label{energy:signed}
+
+\section{Paying for excess survival}
+
+Keep the same interval throughout a row \(m\ge1\). For \(0\le i\le m\)
+let \(a_i=2^{m-i}\), \(Q_i=a_i^2\). The reference \(Q_i\) would
+result from exact quarter survival. It is not an assertion of
+uniformity. Write \(H_i(v)\) for the number in \(V_i\) ending at
+residue \(v\bmod8\). The relevant signed bias is
+\[
+ B_i=4\{H_i(0)+H_i(7)\}-C_i=4C_{i+1}-C_i .
+\]
+The difference between the two legal bins measures a different
+quantity: preference for one bit. To bound the population from
+above, v6 first charges only positive deviations. Put
+\[
+ D_i=(2\sqrt{C_{i+1}}-\sqrt{C_i})_+,\qquad
+ E_{m,t}=\sum_{i<t}D_i^2,\qquad E_m=E_{m,m}.
+\]
+We reserve \(E_m\) for this one-sided cost even when discussing
+the distinct exit energy of v13.
+
+\begin{proposition}[Square-root estimate]\label{energy:envelope}
+For \(0\le t\le m\),
+\[
+ \sqrt{C_t}\le a_t+\sqrt{E_{m,t}/3}.
+\]
+Consequently \(E_m\le105m\) gives \(4p_m\le141m\) for \(m\ge2240\).
+An infinite positive walk forces
+\(\liminf_{m\to\infty} E_m/m\ge9\log_\rho4=105.929\ldots\).
+\end{proposition}
+\begin{proof}
+Iterate \(2\sqrt{C_{i+1}}\le\sqrt{C_i}+D_i\). The error at \(t\)
+is bounded by \(\sum_{i<t}2^{i-t}D_i\), whose squared weights sum
+to \((1-4^{-t})/3\). Cauchy--Schwarz proves the estimate. At the
+last level \(4p_m\le140m+8\sqrt{35m}\) under the stated budget.
+Conversely \(E_m\ge3(\sqrt{1+p_m}-1)^2\); use the forced slope
+in Proposition~\ref{energy:population} at \(n=3m\).
+\end{proof}
+
+For an early check it suffices that \(E_{m,t}\le3s^2\) and
+\(4(a_t+s)^2\le141m+4\), \(s\ge0\), since \(C_m\le C_t\).
+The converse fails even qualitatively for nested profiles:
+\(C_0=C_1=4^m,\ C_i=1\) thereafter gives \(p_m=0\) but
+\(E_m=4^m+m-2\) for \(m\ge2\). Fb52 v6 restores the \(m-2\)
+unit costs omitted in the original example.
+
+\status{Rational tests, v7.}
+For \(x=C_i,\ y=C_{i+1},\ p=(4y-x)_+\), factor the difference
+of squares to get
+\[
+ \frac{p^2}{2x+8y}\le D_i^2=\frac{p^2}{(\sqrt x+2\sqrt y)^2}
+ \le\frac{3p^2}{7x+20y}\le\frac{10}{9}\frac{p^2}{2x+8y}.
+\]
+When \(p>0\) the first two denominator differences, after clearing
+the factor 3, are \((\sqrt x-2\sqrt y)^2\) and
+\(4(\sqrt x-\sqrt y)(2\sqrt y-\sqrt x)\); the last comparison
+uses \(y\le x\). The single-step test \(D_i^2\le105\) is exactly
+\((B_i-105)_+^2\le420x\), by squaring
+\(2\sqrt y\le\sqrt x+\sqrt{105}\). It is sufficient but unnecessary
+to pass every local test.
+
+For arbitrary precision put \(T=2x+8y,\ z_0=0\) and
+\(z_{k+1}=(p^2+z_k^2)/T\). The fixed point \(e=D_i^2\) satisfies
+\(e(T-e)=p^2\). Since \(e\le y\) and \(T\ge10y\), the update on
+\([0,e]\) contracts differences by at most \(1/5\). Hence
+\(0\le e-z_k\le5^{-k}e\). To certify a non-strict global bound
+by all lower approximations one must choose the row \emph{before}
+quantifying over precision. See \code{RamCollatzEnergyV6}
+(\code{envelope}, \code{cost105}), \code{RamCollatzBalanceV7}
+(\code{bracket}) and \code{RamCollatzCriterionV7}
+(\code{threshold_step}, \code{rational_close}, \code{exact_target}).
+
+\section{A signed inverse}
+
+Normalize the discrepancy and input by
+\[
+ r_i=\frac{C_i-Q_i}{a_i},\quad u_i=\frac{B_i}{a_i},\quad
+ S_{m,t}=\sum_{j=1}^t r_j^2,\quad Z_t=\sum_{i<t}u_i^2 .
+\]
+Write \(S_m=S_{m,m}\); \(Z_m\) is the full raw cost in row \(m\).
+In the finite-shift language of Ram Calculus, the inverse of
+\(2T-I\) with \(r_0=0\) is causal:
+\[
+ 2r_{i+1}=r_i+u_i,\qquad r_j=\sum_{i<j}2^{i-j}u_i .
+\]
+Thus \(u_i=-r_i\) resets the error. Squaring the inputs first
+would miss this cancellation. More precisely, expansion and
+telescoping give the v8 identities
+\begin{align}
+ Z_t&=S_{m,t}+2\sum_{i<t}(r_{i+1}-r_i)^2+r_t^2,
+ \label{energy:debit}\\
+ 9S_{m,t}&=Z_t+2\sum_{i<t}(r_{i+1}+r_i)^2+3r_t^2 .
+ \label{energy:credit}
+\end{align}
+For example the first follows by subtracting
+\(y^2+2(y-x)^2\) from \((2y-x)^2\), leaving \(y^2-x^2\).
+
+\begin{theorem}[Signed budget, v7]\label{energy:budget}
+With \(v_-=\max(-v,0)\),
+\[
+ 4E_{m,t}+5(r_t)_-^2\le5S_{m,t}.
+\]
+In particular \(S_m\le84m\) at arbitrarily large \(m\) implies escape.
+\end{theorem}
+\begin{proof}
+It suffices to prove
+\(4D_i^2\le5((r_i)_-^2+(r_{i+1})_+^2)\):
+each interior discrepancy is charged once across its two parts.
+Put \(a=a_i,\ x=\sqrt{C_i},\ y=2\sqrt{C_{i+1}}\), so \(y\le2x\).
+For \(x<y\le a\) use \(a(y-x)\le a^2-x^2\); for \(a\le x<y\)
+use \(2a(y-x)\le y^2-a^2\). If \(x\le a\le y\), set
+\(d=a-x,\ h=y-a\), so \(2d\le a\). After multiplication by
+\(4a^2\) the required nonnegative difference is
+\begin{align*}
+ &20(2ad-d^2)^2+5(2ah+h^2)^2-16a^2(d+h)^2\\
+ &\quad=4a(a-2d)(4d-h)^2+20d^4+5h^4\\
+ &\qquad+4a\{5(h-d)^2(h+2d)+2d(h-d/4)^2+15d^3/8\}.
+\end{align*}
+The case \(y\le x\) is free. Sum and apply
+Proposition~\ref{energy:envelope}, then the v5 slope test.
+\end{proof}
+
+The local ratio tends to \(5/4\) with \(h=4d\) as \(d\downarrow0\)
+at fixed \(a\). Fb52 v7 measured \(1.24807\) at \(m=19,i=9\),
+from \(1{,}048{,}104\) to \(262{,}582\). This near equality is
+local. The energy argument allows any fixed slope below
+\((36/5)\log_\rho4\) for \(S_m\), but for escape alone one can
+bypass energy: \(r_m=p_m\), so \(16S_m\le(141m)^2\) suffices.
+Even \(S_{m,m-1}\le300m^2\) gives
+\(C_m\le4+2\sqrt{300}\,m\le4+35m\), enough from \(m=12\).
+Each criterion requires arbitrarily large witnesses.
+
+\status{Formal sources.}
+See \code{RamCollatzSignedV7} (\code{signed_poly}, \code{signed_local},
+\code{signed_budget}, \code{signed_escapes}) and
+\code{RamCollatzIdentityV8} (\code{exact_debit}, \code{exact_credit}).
+The Fb52 addenda \code{RamCollatzAddendaL7}, \code{RamCollatzAddendaL8}
+and \code{RamCollatzAddendaL9} respectively give
+\code{inputs84_escapes}, \code{quadratic_escapes} and
+\code{prefix_quadratic}; the last concludes the count criterion.
+
+
+\section{The price of a passing row}
+
+Suppose \(S_m\le84m\). Every earlier level contains at least
+\(c=C_m\) starts. Since
+\[
+ Q_i r_i^2+2cQ_i-c^2=(C_i-c-Q_i)^2+2c(C_i-c)\ge0,
+\]
+the last \(l\) levels cost at least
+\(\tfrac43(1-4^{-l})c^2-2lc\), \(1\le l\le m\).
+Taking four gives \(85c^2\le5376m+512c\), hence \(c^2\le64m\)
+when \(m\ge4096\): otherwise \(c>512\) and \(512c<c^2\).
+First letting passing indices tend to infinity with \(l\) fixed
+and then taking \(l\to\infty\) gives \(\limsup c^2/m\le63\)
+along those indices.
+
+This controls both sides of the minimum near \(3m\). Put
+\(j=\lceil\log_4(84m+2)\rceil\), \(k=\lceil8\sqrt m\rceil\).
+For \(m\ge6\), \(j<m\); \(C_{m-j}=1\) would cost
+\(4^j-2+4^{-j}>84m\). Thus for passing \(m\ge4096\),
+\[
+ M_{3m-j}<64^m,\qquad M_{3m+k}+1\ge(64^m+2)\rho^{-k}.
+\]
+The second inequality uses \(p_m\le k\). For unbounded passing
+rows, \(\log4\) is a limit point of \(g_n=\log(M_n+1)/n\):
+the two bounds give \(\liminf g_n\le\log4\le\limsup g_n\).
+If both inequalities are strict, arbitrarily late downward
+crossings satisfy \(g_{n+1}\ge ng_n/(n+1)\), by monotonicity.
+If successive passing indices have ratio at most \(R\) eventually,
+the lower bound at the preceding \(3m+k\) gives
+\(\liminf g_n\ge(\log4)/R\). These Fb52 v8 rate conclusions
+need much more than mere escape. See \code{RamCollatzFloorV8}
+(\code{floor_tail}, \code{small_terminal}) and
+\code{RamCollatzScreenV8} (\code{min_upper}, \code{min_lower}).
+
+\section{Stopping with incomplete counts}
+
+Given the prefix through \(t\), let \(l=m-t,\ c=C_t\). In this
+section write \(F^{\mathrm{stop}}\) for the v8 cost to distinguish it
+from a far-pair score. Summing
+\(r_i^2\le c^2/Q_i+Q_i\) for \(i>t\) gives
+\[
+ 3S_m\le F^{\mathrm{stop}}_m(t)-4c^2/Q_t,\qquad
+ F^{\mathrm{stop}}_m(t)=3S_{m,t}+Q_t+4c^2-1.
+\]
+The original stop is \(F^{\mathrm{stop}}_m(t)\le252m\); necessarily
+\(c^2\le63m\) and \(4^l+3\le252m\). Averaging this inequality
+over arbitrary nonempty finite sets of late rows gives no weaker
+existence condition: a passing average supplies a passing member
+and a singleton suffices in reverse.
+
+\begin{proposition}[Exact monotone continuation, v9]
+Among all real continuations \(c\ge x_1\ge\cdots\ge x_l\ge1\)
+the largest possible \(3S_m\) is
+\[
+ G_m(t)=3S_{m,t}+\max\{T_l(1),T_l(c)\},\quad
+ T_l(x)=4^l-1-6lx+4(1-4^{-l})x^2 .
+\]
+\end{proposition}
+\begin{proof}
+The geometric sums for a constant tail give \(T_l\).
+For \(l=n+1\) fix the first count \(x\), whose charge is
+\(g_n(x)=3(x-4^n)^2/4^n\). By induction the remaining maximum
+is \(T_n(1)\) or \(T_n(x)\). In the latter case convexity bounds
+\(T_{n+1}(x)\) by its endpoint maximum. In the former, if
+\(g_n(x)\le g_n(1)\), use the all-one continuation. Otherwise
+\(x+1>2\cdot4^n\), so \(x\) also costs more than 1 at every
+smaller reference value. This reduces to the latter case.
+Both constant tails are available, including for integral \(c\).
+\end{proof}
+
+As information increases, \(G_m(t)\) decreases weakly. A strict
+early stop under this rule exists exactly when
+\(S_{m,m-1}+(C_{m-1}-1)^2\le84m\). For \(m=5\) the counts
+\(1024,267,70,19\) give \(S_{5,3}=409/256\); the worst tail
+\(19,19\) adds \(380.25\), still below 420 in total.
+The original cost at 3 exceeds 1260 and passes only at 4.
+Across the 23 native rows the first original stop omits one level
+for \(m\le5\) and two thereafter.
+
+\status{Sharp constants in the profile class.}
+For the original rule put \(Y_i=252m-3S_{m,i}\). At a failed
+position \(i\ge1\), \(Y_i<4C_i^2+q-1\), \(q=Q_i\).
+Using \((C_i-(h+1)q)^2\ge0\) to eliminate \(C_i^2\) from this
+inequality and \(Y_{i-1}=Y_i+3(C_i-q)^2/q\) gives, for \(h>0\),
+\[
+ Y_{i-1}\ge(1+d_h/q)Y_i-3hq-d_h(1-1/q),
+ \qquad d_h=\frac{3h}{4(h+1)}.
+\]
+Let \(A_j^*=\prod_{r=0}^{j-1}(1+3/4^{r+1})\),
+\(A^*=\lim_j A_j^*=2.20963618\ldots\); the logarithmic tail is
+at most \(4^{-j}\). Start at \(i=m-b\), \(b=0\) or 1. For a
+fixed number of failed positions and fixed \(h\), the accumulated
+additive error is independent of \(m\). Divide by \(m\), use
+\(Y_i\le252m\), let failing rows tend to infinity, then \(h\)
+and finally the number of positions tend to infinity. Failure at
+all allowed positions forces
+\[
+ \liminf\frac{S_{m,m-b}}m\ge84(1-A_b^*/A^*)=
+ \begin{cases}45.98469\ldots&b=0,\\17.47321\ldots&b=1.\end{cases}
+\]
+To see sharpness for nested profiles, fix \(\lambda>1\) and set
+\(C_{m-j}=\max(4^j,\lceil\lambda\sqrt{63m A_j^*/A^*}\rceil)\)
+for \(b\le j\le m\), setting \(C_m=1\) if \(b=1\).
+For fixed \(j\), the prefix cost divided by \(m\) tends to
+\(84\lambda^2(1-A_j^*/A^*)\): dominate summands by a constant
+times \(4^{-r}\) and telescope
+\(3A_r^*4^{-r}=4(A_{r+1}^*-A_r^*)\).
+The stop cost divided by \(m\) tends to \(252\lambda^2\);
+for all sufficiently large \(j\), \(4C_{m-j}^2\) alone exceeds
+\(252m\). Let \(\lambda\downarrow1\). No arithmetic realization
+is asserted.
+
+For the exact early rule the corresponding constant is 21.
+Indeed \(c=C_{m-1}\) forces at least
+\(\sum_{1\le j\le m-1,\,4^j\le c}(c-4^j)^2/4^j
+=c^2/3+O(c\log(2c))\) in the prefix by nesting. A linear prefix
+bound gives \(c=O(\sqrt m)\) already at \(j=1\); adding the
+worst last cost therefore multiplies the leading allowance by at
+most four. The profile \(\max(4^j,c)\) for \(j\ge1\) with
+\(c=\lceil\lambda\sqrt{63m}\rceil\) attains this limit and
+fails the early rule for \(\lambda>1\). The same calculation gives
+42 and 16.8 for the original rule restricted to just \(m\) and
+just \(m-1\), respectively.
+
+\status{Finite thresholds, Fb52 v9.}
+Three backwards updates at \(h=100\) with \(q=1,4,16\) from
+\(117m\), or \(q=4,16,64\) from \(201m\), give the following
+sufficient cutoffs. The second column specifies the premise.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Positions & Bound & Original v9 & Fb52 \\
+\midrule
+\(m,m-1,m-2\) & \(S_m\le45m\) & 6800 & 6773\\
+\(m-1,m-2,m-3\) & \(S_{m,m-1}\le17m\) & 95000 & 94450\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column uses the exact update, not a rounded subtraction.
+With \(h=124,133\) respectively the computed cutoffs are 6358
+and 84188. See \code{RamCollatzThreeV9} (\code{last_three_stop},
+\code{strict_three_stop}) for the original cutoffs.
+\code{RamCollatzAddendaL9} checks \code{last_three_stop6773},
+\code{envelope_any}, \code{flat_closed}, \code{flat_sum} and
+\code{forty145} (a full stop for \(S_m\le40m,\ m\ge145\)).
+Its \code{sharp_prefix_rule} and \code{sharp_prefix17} give
+\(S_m\le84m\) from prefix slopes 20 and 17 starting at 1631
+and 60 respectively, without promising the original stop.
+
+
+\section{Ordered pairs and first exits}
+
+On \(V_i\) give a survivor of the next step score
+\(\varepsilon_i(x)=3\) and an exiting start score \(-1\).
+The sum is \(B_i\), the sum of squares \(C_i+8C_{i+1}\).
+Thus the ordered distinct-pair sum is
+\begin{equation}\label{energy:pairs}
+ \begin{aligned}
+ K_t&=\sum_{i<t}\frac{1}{Q_i}
+ \sum_{\substack{x,y\in V_i\\x\ne y}}\varepsilon_i(x)\varepsilon_i(y)
+ = Z_t-\mathcal D_t,\\
+ \mathcal D_t&=\sum_{i<t}\frac{C_i+8C_{i+1}}{Q_i}.
+ \end{aligned}
+\end{equation}
+The sign of \(K_t\) has meaning: it compares the squared bias with
+the contribution of individual starts. Fb52 v9's \code{cross_eq_pairs}
+checks the counting interpretation of the polynomial in v9.
+
+For any fixed class of distinct ordered pairs let \(T(A)\) count
+members with both entries in \(A\), and \(K_t[T]\) denote its
+restricted sum. With \(D_i^{\mathrm{out}}=V_i\setminus V_{i+1}\),
+\begin{equation}\label{energy:census}
+ N K_t[T]=\sum_{i<t}4^{i+1}T(D_i^{\mathrm{out}})
+       +3\cdot4^tT(V_t)-3T(V_0).
+\end{equation}
+Indeed \(i\) joint successes earn \(3(4^i-1)\) before division by
+\(N\). A split then subtracts \(3\cdot4^i\); a common exit adds
+\(4^i\). If no pair survives to \(V_L\), \(L\ge1\), each absolute
+cumulative contribution is at most \(4^L/N\), uniformly in \(t\).
+Summing absolute single-step products would lose the cancellation.
+
+\begin{theorem}[Two exit identities, v11--v12]\label{energy:exits}
+Write \((z)_2=z(z-1)\), \(R_i'=C_i-Q_i\),
+\(e_i=C_i-C_{i+1}-3Q_{i+1}=R_i'-R_{i+1}'\).
+Then
+\begin{align}
+ K_t+3t&=\sum_{i<t}\frac{(e_i)_2}{Q_{i+1}}
+        +\frac{3(R_t')_2}{Q_t},\label{energy:fact}\\
+ Z_t&=\sum_{i<t}\frac{e_i^2}{Q_{i+1}}+3r_t^2.
+ \label{energy:reverse}
+\end{align}
+In particular \(K_t\ge-3t\), with equality exactly for
+\(C_i=Q_i\) through \(t\).
+\end{theorem}
+\begin{proof}
+For \(x=C_i,\ y=C_{i+1},\ q=Q_{i+1}\), expand
+\begin{align*}
+ &(4y-x)^2-x-8y+12q\\
+ &\qquad=4(x-y-3q)_2+12(y-q)_2-3(x-4q)_2 .
+\end{align*}
+Divide by \(4q\) and telescope. Each factorial is nonnegative even
+at negative integers. Equality forces all \(e_i,R_t'\) to be 0 or 1;
+their sum is \(R_0'=0\). For the second identity reverse the filter:
+\(2r_i-r_{i+1}=e_i/a_{i+1}\). The difference of the forward and
+reverse squares is \(3(r_{i+1}^2-r_i^2)\).
+\end{proof}
+
+For \(t\le v\le m\) every nested continuation satisfies
+\[
+ K_v\le K_t+3(4^v-4^t)(C_t)_2/N.
+\]
+Each remaining pair earns at most 9 per step before weighting,
+and a constant continuation attains the bound. For \(m=2\) the
+row \(16,4,2\) gives \(K_2=-4\). At \(m=12\) we have \(C_{11}=4\),
+\(K_{11}\simeq423.729>29m\), yet even the maximum extra 27
+certifies \(K_{12}\le70m\). The actual last step to 2 subtracts
+one. Among the 23 profiles only this row fails the early \(29m\)
+test; all pass the full \(70m\) test.
+
+\section{The cost of removing the diagonal}
+
+Put \(v_i=r_i/a_i\); then \(v_{i+1}-v_i=u_i/a_i\).
+Summing \(v_i+2v_{i+1}\) over \(i<t\) gives
+\[
+ \mathcal D_t-3t=\sum_{i<t}\frac{3(t-i)-1}{a_i}u_i,\qquad
+ 3Q_t(\mathcal D_t-3t)^2\le13 Z_t .
+\]
+Indeed the squared weights sum to
+\(13/(3Q_t)-(3t^2+6t+13/3)/N\) by geometric summation.
+For \(t=m\) or \(m-1\), on any sequence with \(K_t\le Bm\)
+for fixed \(B\), this forces \(Z_t=O(m)\) and hence
+\(K_t/m=Z_t/m-3+O(m^{-1/2})\).
+
+The v10 full-row test recovers a constant error. Put
+\(\Delta_j=r_j-r_{j-1}\); the same diagonal deviation equals
+\(5r_t/a_t-3\sum_{j=1}^t\Delta_j/a_j\).
+Since \(z_j=2a_j\Delta_j=2C_j-C_{j-1}+2Q_j\) is integral,
+\((z_j+1)(z_j+2)\ge0\). Substitution in \eqref{energy:debit}
+and completion of the terminal square give
+\begin{align*}
+ &S_{m,t}+\left(r_t-\frac5{2a_t}\right)^2+
+ \sum_{j=1}^t\frac{(z_j+1)(z_j+2)}{2Q_j}+\frac4{3N}\\
+ &\qquad=K_t+3t+\frac{91}{12Q_t}.
+\end{align*}
+At \(t=m\) the square is at least \(1/4\). Thus
+\(K_m\le81m-22/3\) implies \(S_m\le84m\).
+
+To omit the last level, use v9's weighted square identity:
+for \(h>1,\ g=h(h+3)/(3(h-1))\),
+\[
+ (g+h)(gZ_t-3S_{m,t}-hr_t^2)
+ =\sum_{i<t}((g+h)r_i-2gr_{i+1})^2 .
+\]
+Expansion leaves just \(3(h-1)g-h(h+3)=0\) as the coefficient
+to check. With \(h=5\), \(4(1+r_m)^2\le5r_m^2+20\) gives
+the original full stop from \(Z_m\le75m\) for \(m\ge10\)
+(Fb52's \code{full_raw_rule10}, formerly 30).
+For \(t=m-1,\ h=12\), nesting gives \(0\le r_m\le3+2r_t\), hence
+\[
+ 3S_m\le(60/11)Z_t+36r_t+27.
+\]
+In particular \(K_t\le(216/5)m-38\sqrt m-2\) suffices.
+Indeed \(x=\mathcal D_t-3t\) satisfies \(12x^2\le13Z_t\) and
+\(Z_t\le(231/5)m-38\sqrt m-5+x\). Substitution at
+\(x=(36/5)\sqrt m\) makes the quadratic inequality false and
+its left-minus-right increasing thereafter. Thus
+\(Z_t\le(231/5)m-(154/5)\sqrt m-5\);
+\(12r_t^2\le(60/11)Z_t\) gives \(r_t\le(23/5)\sqrt m\).
+The displayed bound now yields \(3S_m\le252m\).
+
+\status{Source map.}
+See \code{RamCollatzGainV9} (\code{square_identity}),
+\code{RamCollatzExitV10} (\code{census10}, \code{cross_suffix10}),
+\code{RamCollatzShapeV10} (\code{tube10}),
+\code{RamCollatzLatticeV10} (\code{master10}, \code{new_full10})
+and \code{RamCollatzBridgeV10} (\code{new_early10}).
+The lattice equality displays the remainder behind the checked
+inequalities. The exit identities use \code{RamCollatzFactorV11}
+(\code{factor11}) and \code{RamCollatzNormV12}
+(\code{reverse_cost12}). The v9 pair tests were designed to
+force the original stop; the larger v10 allowances target the
+signed bound directly.
+
+
+\section{The origin and its controls}
+
+Let \(\mathrm e(z)=\exp(2\pi\mathrm i z)\), \(n=2m+i\),
+\(U=8^n\), and let \(w_j\) represent \(8^j9^{-j-1}\bmod U\)
+in \([0,U)\). Equation~\eqref{energy:word} gives
+\[
+ \widehat R_n(a)=\sum_{x\in R_n}\mathrm e(ax/U)
+   =\prod_{j<n}(1+\mathrm e(-aw_j/U)).
+\]
+Appending or prepending a free digit gives respectively
+\[
+ \widehat R_{n+1}(8a)=2\widehat R_n(a),\qquad
+ \widehat R_{n+1}(9a)=(1+\mathrm e(-a/8^{n+1}))\widehat R_n(a).
+\]
+The second identity uses \(9x\equiv-b_0+8x'\), with \(x'\) the
+suffix residue. The all-one word represents \(-1\), so
+\(\sum w_j=1+\kappa U\) for some integer \(\kappa\). Factor
+each binomial into its phase and cosine, multiply by the transform
+\(\sum_{0\le x<X}\mathrm e(-ax/U)\) and pair opposite frequencies.
+The zero frequency gives \(Q_i\); the half-period term vanishes.
+The Fb52 v8 signed formula is
+\[
+ C_i-Q_i=\frac{2^n}{U}\sum_{a=1}^{U/2-1}
+ (-1)^{a\kappa}\frac{\sin(2\pi a/8^i)}{\sin(\pi a/U)}
+ \prod_{j<n}\cos(\pi aw_j/U).
+\]
+For \(m=12\) the first excess is \(17{,}427\); the pair of
+frequencies \(\pm1\) contributes about \(17{,}187\).
+At level two the lifts 8 and 9 contribute \(4296.7\) and
+\(4175.3\) of \(8820\). Here \(S_{12}\simeq265.550\);
+500 sampled translations gave mean \(84.67\) with standard error
+\(2.36\), all below the origin. At \(m=13,i=3\) frequency 89
+with its conjugate contributes about \(-5359\) of \(-5371\).
+The sign matters even when the magnitudes are large.
+
+\status{Two reference laws, Fb52 v7--v9.}
+Thin \(N\) objects independently at rate \(1/4\) per level.
+For \(p_i'=4^{-i}\) the binomial variance gives
+\(\mathbb E r_i^2=1-p_i'\), hence
+\(\mathbb E S_m=m-(1-4^{-m})/3\).
+Keeping zero permanently instead gives
+\(C_i=1+\operatorname{Bin}(N-1,p_i')\) in distribution, so
+\[
+ \mathbb E S_m=\sum_{i=1}^m
+ \frac{(1-p_i')(Q_i+1-2p_i')}{Q_i}
+ =m+1-(3m+1/3)4^{-m}-(2/3)16^{-m}.
+\]
+For either model let \(Y_i\) denote the random count minus its
+mean, \(n_0\) the number thinned and \(q=4^{i-j}\) for \(i\le j\).
+Then
+\(\mathbb E(Y_j^2\mid Y_i)=q(1-q)(Y_i+n_0p_i')+q^2Y_i^2\).
+Together with \(\mathbb E(Y_j\mid Y_i)=qY_i\), this reduces the
+variance of \(S_m\) to binomial moments through order four.
+At \(m=12\) the respective variances are about \(38.4444\) and
+\(56.2220\); these are benchmarks, not error bars on native counts.
+
+In the permanent-zero model a nonzero word's score \(w\), extended
+by zero after exit, has mean zero and second moment \(3p_i'\).
+Scores of that word at different levels are uncorrelated: whenever
+the later score is nonzero the earlier one is 3. At a level the
+pair numerator is \(6\sum w+\sum_{s\ne s'}w_sw_{s'}\).
+Only matched unordered pairs survive in the second moment of the
+latter sum. With \(f=1-1/N\), this gives
+\[
+ \mathbb E K_t=0,\qquad
+ \operatorname{Var}K_t=18tf(1-2/N)+108f\sum_{i<t}4^{i-m}.
+\]
+Four-wise independence suffices. Fb52 v9 realizes even six-wise
+independence by shifting each nonzero word's terminal state modulo
+\(8^m\) by a random square-free quadratic polynomial in its bits,
+with independent uniform linear and quadratic coefficients and
+zero constant. To see surjectivity modulo 2, include zero and
+temporarily allow constants. A dependence on at most seven points
+requires an even subset of size \(s=2,4,6\). Translate one point
+to zero. The matrix \(P\) of remaining rows satisfies
+\(P^{\mathsf T}P=0\) by testing monomials, hence rank at most
+\(\lfloor(s-1)/2\rfloor\), too small for \(s-1\) distinct nonzero
+rows. An odd minor lifts surjectivity modulo \(8^m\).
+The seven nonzero points of a three-dimensional coordinate subcube
+through zero can be dependent. Reusing random coefficients across
+rows, Chebyshev and summability along \(m=2^j\) give eventual
+\(K_m\le70m\) there almost surely. This does not pick out the
+prescribed zero coefficients.
+
+\status{Dynamical controls.}
+For ceiling deposits \(b_1<b_2\) the substitution \(y=x+b_1\)
+reduces the 28 pairs to \(8y'=9y+\delta e\), \(\delta=b_2-b_1\),
+\(e=0,1\). On infinite paths a common factor 2 in the deposits
+forces even states; division reduces \(2,4\) to 1 and 6 to 3.
+With fixed odd deposit difference up to sign, the Fourier modulus
+is the native one at frequency \(\delta a\). Common time-dependent
+offsets change phases only. Fb52 relates this limitation to Plasma
+L14336: translated finite tests with identical magnitudes can
+differ on infinite survival.
+
+In the Fb52 translated tree, allow at time \(t\) the even-odd
+residue pair containing the current residue of the orbit of 8 under
+\(x\mapsto x+\lfloor x/8\rfloor\). That orbit grows forever, but a
+later state need not be legal at time zero. In the homogeneous
+systems \(8g'=9g-de\), \(d=17,217\), the state \(d\) is fixed:
+strict increase fails. All three systems passed \(S_m\le84m\)
+through \(m=16\); the original stop failed for \(d=217\) at
+2 and 5. These experiments locate the two hypotheses used by
+amplification. They do not test an infinite sequence of rows.
+
+
+\chapter{Far Pairs and Annuli}
+\label{energy:far}
+
+\section{What can be removed}
+
+Fix \(k\ge1\), and throughout the window analysis put
+\[
+ d=3k,\qquad L=7k+5,\qquad H=2^{10+21k}.
+\]
+Retain in \(G_k\) precisely those \(H\le m<2H\) admitting no
+label of Lemma~\ref{energy:labels} with the \emph{enlarged} range
+\(1\le j\le d,\ 0<q<8^d,\ q\) odd. The sharp census does not
+count this rectangle. The same spacing proof gives at most
+\(d8^d3^L\) excluded rows since \(16H<8^L\); divided by \(H\)
+this is \((729/1024)k(2187/4096)^k<(5/6)^k\).
+In particular \(G_k\ne\varnothing\). Define
+\[
+ W=\sum_{m\in G_k}m,\qquad M=\sum_{m\in G_k}m^2,\qquad
+ HW\le M\le2HW .
+\]
+Here \(M\) without subscript denotes window mass, not a minimum.
+
+In row \(m\), call distinct starts near if \(8^{2m-d}\mid y-x\).
+Write \(P_t^{\mathrm{near}}\) for their contribution to
+\eqref{energy:pairs} and \(F_t=K_t-P_t^{\mathrm{near}}\) for the far
+score. Each prefix class has \(2^d\) members of \(V_0\).
+No near pair survives to \(V_L\) on a retained row. Thus
+\[
+ |P_t^{\mathrm{near}}|\le2^d4^L=H16^{-k}\le m16^{-k}
+ \quad(0\le t\le m)
+\]
+by \eqref{energy:census}, and the near score is constant for
+\(t\ge L\). The exclusion is important. For \(m=2^b\),
+\(2^{b+4}\mid9^{2m}-1\). If \(x<7X/8\) has last bit 1, the
+start \(x+8^{2m-1}\) shares all preceding bits and ends with 0.
+Their terminal gap is \((9^{2m}-1)/8\); for \(3(T+1)\le b+4\)
+they make identical decisions for the next \(T\) tests up to exit.
+
+\status{Agreement away from the beginning, v11.}
+A common suffix of length \(p\) is equivalent to a terminal gap
+divisible by \(9^p\): reduce the last gap equation modulo nine
+to recover equal bits, then iterate backwards. In particular pairs
+agreeing on the final \(2m-2k\) bits are far, since agreement also
+on the initial \(2m-3k\) would cover the word.
+
+More generally take \(1\le j\le\lfloor11k/4\rfloor\) and consider
+agreement on \(2m-j\) consecutive bits ending \(b\) places before
+the end, \(0\le b\le j\). At that cut the positive gap is
+\(9^{2m-j}u\), \(u<9^j\): the increasing update
+\(\lfloor(9x+1)/8\rfloor\) bounds the larger height by comparison
+with the orbit from \(X\). Write \(u=8^a q,\ 8\nmid q\).
+As \(9^j<8^{3k}\), \(a<3k\). After \(a\) further joint steps the
+gap is \(9^{2m-\ell}z\), where
+\[
+ \ell=\max(1,j-a),\qquad z=9^{a+\ell-j}q .
+\]
+If \(a<j\) then \(z=q\); otherwise \(z<9\rho^a<8^{3k}\).
+The next joint step forces \(z\) odd. Consequently survival through
+\(L+a-b\) extra levels would produce a forbidden label.
+
+At fixed \(b\) there are at most \(N2^j\) ordered pairs; at fixed
+\(a,b\) also at most \(2N9^j/8^a\), since the smaller start and
+gap determine the other start. Split at \(A=\lceil3j/4\rceil\).
+The small delays cost at most \(2^j4^{L+A-b}\); larger ones cost
+at most \(2\cdot9^j4^{L-b}\sum_{a\ge A}2^{-a}\).
+Using \(9^j\le2^{13j/4}\) and summing \(4^{-b}\), the absolute
+cumulative scores of any subset of this union total at most
+\[
+ 11m\,2^{5j/2-7k}\le11m\,2^{-k/8}.
+\]
+This paper refinement improves the checked suffix bound
+\(m2^{-\lfloor k/2\rfloor}\) at \(j=2k\), but covers at most
+\((j+1)N2^j\) of \(N(N-1)\) pairs.
+
+\status{The original cancellation question.}
+Fix \(t=m-1\) or \(m\) throughout, with \(B=29\) or 70,
+respectively. On \(G_k\),
+\[
+ \left|\sum_{m\in G_k}(F_t+3m-(K_t+3t))\right|
+ \le4W16^{-k}.
+\]
+Thus \(\sum F_t\le(B-\eta)W\) for a fixed \(\eta>0\) on
+arbitrarily late windows is equivalent to the same assertion
+for the nonnegative factorial costs \eqref{energy:fact} at
+\(B+3\), allowing a different positive margin. Neither has been
+proved. A weaker sufficient test for \(S_m\le84m\) somewhere in
+a window, \(k\ge5\), is
+\[
+ \sum_{m\in G_k}\min\{F_{m-1}-43m,F_m-80m\}\le0 .
+\]
+Some row has nonpositive minimum. Adding back \(m16^{-k}\)
+still fits the corresponding v10 allowance since \(m\ge2^{20}\).
+One may choose the horizon separately in each row.
+
+See \code{RamCollatzBlocksV10} (\code{rare10}, \code{many_near10}),
+\code{RamCollatzLockV10} (\code{locked_pair10}),
+\code{RamCollatzWindowV11} (\code{near_le11}, \code{band11}),
+\code{RamCollatzBackV11} (\code{suffix11}),
+\code{RamCollatzSlideV11} (\code{relabel11}, \code{slide11}),
+\code{RamCollatzCriterionV11} (\code{equivalent11}) and
+\code{RamCollatzEnergyV11} (\code{signed_window11}).
+
+\section{How far Fourier decay reaches}
+
+For a frequency \(a\) choose \(9^{n+1}w\equiv a\bmod8^n\);
+center \(z_j\equiv9^jw\bmod8^j\) and put \(x_j=|z_j|/8^j\).
+Reindexing the word product gives
+\(2^{-n}|\widehat R_n(a)|=\prod_{j=1}^n\cos(\pi x_j)\).
+Fb52 v7 notes the earlier Plasma L14056 product and its
+author-recorded, ineffective relative error \(O(n^{-A})\) for
+fixed \(A,C>0,\ 0<b<1\) on intervals of length at least
+\(8^n\exp(-Cn^b)\) up to one period. At \(n=3m\) our relative
+length is \(8^{-m}\), outside that range. L15045 instead concerns
+multiplicative characters.
+
+Here is the explicit v10 improvement. In a block
+\(s\le j<20s,\ s\ge48,\ z_s\ne0\), a jump
+\(z_{j+1}\ne9z_j\) forces \(9x_j+8x_{j+1}\ge1\).
+The two cosines then have product at most
+\((1+\cos(\pi/9))/2\le97/100\). If some \(x_j\ge11/100\),
+a single factor is at most \(471/500\). Otherwise there is a
+jump before \(19s\), since \(9^{18s}>8^{19s}\). After it both
+\(x_{j+1},x_{j+2}\ge1/800\), by the jump inequality or ordinary
+growth. Another jump must start in \([j+2,j+42)\) since
+\(\rho^{40}/800>11/100\). The two disjoint pairs cost at most
+\((97/100)^2<471/500\). Thus \(8^s\nmid a\) gives a bound
+\((471/500)^b\) when \(20^b(s+48)\le n+1\).
+
+For \(n=2m+u+1,\ h=8^u\) sum the cosines at frequencies
+\(0,\ldots,h-1\) over each point, centering the phases at the
+left endpoint of any interval of length \(X\). On that interval
+the sum is at least \(h/2\). Its second moment summed over \(R_n\)
+is at most \(2^nh(1+h(471/500)^b)\) by sum and difference
+frequencies, using \(s=u+1\). With \(b=35u\) the parenthesis
+is at most 2 since \(8(471/500)^{35}<1\); hence
+\(4^u C_{u+1}\le16N\) when the blocks fit. Fb52 corrects the
+scope of v7: this method applies to every translate, not only
+the origin. The earlier v7 certificate used \(138u\) blocks
+and gave \(E_m/(m4^m)\to0\).
+
+For \(a\ge0\) integral, \(u=a+2\) and
+\(m\ge64(2\cdot20^{35})^{a+2}\), the blocks fit and
+\(4^a C_{u+1}\le N\). Splitting the signed sum at \(t=u+1\)
+and bounding earlier counts by \(N\), later ones by \(C_t\),
+gives by geometric sums
+\[
+ 3S_m+1\le N+4N^2/Q_t+4C_t^2,\qquad
+ 16^a S_m\le3\cdot16^m .
+\]
+Thus \(K_t\le Z_m\le9S_m\) at any horizon, and by
+\eqref{energy:fact} uniformly
+\(\lvert K_t\rvert=O(16^m m^{-\gamma})\),
+\(\gamma=\log16/\log(2\cdot20^{35})\simeq0.026270\).
+
+A different v8 estimate averages \(S_m/16^m\), not \(S_m/m\).
+On \(8^l/16\) consecutive rows starting at \(m\ge2l,\ l\ge2\),
+the same split at \(t=l\) shows that exceeding \(3/4^j\)
+requires \(C_l>N2^{-j}\) for \(j\le l\).
+Count the possible sharp labels by at most \(2\cdot8^j3^l/21\)
+using the first signed digit and summing over prefix lengths.
+For \(D=\lfloor l\log_8(8/3)\rfloor\), weight the exceptional
+fractions by the threshold differences \(9/4^j\), \(1\le j\le D\),
+and add \(3/4^D\). Since \(8^D(3/8)^l\le1\), the mean is at most
+\((213/7)4^{-D}\) on paper. Fb52's \code{RamCollatzAverageL8}
+(\code{block_average_closed}) checks the rectangle version with
+\(3+288D\) instead of \(213/7\); \code{row_cap} in the v8 addendum
+gives the initial bound \(3S_m+3N+1\le4N^2\). For the uniform
+argument see \code{RamCollatzAddendaL7} (\code{window_mass}),
+\code{RamCollatzCosV10} (\code{layer10}) and
+\code{RamCollatzUniformV10} (\code{drop35_10}, \code{uniform10}).
+
+Finally, v11 obtains actual cancellation through
+\(T=\lfloor(\log_2 m)/400\rfloor\). For \(1\le i\le T\), the
+normalized Fourier coefficients at \(0<|a|\le U=8^{3T}\) are at
+most \(8^{-2T}\): use \(70T\) blocks, which eventually fit since
+\(70\log_2 20<400\). Enlarge and shrink \([0,8^{-i})\) at each end
+by \(\delta/2\), \(\delta=U^{-1/2}\), and convolve with uniform
+measure on \([-\delta/2,\delta/2]\). The two bounds have nonzero
+coefficients at most \(\min(1/|a|,1/(\delta a^2))\) by integration.
+The discrepancy is therefore
+\(O(\delta+8^{-2T}\log U+1/(\delta U))=O(8^{-3T/2})\).
+Thus \(C_i/Q_i=1+O(8^{-T/2})\); summing squared inputs gives
+\[
+ \max_{t\le T}|F_t|=O(N8^{-T}+T+m16^{-k})=o(N)
+ \quad(m\in G_k,\ k\to\infty).
+\]
+This paper estimate stops at logarithmic depth and still allows
+exponentially more than a linear budget.
+
+The same smoothing explains why the near estimate needs a sieve.
+Return to \(m=2^b\) and the synchronized neighbors above, now
+using prefix width \(d=1\) without restricting to \(G_k\).
+Prescribe the last initial bit to be 1, then \(i<T\) successes
+and a failing residue. Only the first \(2m-1\) bits are free;
+the deleted cosine factors have indices at most \(i+2\), before
+the decay blocks. For each of \(6\cdot2^i\) prescriptions the
+interval \(x<7X/8\) occupies fraction \((7/8)8^{-i-1}\) of the
+period, with relative error \(o(1)\) uniformly by the preceding
+smoothing. Thus at least \((21/64-o(1))N4^{-i}\) lower starts
+exit at that test. Count both orientations in \eqref{energy:census}:
+the width-one near score at either late horizon is at least
+\((21/8-o(1))T-6\). This v10 paper lower bound rules out a
+uniform constant, not a sublinear estimate.
+
+
+\section{A quadratic criterion}
+
+For escape alone the terminal term in \eqref{energy:fact} suggests
+a quadratic allowance. Define
+\[
+ J_m=\min\{F_m,4F_{m-1}\},\qquad
+ J=\sum_{m\in G_k}J_m,\qquad \mathcal Z=\sum_{m\in G_k}Z_m .
+\]
+The v11 mixed test is exactly \(J\le3720M\) by independent
+minimization. The factor four is \(Q_{m-1}\). Since the near
+score has frozen, with \(x=C_{m-1},y=C_m\) the last change is
+\(4(F_m-F_{m-1})=(4y-x)^2-x-8y\). Full is cheaper or tied
+precisely when this polynomial is at most \(12F_{m-1}\).
+
+Put
+\[
+ \alpha=\log_\rho64=35.309695\ldots,\qquad
+ c_*=3\alpha^2=3740.323715\ldots .
+\]
+Write \(Y_k=\log_\rho(M_{78H}+1)\). For a window statistic
+\(f_k\) distinguish two hypotheses:
+\begin{align*}
+ \text{Below:}\quad &\exists c<c_*\ \forall n\ \exists k\ge n:
+                        f_k\le cM;\\
+ \text{Edge:}\quad &\forall b\in\mathbb R\ \exists k\ge1:
+                        f_k+bW\le c_*M .
+\end{align*}
+Below implies Edge since \(M/W\ge H\to\infty\). Edge means
+unbounded saving in units of \(W\), not merely \(f_k\le c_*M\)
+infinitely often. Finitely many initial windows cannot supply it.
+
+\begin{theorem}[Relaxed test, v12--v13]\label{energy:relax}
+For each of Below and Edge, the assertion for \(J\) is equivalent
+to that for \(\mathcal Z\). Edge implies escape. Moreover
+\[
+ c_*M<J+(6\alpha Y_k+21\alpha+17)W .
+\]
+\end{theorem}
+\begin{proof}
+First, \(\alpha m<p_m+Y_k\). Indeed if \(p_m\le36m\), apply
+Proposition~\ref{energy:population} with \(n=3m,\ X=64^m\)
+and \(k\) there equal to \(p_m\); \(3m+p_m\le78H\).
+Otherwise the inequality holds directly. For a minimizing horizon
+\(t\) put \(R=C_t-Q_t\ge p_m-3\). By \eqref{energy:fact},
+\[
+ 3R(R-1)\le Q_t(K_t+3t)\le J_m+16m .
+\]
+For \(s\ge0\) expand \(3(R-1/2-sm)^2\ge0\) to obtain
+\begin{equation}\label{energy:tangent}
+ 6sm p_m\le J_m+3s^2m^2+(21s+17)m .
+\end{equation}
+This avoids squaring a possibly negative lower bound for \(R\).
+Set \(s=\alpha\) and sum to get the strict inequality. An infinite
+start \(x\) would bound \(Y_k\le\log_\rho(x+1)\) for all \(k\),
+contradicting Edge for \(J\).
+
+For the equivalences we need errors controlled after summation,
+even for exceptional rows. The v12 row comparison, \(Z=Z_m\), is
+\begin{equation}\label{energy:sandwich}
+ Z-13m-13\sqrt Z\le J_m\le F_m
+ \le Z-\tfrac{14}{5}m+\tfrac3{1024}\sqrt Z .
+\end{equation}
+For the upper bound use monotonicity of the diagonal and estimate
+it at \(m-10\), giving
+\(\mathcal D_m\ge3m-30-3\sqrt Z/1024\); add the near error
+\(m/16\). The opposite full bound follows directly from the
+diagonal estimate. For the earlier horizon put \(z=Z_{m-1}\).
+Equation~\eqref{energy:reverse} gives \(3(x-4)^2/4\le z\), so
+\[
+ Z\le z+9x^2/4\le4z+21\sqrt z+36,\qquad
+ 4z\le4F_{m-1}+12(m-1)+4.2\sqrt z+m/4 .
+\]
+If \(4z\ge Z\) the second inequality suffices. Otherwise
+\(\sqrt z\le\sqrt Z/2\) absorbs the combined coefficient \(25.2\).
+This proves \eqref{energy:sandwich} since \(m\ge1024\).
+
+Use \((\sqrt Z-90H)^2\ge0\) on the upper side and
+\((\sqrt Z-78H)^2\ge0\) on the lower. Summing with \(m\ge H\)
+gives
+\begin{align*}
+ 60000H J&\le(60000H+1)\mathcal Z-150000H W,\\
+ (12H-1)\mathcal Z&\le12H J+6240H W .
+\end{align*}
+Since \(c_*<3900\) and \(M\le2HW\), these imply
+\begin{align*}
+ \mathcal Z\le c_*M+2W &\quad\Longrightarrow\quad J+2W\le\mathcal Z,\\
+ J\le c_*M &\quad\Longrightarrow\quad \mathcal Z\le J+1171W .
+\end{align*}
+Thus a fixed coefficient gap can be halved eventually, and an
+unbounded saving absorbs any fixed multiple of \(W\).
+\end{proof}
+
+At the original coefficient the same inequalities yield the
+tighter comparison
+\[
+ \mathcal Z\le3720M+2W\ \Longrightarrow\ J\le3720M
+ \ \Longrightarrow\ \mathcal Z\le3720M+1141W .
+\]
+A passing window supplies a row \(J_m\le3720m^2\).
+With \(s=\sqrt{1240}\), \eqref{energy:tangent} gives
+\(p_m\le sm+4\), hence \(Y_k>(\alpha-s)H-4\).
+More generally \(J\le cM,\ c<c_*\) forces
+\((c_*-c)H<216Y_k+773\). This gives exponential height along
+successful windows, not at every depth. A merely unbounded
+\(Y_k\) need not supply this rate.
+
+The exact obstruction is visible without pairs. Let
+\(\mathcal E_m=\sum_{i<m}e_i^2/Q_{i+1}\) be the exit energy
+and \(\Delta_m^*=\alpha m-p_m\). Then
+\begin{align}
+ Z_m&=3p_m^2+\mathcal E_m,\nonumber\\
+ c_*M-\mathcal Z&=6\alpha\sum_{m\in G_k}m\Delta_m^*
+       -\sum_{m\in G_k}\bigl(3(\Delta_m^*)^2+\mathcal E_m\bigr).
+ \label{energy:gap}
+\end{align}
+Even favorable average shortfalls must pay for their dispersion
+and for the entire history of exits.
+
+\status{Formal sources.}
+See \code{RamCollatzEscapeV11} (\code{quad_escape11}),
+\code{RamCollatzChoiceV12} (\code{decision12}, \code{last_step12}),
+\code{RamCollatzSandwichV12} (\code{full_upper12}, \code{lower12}),
+\code{RamCollatzBudgetV12} (\code{sufficient_quad12}, \code{necessary12}),
+\code{RamCollatzHeightV12} (\code{growth12}, \code{critical_escape12}),
+\code{RamCollatzEndpointV13} (\code{exact_below13}, \code{exact_edge13},
+\code{relaxed_escape13}) and \code{RamCollatzLimitsV13}
+(\code{rate13}, \code{gap_iff13}).
+
+\section{Moving the interval}
+
+Write \(C_i(v)\) for the same count on \([v,v+X)\).
+For \(1\le v\le M_{2m}\), the only departing initial survivor is
+zero. Its replacement \(X\) fails at the next test; other offsets
+have identical initial legality by periodicity. Hence \(C_0(v)=N\)
+and \(C_i(v)=C_i-1\) for \(i\ge1\). A long average may therefore
+contain almost no new information.
+
+For \(0\le v\le8^j,\ j\le2m\), at most \(2^j\) departing offsets
+survive the initial tests. Match each to its entering translate.
+The difference of two nested membership sequences initially equal
+to one is zero or a signed unit pulse on some \([a,b]\subset[1,m]\).
+For the map \(c\mapsto((4c_{i+1}-c_i)/a_i)_{i<m}\) its squared
+norm is
+\[
+ 16/Q_{a-1}+9\sum_{i=a}^{b-1}1/Q_i+
+ \mathbf1_{\{b<m\}}/Q_b
+ =1/Q_a+(3+\mathbf1_{\{b<m\}})/Q_b\le4 .
+\]
+Thus averaging profiles over \(0\le v\le H^3\) changes the stacked
+norm by at most \(2\sqrt M\): take \(j=\log_2 H\), so \(2^j\le m\).
+An energy at most \(3480M\) computed \emph{after} averaging would
+therefore suffice since \((\sqrt{3480}+2)^2<3720\). This v12
+paper bound improves the checked general proxy allowance 3376
+(\code{RamCollatzSmoothV12}, \code{proxy12}).
+
+There is also exact recovery. Put \(T_i(v)=C_i(v)+C_i(v+X)\).
+Its one-step drop compares the two endpoints \(v,v+2X\).
+After \(2m\) joint successes their gap is \(2\cdot9^{2m}\equiv2\bmod8\),
+impossible for two legal next residues. Hence for \(i\ge1\),
+\[
+ \mathbf1_{\mathcal L_{2m+i}}(v)=(T_i(v)-T_i(v+1))_+ .
+\]
+See \code{RamCollatzScanV12} (\code{decode12}, \code{recover12}).
+This identity reconstructs the indicator, not a faster bound on it.
+
+
+\section{Charging each annulus once}
+
+The windows overlap in height. To separate new arrivals from
+losses, v13 uses \(I_m=[64^{m-1},64^m)\) and
+\[
+ O_{m,i}=\#(I_m\cap\mathcal L_{2m+i}),\quad
+ A_m^\circ=O_{m,m},\quad B_m^\circ=\sum_{j=1}^m A_j^\circ .
+\]
+Here the circles distinguish admissions from \(A_n(X)\) and the
+bias \(B_i\). Extend row zero by \(C_{0,i}=1\) and put
+\(p_0=B_0^\circ=\mathcal E_0=0\). Counts beyond a row's terminal
+level are still defined. At equal absolute depth,
+\begin{align*}
+ C_{m,i}&=C_{m-1,i+2}+O_{m,i},\\
+ L_m&=C_{m-1,m-1}-C_{m-1,m+2},&
+ p_m+L_m&=p_{m-1}+A_m^\circ .
+\end{align*}
+Thus \(L_m\) counts old losses over three more tests and
+\(B_m^\circ-p_m=\sum_{j\le m}L_j\). For example the positive
+starts surviving 15 steps below \(64^5\) are \(891711488\) and
+\(1003175424\). Only the first survives 18, with no new admission:
+\(p_6=1\) but \(B_6^\circ=B_5^\circ=10\).
+
+\begin{theorem}[Annular majorant, v13]\label{energy:annular}
+For \(0\le i<m\) set \(s=2^{m-i-1}\) and
+\[
+ d_{m,i}=\frac{O_{m,i}-O_{m,i+1}}s-\beta_{m,i}s,\qquad
+ \beta_{m,i}=
+ \begin{cases}189/64&i+2<m-1,\\3&i+2\ge m-1.\end{cases}
+\]
+Let \(D_m^\circ=\sum_{i<m}d_{m,i}^2\) and
+\(R_0^\circ=0,\ R_m^\circ=R_{m-1}^\circ/8+3D_m^\circ/2\).
+Then
+\begin{align*}
+ Z_m&\le U_m:=3(B_m^\circ)^2+R_m^\circ,\\
+ \mathcal Z&\le3\sum_{m\in G_k}(B_m^\circ)^2+
+                    \frac{12}{7}\sum_{j=1}^{2H}D_j^\circ .
+\end{align*}
+\end{theorem}
+\begin{proof}
+Write \(\xi_{m,i}=e_i/s\) for the normalized exit error.
+In the interior the old denominator is \(s/8\), so its reference
+exit count is \(3s^2/64\). Subtracting this from \(3s^2\) explains
+\(189/64\) and gives
+\(\xi_{m,i}=d_{m,i}+\xi_{m-1,i+2}/8\).
+At the final three positions the old reference has ended; instead
+\(\xi_{m,i}=d_{m,i}+\ell_i/s\) where
+\(\ell_i=C_{m-1,i+2}-C_{m-1,i+3}\).
+These nonnegative losses sum to at most \(L_m\), including truncated
+rows 1 and 2, so \(\sum(\ell_i/s)^2\le L_m^2\).
+
+Apply \((x+y/8)^2\le3x^2/2+y^2/8\) in the interior and
+\((x+y)^2\le3x^2/2+3y^2\) at the boundary. The old indices are
+distinct, whence
+\[
+ \mathcal E_m\le\mathcal E_{m-1}/8+3D_m^\circ/2+3L_m^2 .
+\]
+To absorb the losses put \(V_m^\circ=(B_m^\circ)^2-p_m^2\).
+By the admission identity,
+\[
+ V_m^\circ-V_{m-1}^\circ=
+ 2A_m^\circ(B_{m-1}^\circ-p_{m-1})+2L_mp_m+L_m^2\ge L_m^2 .
+\]
+Inductively \(\mathcal E_m\le3V_m^\circ+R_m^\circ\).
+Add \(3p_m^2\) and use \eqref{energy:gap}. Finally unroll
+\(R_m^\circ=\tfrac32\sum_{j=1}^m8^{j-m}D_j^\circ\); summing
+the geometric weights gives \(12/7\). History before the window
+and rows discarded by the sieve must still be included.
+\end{proof}
+
+On the same arbitrarily late windows it would suffice to prove
+\[
+ \sum_{m\in G_k}(B_m^\circ)^2\le1225M,\qquad
+ \sum_{j=1}^{2H}D_j^\circ\le37M .
+\]
+The resulting coefficient is \(3675+444/7<3740<c_*\);
+\(9^{1483}<8^{1483}64^{42}\) proves the last strict comparison.
+Alternatively \(B_m^\circ\le35m\) on retained rows and
+\(D_j^\circ\le37j^2\) through \(2H\) suffice by summing the
+geometric weights within each row. The latter does not require
+\(\sum_{j\le2H}j^2\le M\).
+
+Two paper refinements clarify the loss. The identity
+\[
+ \tfrac87x^2+\tfrac18y^2-(x+y/8)^2=(8x-7y)^2/448
+\]
+replaces \(12/7\) by \(64/49\) on interior terms alone.
+Alternatively restart after row \(a\) with \(B_a^\circ\) replaced
+by \(p_a\) and \(R_a^\circ\) by \(\mathcal E_a\). The proof starts
+with equality. Since \(|4C_{i+1}-C_i|\le3\cdot4^a\) in row \(a\)
+and \(\sum_{i<a}1/Q_i<1/3\), choosing \(a=\lfloor3m/7\rfloor\)
+leaves at most \(3\cdot2^{7a-3m}\le3\) from the old exit energy.
+The old terminal population still enters.
+
+\section{Crossings without energy}
+
+A shortage of admissions can prove escape directly, even if
+earlier exits make the quadratic bound expensive.
+
+\begin{proposition}[Finite crossing]\label{energy:cross}
+Let \(3\le a<b\) be integers and \(n,q,t\ge0\) integers with
+\(3\rho^t\ge a\) and \(\rho^{q+1}a\le b\). Then
+\[
+ \#([a,b)\cap\mathcal L_n)\le q
+ \quad\Longrightarrow\quad M_{n+q+t}\ge a .
+\]
+\end{proposition}
+\begin{proof}
+A path of that length from below \(a\) crosses \(a\) by time \(t\).
+The entry height \(y\) satisfies \(y+1\le\rho a\), since the
+previous height was at most \(a-1\). At entry and for \(q\)
+further steps height plus one is at most \(\rho^{q+1}a\le b\).
+This gives \(q+1\) distinct starts in the half-open interval
+with at least \(n\) steps remaining.
+\end{proof}
+
+For \(a=64^u,\ b=64^{u+w},\ u,w\ge1\), take \(t=36u\) and
+\(q=R(w)-1\), where \(R(w)=\lfloor\alpha w\rfloor\) is determined
+by comparing integer powers. At fixed width a shortfall below
+\(R(w)\) at arbitrarily large \(u\), allowing arbitrary \(n\),
+is equivalent to escape: in reverse, eventual exclusion holds
+below each fixed \(b\). Prescribing \(n=3(u+w)\) is stronger.
+At that depth each counted start belongs to a unique annulus and
+survived its own admission test. Consequently the following
+moving-sum condition suffices for escape:
+\[
+ \forall u_0\ge1\ \exists u\ge u_0,\ w\ge1:\quad
+ B_{u+w}^\circ-B_u^\circ<R(w).
+\]
+For widths \(1,10,42\) the forced counts are \(35,353,1483\);
+width 42 recovers 13 lost by rounding separately. A single
+successful block gives only a finite bound. Moreover at depth
+\(2(u+1)\) the outer period holds \(4^{u+1}\) legal starts and
+its inner part at most \(4^u\). At this or any earlier depth the
+annulus holds at least \(3\cdot4^u\), already too many for the
+one-shell test when \(u\ge2\).
+
+\status{Formal sources, v13.}
+See \code{RamCollatzLedgerV13} (\code{account_all13}, \code{save13}),
+\code{RamCollatzResidualV13} (\code{interior13}, \code{boundary13},
+\code{charge_sq13}), \code{RamCollatzTransferV13} (\code{bound_row13})
+and \code{RamCollatzBudgetV13} (\code{pair_test13}, \code{window_test13}).
+Lean indexes the shell \(I_m\) by \(m-1\). For crossings see
+\code{RamCollatzCrossingV13} (\code{cross_bound13}),
+\code{RamCollatzBarrierV13} (\code{rare_iff13}) and
+\code{RamCollatzBlocksV13} (\code{sparse42_13}, \code{test4_13}).
+The last checks \(M_{124}\ge64^3\) using \(n=12,q=4,t=108\).
+
+\section{Numerical and logical checks}
+
+The v13 audit recomputed 104 counts in rows 1--13 by splitting
+\eqref{energy:word} into even and odd positions, sorting one list
+of subset sums and querying circular intervals for each sum in
+the other. All matched. Later rows use saved profiles. For unknown
+old tails, 83 of 105 candidate nonincreasing triples survived the
+outer-count checks; separate maxima need not occur together.
+The table uses the v13 correction to the shifted columns of v12.
+Here \(Z'\) is energy after averaging shifts \(0,\ldots,
+8^{\lfloor\log_2m\rfloor}\). All cost columns are divided by \(m^2\);
+the pair columns are totals, not far scores.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(m\)&\(p_m\)&\(Z_m/m^2\)&\(Z'/m^2\)&\(K_m/m^2\)&
+\(4K_{m-1}/m^2\)&\(U_m/m^2\)\\
+\midrule
+1 &2&16.00000&9.00000&9.00000&0.00000&18.00000\\
+6 &1&0.14106&0.05713&-0.42329&-1.58203&8.59926\\
+8 &0&0.01576&0.06246&-0.35994&-1.25227&5.70398\\
+12&1&3.19639&3.17550&2.93562&11.77025&8.19373\\
+13&0&0.92763&0.94531&0.69765&2.84977&4.87792\\
+23&0&0.07010&0.07577&-0.05907&-0.22492&1.76461\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last entry for \(U\) is a rounded upper estimate.
+Smoothing decreased energy 13 times and increased it 10 times.
+At row 8 the cumulative admissions are 11 despite \(p_8=0\);
+at row 12 only \(3/144\) of the normalized raw cost comes from
+the terminal term. See \code{Annuli-v13-Audit.txt} and
+\code{Annuli-v13-Tables.txt}. Lean's \code{RamCollatzSmallV8}
+checks the first four count rows and \code{RamCollatzFiveV9},
+\code{RamCollatzSixV9} certify sufficient prefixes for 5 and 6.
+Arithmetic on supplied profiles in \code{RamCollatzScoresV10}
+is distinct from generating those profiles.
+
+Finally, monotonicity and the cross-row identities do not decide
+the test. In the v13 comparison take \(p_m=a(m-3)_+\),
+\(C_{m,0}=4^m\), \(C_{m,i}=4^{(m-i)_+}+p_m\) for \(i\ge1\),
+with \(a=35\) or 36. The annular differences are nonnegative
+and decreasing weakly: for \(i\ge1\) subtract the reference
+three levels later and add \(p_m-p_{m-1}\); the first outer
+drop for \(m\ge4\) is \(189\cdot4^m/256-p_m\ge0\).
+There are no old losses. Only the first exit differs from
+reference, giving \(D_m^\circ=\mathcal E_m=p_m^2/4^{m-1}\).
+Yet \(Z_m/m^2\to3a^2\), respectively 3675 and 3888, on opposite
+sides of \(c_*\). These are artificial counts, not legal residue
+sets. The missing estimate must use arithmetic beyond these
+identities. The first retained window starts at \(2^{31}\);
+none of the complete numerical rows tests even that window.

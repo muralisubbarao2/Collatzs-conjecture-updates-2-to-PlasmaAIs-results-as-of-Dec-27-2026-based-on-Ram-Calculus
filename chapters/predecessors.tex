@@ -1,0 +1,837 @@
+\chapter{The First Break}
+\label{predecessors:break}
+
+The first four odd steps $79,119,179,269,101$ all land above
+the start. Yet $59,89,67,101$ already reduces convergence
+of $79$ to that of a smaller start. The parents of $101$ satisfy
+$269=4\cdot67+1$. How long must one wait for such a meeting?
+
+\section{Two clocks}
+
+Write $U=\{x\ge1:\gcd(x,6)=1\}$, and on positive odd integers put
+$g(x)=\nu_2(3x+1)$ and $Sx=(3x+1)/2^{g(x)}$, where $\nu_\ell$
+counts factors of the prime $\ell$. Thus $Sx\in U$ and $S1=1$.
+For an integer threshold $a>1$ define
+\[
+ \tau_a(q)=\min\{j\ge0:\exists x\in U,\ x<a,\ S^jx=q\},\qquad
+ R_a(q)\iff\tau_a(q)<\infty ,
+\]
+with empty minimum infinity. Call $U$ the eligible set. For an
+original start $a\in U$ the competitor clock $j$ need not equal
+the original index $m$. Reachability persists under $S$, so
+the first meeting occurs at $m>0$ precisely when
+\begin{equation}\label{predecessors:first}
+ R_a(S^ma)\quad\text{and}\quad\neg R_a(S^{m-1}a).
+\end{equation}
+A meeting at $m=0$ is possible too: $91\to137\to103$.
+
+Recall the v44 criterion. Write $A_N=a_{3^N}$ for the least
+eligible start not reaching one inside the odd-site ceiling $3^N$
+($N\ge3$). A start outside counts as a miss; $3\cdot2^N-1$
+already misses by rising to $2\cdot3^N-1$. Thus $A_N>B$ precisely
+when every eligible start through $B$ succeeds inside the ceiling.
+Consequently
+\[
+ A_N\longrightarrow\infty
+ \iff \text{Collatz}
+ \iff \forall a\in U,\ a>1,\ \exists m\ge0:\ R_a(S^ma).
+\]
+Indeed a finite set of convergent starts has a common finite
+ceiling. A hit of one gives a meeting; conversely strong induction
+on $a$ resolves the shared tail. Removing initial twos and taking
+one odd step suffices to enter $U$. A least nonconvergent start
+would occupy a permanent plateau once all smaller starts fit.
+The box test therefore addresses Plasma's L526 (exclude a second
+positive cycle) and L527--L528 (exclude divergence, split by
+checkpoint depth) together, without assuming any of them.
+
+\section{The two paths}
+
+At a base $u=S^r a$ put $d=\nu_2(u+1)$, $n=d-1$,
+$y=S^nu$, $G=g(y)$ and $b=Sy$. Each \emph{rise} ($g=1$)
+multiplies $x+1$ by $\rho=3/2$ and removes one factor of two.
+Thus $n$ rises precede the break at original time $r+d$,
+light for $G=2$ and deep for $G\ge3$. At $u=a$ write
+$\kappa=\kappa(a)=\nu_2(a+1)$ for the break clock, reserving $k$ for a
+position on a later rise. Put
+\[
+ W(a)=\min\{h\ge0:R_a(S^{\kappa+h}a)\}.
+\]
+By persistence, existence of a finite deadline $W(a)\le F(a)$
+for all eligible $a>1$ is equivalent to the v44 criterion.
+Adding $a$ to the running maximum makes any such rule strictly
+increasing.
+
+Two affine coordinates organize the Ram Calculus comparison.
+On a path $x_i=S^ix$ set $E_i=\sum_{h<i}g(x_h)$,
+$D_i=2^{E_i-i}$. Multiplying the translated step
+$2^g(Sx+1)=3(x+1)+2^g-2$ by the accumulated factors gives
+\begin{equation}\label{predecessors:trace}
+ 0\le \rho^{-j}D_j(x_j+1)-(x+1)
+ =\sum_{i<j}\rho^{-i-1}(D_{i+1}-D_i)
+ \le\tfrac23(D_j-1).
+\end{equation}
+Also $x_j+1\le\rho^j(x+1)$ by the single-step maximum.
+For parents use $H(p)=4p+1$, which multiplies $p+1/3$ by four
+and satisfies $SH(p)=Sp$. Every larger parent of $Sp$ is
+$H^i(p)$ for some $i>0$: the ratio of the two numerators is a
+power of two congruent to one modulo three. A parent of exponent
+one or two is therefore least. Each enlargement adds one modulo
+three, so integrality alone does not give eligibility.
+
+\begin{lemma}[Deep break, v45 and v47]\label{predecessors:fan}
+For $d\ge2$ and $G\ge3$ put
+\[
+ c=(u-1)/2,\quad v=Sc,\quad w=S^{d-2}c,\quad z=(y-1)/4.
+\]
+Then $Sw=z$, $Sz=Sy=b$ and $S^{d-1}v=b$. In particular
+$C=\min(b,z,v)<a$ suffices for $\tau_a(b)\le d-1$.
+\end{lemma}
+\begin{proof}
+There are $d-2$ rises from $c$, since $c+1=(u+1)/2$.
+Hence $y+1=3(w+1)$. As $y\equiv5\pmod8$, $z$ is odd,
+$3w+1=4z$ and $y=H(z)$. Thus both paths end at $b$.
+Even if $3\mid c$, all three candidates are eligible and
+$v\le(3u-1)/4<u$.
+\end{proof}
+
+\begin{proposition}[First-break filters, v45]
+At $u=a$, $\tau_a(b)\le\kappa$ exactly for an empty rise
+or a deep break. In the remaining case put
+$E(h):=[\tau_a(b)\le\kappa+h]$. The cumulative tests are
+\[
+\begin{aligned}
+ E(1)&\iff a\bmod9\in\{2,8\},\\
+ E(3)\iff E(2)&\iff E(1)\ \text{or}\ a\bmod27\in\{13,22\},\\
+ E(4)&\iff E(2)\ \text{or}\ a\bmod243\in\{10,91\}.
+\end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+An empty rise gives $b\le(3a+1)/4<a$; the lemma covers deep
+breaks. Otherwise $b=(3y+1)/4>a$ since $y+1\ge\rho(a+1)$
+and $a\ge7$. Its least parent is $y$. A smaller start cannot
+reach $y$ or higher in $\kappa-1$ steps. With $h=1,\ldots,4$
+extra steps, $H(y)$ is ineligible ($y\equiv2\bmod3$) and
+$H^2(y)+1>\rho^4(y+1)$, so the last parent is still $y$.
+
+For arrival in exactly $\kappa+h$ steps from $x<a$, put $X=S^hx$.
+Apply \eqref{predecessors:trace} to the $\kappa-1$ steps from
+$X$ to $y$, writing $D$ for their final excess factor:
+\[
+ 0\le D(a+1)-(X+1)\le 2(D-1)/3.
+\]
+Thus $Da\le X$, and $X+1<\rho^h(a+1)$ forces $D\le4$.
+The difference is even and positive if $D>1$, excluding $2$.
+For $D=4$ we get $X=4a+1$, requiring $h=4$. All four steps
+must rise: otherwise \eqref{predecessors:trace} gives
+$X+1\le\rho^4(x/2+1)\le81a/32$. Hence $81\mid4a+2$,
+already giving $a\equiv13\bmod27$. For $D=1$, $X=a$.
+
+It remains to invert from $a$ to below $a$ using
+$P_e(Y)=(2^eY-1)/3$, retaining only eligible integers. Choose
+a shortest such path. Exponent one gives $(2a-1)/3$; failing
+this, the first exponent is at least two. The pair $(2,1)$
+gives $(8a-5)/9$. All other pairs give at least $(16a-7)/9$,
+so a third step gives at least $(32a-23)/27>a$. If the first
+two exponents sum to at least five the second site is at least
+$(32a-11)/9$, whence the fourth is at least $(128a-89)/81>a$.
+For sum four, either remaining exponent exceeding one gives
+at least $(128a-119)/81>a$. The inverse lists $(2,2,1,1)$
+and $(3,1,1,1)$ give respectively $(64a-73)/81$ and
+$(64a-65)/81$. Reducing each numerator modulo its denominator
+and excluding multiples of three in the quotient gives the
+displayed tests: the last list gives $101,182\bmod243$, already
+in $E(1)$. Intermediate integrality follows by reversing the
+recursion modulo successive powers of three; each intermediate
+child is then eligible.
+\end{proof}
+
+For instance $91,121,161,107,71$ read backwards gives the
+four-step entry. The v45 audit through $600000$ queried earlier
+paths before inserting each new one. Among $199999$ starts
+above one it counted $149999,166665,172220,172220,172839$
+successes at allowances zero through four; $7254$ deep breaks
+after rises succeeded without descent at the endpoint.
+Call the light, nonempty cases failing $E(2)$ \emph{residual},
+as in v46. Outside them $W=0$; inside them it may still vanish.
+
+\section{Delay at the actual minimum}
+
+\begin{theorem}[v45--v46]\label{predecessors:delay}
+For every integer $h\ge0$, arbitrarily large $N$ satisfy
+$\kappa(A_N)+h\le N$ and $\neg R_{A_N}(S^j A_N)$ for all
+$j\le N+h$. Also $\liminf_{N\to\infty} A_N/2^N=0$ and
+\[
+ \forall l\ge0\ \exists a\in U,\quad 1<a,\quad
+ a+1<2^{2^{l+7}},\quad W(a)>l .
+\]
+\end{theorem}
+\begin{proof}
+Let $A(X)$ be the least miss at ceiling $X$, counting outside
+starts. Every smaller eligible path stays inside forever.
+While the prefix of $A(X)$ stays inside, a meeting would
+complete it to one inside. Also a visit above $X$ excludes
+meetings at \emph{all} previous times, even after earlier exits.
+An auxiliary eligible $x$ exceeding the ceiling at any time
+gives $A(X)\le x$; it need not equal the minimum.
+
+For $f\ge0$ choose $2\le q\le2^{f+1}$ with
+$2^{f+3}\mid15\cdot3^q+1$. Start at $q=2$ modulo eight.
+Squaring from $9=1+8$ gives
+$3^{2^{i+1}}=1+2^{i+3}c_i$ with $c_i$ odd. Adding $2^{i+1}$
+to $q$ toggles the next bit, so keep or add at each stage.
+For $x=15\cdot2^q-1$, after $q-1$ rises the light break gives
+$2(S^qx+1)=15\cdot3^q+1$. There are at least $f$ more rises:
+\begin{equation}\label{predecessors:lift}
+ S^{q+f}x+1=\tfrac12\rho^f(15\cdot3^q+1).
+\end{equation}
+For example $f=3,q=4$ gives $239,359,539,809,607,911,1367,2051$.
+
+Take $f=3D$, $D\ge1$, $N=q+D$. Since $\rho^3>3$, the path
+exits and $A_N+1\le15\cdot2^{N-D}$, giving the lower limit.
+For $D=h+4$, $2^h(A_N+1)\le2^N$. Thus $\kappa(A_N)\le N-h$
+and through $N+h$ every translated site is at most
+$\rho^{N+h}2^{N-h}=3^N(3/4)^h$. The prefix argument applies.
+This protects at least $2h$ steps after the minimum's own break.
+Adding multiples of $2^{f+1}$ to $q$ preserves the congruence,
+so these indices have lower density at least $2^{-f-1}$.
+
+For the input bound put $f=l+5$, $J=q+l+3$ and
+$Y=S^{q+f}x$. Equation \eqref{predecessors:lift} gives
+$Y\ge\rho^J(x+1)$ since $\rho^2/2=9/8$ and $\rho^f/2>1$.
+Take $a=A(Y-1)$. Through $J$ its translated sites are at most
+$Y$. Also $a+1\le15\cdot2^q<2^{q+4}$, so $\kappa(a)+l\le J$
+and $q+4\le2^{l+7}$. This proves the last assertion.
+\end{proof}
+
+Thus for $B\ge2^{128}$, the maximum wait on eligible
+$1<a\le B$ is at least $\lfloor\log_2\log_2 B\rfloor-6$.
+Thus $F(a)\le c\log_2\log_2(a+1)+O(1)$ with $0\le c<1$
+cannot suffice even on the residual class. This does not force
+infinitely many distinct minima: one infinite wait would suffice.
+Also \eqref{predecessors:lift} gives excursions exceeding
+$(x+1)^{\log_2 3}$ by unbounded factors $3^D/15^{\log_2 3}$,
+improving the strict-exponent obstruction of v44.
+
+\section{Why most waits can still be short}
+
+Put $\alpha=\log_3 2$ and
+$H_2(p)=-p\log_2 p-(1-p)\log_2(1-p)$. The v46 paper estimate is
+\[
+ \#\{a\in U:1<a\le B,\ W(a)>\lfloor\log_3 a\rfloor\}
+ \ll B^{H_2(\alpha)}(1+\log B)^{-3/2}.
+\]
+Indeed, if $W(a)>h$, then for $1\le i\le h$ with $3^i\le a$
+one needs $2^{E_i}<2\cdot3^i$. Otherwise
+$2^{E_i}(S^ia+1)\le3^i(a+D_i)\le2^{E_i}a$ by
+\eqref{predecessors:trace}, giving descent. In $[2^m,2^{m+1})$
+take $N\le m-1$ with $\lfloor\alpha N\rfloor\le h$. Under the
+unstopped shortcut $L$ (halve evens, send odds to $(3x+1)/2$),
+let $B_s$ count odd sites at times $1,\ldots,s$. For
+$i=\lfloor\alpha s\rfloor>0$ the inequality gives $E_i\le s$,
+so $B_s\ge\lfloor\alpha s\rfloor$ throughout $s\le N$.
+Over \emph{all} odd starts these strings are equinumerous:
+the two lifts differing by $2^s$ after fixing the first $s$
+parities including time zero differ after $s$ steps by a power
+of three, giving opposite next bits. The shell consists of whole
+periods modulo $2^{N+1}$.
+
+Tilt the counting measure to independent bits of mean $\alpha$.
+For $Z_s=B_s-\alpha s$, survival above $-r$ for $l$ steps
+costs $O((r+1)/\sqrt l)$ in probability. Indeed stop on leaving
+$[-r,\sqrt l]$ or at $l$. The stopped mean is zero, and the
+second moment equals the step variance times the expected stopped
+time, by summing conditional increments. The endpoint bounds
+$-r-1,\sqrt l+1$ bound this moment by $(r+1)(\sqrt l+1)$
+and upper exit probability by $(r+1)/(\sqrt l+r+1)$. Add the
+expected time divided by $l$. The reflected estimate is identical.
+
+On survival with $Z_N=z\ge-1$ the first third stays above $-1$, the
+reversed last third stays below $z+1$, and the independent middle
+must supply one binomial mass, $O(N^{-1/2})$ by Stirling.
+Thus the joint bound is $O((z+2)N^{-3/2})$. Returning to fair
+bits multiplies by
+$2^{-N(1-H_2(\alpha))}((1-\alpha)/\alpha)^z$.
+As $\alpha>1/2$, summing in $z$ and taking $N=m-1$ bounds
+each shell by $O(2^{mH_2(\alpha)}m^{-3/2})$. Summing shells
+gives the estimate. For any deadline tending to infinity use
+$N=\min(m-1,\lfloor h/\alpha\rfloor)$ with $h$ its shell
+minimum. The failure density still tends to zero. The restriction
+to eligible starts costs only a constant factor. This counting
+argument makes no independence assumption on an infinite orbit.
+
+\status{Checks and sources.}
+In \code{RamCollatzMinimumV44}, see \code{join_iff},
+\code{growth_iff_collatz} and \code{protected_prefix}.
+The v45 report, Sections 2--13, and \code{RamCollatzBreakV45}
+give \code{AfterRise.classification}, \code{plus_one},
+\code{small_ratio} and \code{late_boxes}; the higher filters
+and real limits are paper deductions. In v46, Sections 2--5
+and 9--14, \code{RamCollatzWaitV46} gives
+\code{WaitBound.finite_obstruction}, \code{slow_failure},
+\code{necessary_prefix} and \code{exact31}. For $31$ all smaller
+eligible orbits stay below $54$; steps $34,35$ give $61,23$,
+so $W(31)=30$. In \code{Audit-v46-Results.txt} the maximum
+through three million was $134$ at $1\,126\,015$; of $999999$
+starts, $9883$ missed the logarithmic rule and twelve missed
+eight times it. Neither the census nor the tilted count is formalized.
+
+\chapter{Predecessor Windows}
+\label{predecessors:windows}
+
+At a later deep break, the competitor $v$ in
+Lemma~\ref{predecessors:fan} is smaller than $u$, but the induction
+threshold is still $a$. For $a=487$, three steps give $u=823$;
+the next run has $d=3$, $v=617$, $z=463$ and $b=695$.
+It is $z$, one edge from $b$, that saves the comparison.
+
+\section{How much the base may grow}
+
+Assume $G\ge3$. For $d=2$, $c=w$ and $v=z=(3u-1)/8$. For $d\ge3$,
+$c$ rises, giving $v=(3u-1)/4$. At $d=3$,
+$16z=9u+1<16v$; for $d\ge4$,
+$z\ge(27u+11)/32>v$ by the first three rises. Hence
+\[
+ C<a\iff b<a\quad\text{or}\quad
+ \begin{cases}
+ 3u\le8a & d=2,\\
+ 9u+1<16a & d=3,\\
+ 3u\le4a & d\ge4.
+ \end{cases}
+\]
+If $c\in U$ and $c<a$, it too works at time $d$.
+But after a light break $4u=3p+1$, so $3\mid c$.
+For $a=4975$ the first four steps give $u=12595$, and
+$d=2$ gives $4723\to7085$. Both this and the $487$ example
+persist on adding $27\cdot2^{10}i$, $i\ge0$: both six-step
+words have exponent sum nine, so the changes at step $j$ are
+$27i\,3^j2^{10-E_j}$, always even. In the two families
+$256\min(v,z)=243a+163$ and $243a+187$, respectively;
+neither path drops through the endpoint.
+
+The v46 margin $3u\le4a$ also handles $d=1$ at a deep break
+by direct descent. After $r$ steps comprising rises and $l$
+light breaks it follows from \eqref{predecessors:trace} if
+\[
+ 3^{r+1}(a+2^l)\le2^{r+l}(4a+3).
+\]
+This includes $l=2,r\le4,a\ge60$ and $l=3,r\le5,a\ge18$.
+For $a=10567$ the light blocks have lengths three and one;
+$u=13375$ gives $S^{10}a=S^5(10031)=19045$ without descent.
+The margin allows arbitrarily many light blocks: starting at
+$\lambda=1$, take length $j=2$ if $\lambda<4/3$, else one,
+and multiply $\lambda$ by $3^j/2^{j+1}$. The result stays
+strictly between one and $3/2$ (equality at $4/3$ is impossible)
+and falls below $4/3$ infinitely often. Stop there:
+$\lambda=3^r/2^{r+l}$ makes the test true for large $a$.
+Append $d-1$ rises and exponent three, $d\ge4$. Every block
+endpoint has cumulative multiplier above one. Such words occur:
+for exponents $g_i$, $E_i=\sum_{j=1}^i g_j$, set $B_0=0$,
+$B_i=3B_{i-1}+2^{E_{i-1}}$. For length $m$ impose
+$3^ma+B_m\equiv2^{E_m}\pmod{2^{E_m+1}}$.
+Working backwards forces odd quotients at every stage.
+Combine with $a\equiv1\bmod27$ by coprimality.
+
+\section{The exact finite minimum}
+
+Here $u$ may be any eligible base, independent of the threshold
+$a$. For $d\ge2$, $G\ge3$, the eligible parents of $b$ below
+$z$ form a set $\mathcal L$: take $(2^e b-1)/3$ with $1\le e<G-2$,
+$2^eb\equiv1\bmod3$ but $2^eb\not\equiv1\bmod9$.
+Since $z\equiv1\bmod3$, the parent one enlargement below $z$,
+if present, is ineligible. Thus $\mathcal L$ is empty for
+$G\le6$. For $G\ge7$, $z\equiv21\bmod32$ and
+\[
+ t=(z-5)/16=(y-21)/64,\qquad 3t+1=2^{G-6}b.
+\]
+Here $t\equiv2\bmod3$, $H^2(t)=z$. For $G=7,8$ it is least
+and $\mathcal L=\{t\}$; larger exponents require the full list.
+
+\begin{theorem}[v47--v48]\label{predecessors:window}
+Let $d\ge2$, $G\ge3$, $3\mid c$, $1<a\le u$ and
+$T=d+\max(2,\nu_3(c))$. For $d-1\le N\le T$,
+\[
+ \tau_a(b)\le N\iff C<a\quad\text{or}\quad
+ \exists P\in\mathcal L:\ \tau_a(P)\le N-1.
+\]
+Thus the least eligible start reaching $b$ by $N$ is
+$\min(\{C\}\cup\{\mu_{N-1}(P):P\in\mathcal L\})$, where
+$\mu_i(P)$ is the least eligible start reaching $P$ by $i$.
+\end{theorem}
+\begin{proof}
+Sufficiency follows by continuation. Suppose $C\ge a$ and
+an arrival from $x<a$ avoids a low last parent. Its last parent
+is at least $y$ or equals $z$. In the latter case the preceding
+parent is at least $w$, which has exponent two. By time $d-1$
+the first route would require $x\ge u$ by maximal growth; the
+second requires starting at $z$ or reaching at least $w$ in
+at most $d-3$ steps, possible only for $d\ge3$ and forcing
+$x\ge v$ since $v$ rises to $w$ in $d-3$ steps. Time zero fails.
+
+For arrival at $d+q$, $q\ge0$, put $X=S^qx$. According to
+the route, compare $j$ steps from $X$ ending at $P\ge Y$
+with $j$ rises from $A$ to $Y$, where
+\[
+ (A,Y,j)=(u,y,d-1)\quad\text{or}\quad(c,w,d-2).
+\]
+In both cases $SP=SY$. Set $L_0=(3P+1)/(3Y+1)$,
+$m=L_0D_j$ using the excess factor from $X$. Then
+\begin{equation}\label{predecessors:interval}
+ mA\le X,\qquad X+1\le m(A+1).
+\end{equation}
+Indeed $\rho^j(L_0 A+1)\le L_0Y+1\le P+1\le L_0(Y+1)$;
+insert this in $X+1\le\rho^{-j}D_j(P+1)\le X+D_j$.
+
+If $3^q\mid c$, put $R=hc/3^q$ with $h=2,1$ respectively.
+Then $3^qmR<X$ and $X+1\le m(3^qR+h)$; strictness uses
+$u=2c+1$ or ineligibility of $mc$. With $D=m2^{E_q}$ on
+the initial path from $x$, reverse
+$Sx>3s\Rightarrow x>2^{g(x)}s$ successively. This gives
+$x\ge DR+1$, while \eqref{predecessors:trace} yields
+$3^q(x+1)\le D(3^qR+h)$. Thus $Dh\ge2\cdot3^q$,
+forcing $x>2c$.
+
+Only $q=2$ can remain. Since $m$ is a power of two,
+\eqref{predecessors:interval} gives $X=u$ or $X\ge4c$:
+for $A=c$, $m=1$ is ineligible and $m=2$ leaves only
+$2c+1$ by parity. But $x\le v-2\le(3c-3)/2$.
+If $X=u\equiv1\bmod3$ then $4u\le3Sx+1\le(9x+5)/2$,
+impossible. Otherwise $16c+4\le4(X+1)\le9(x+1)$, also
+impossible. Finally the proposed minimum is attained and
+at most $v<u$; use it as threshold if greater than one.
+\end{proof}
+
+The low-parent term tests a path, not just $t<a$:
+at $a=862207$, $582647\to873971=t\to1\,310\,957=b$.
+Conversely, for the local base $607$, $(d,G)=(5,4)$,
+$c=303$, $C=455$ and $T=7$. One step later $359$ reaches
+$b=577$ via $539,809,607$. The local threshold need not
+generate the base.
+
+\section{Where finite tests stop}
+
+Repeated failure is possible. For any $m\ge1$ take large
+$a\equiv1\bmod27$ with $2^{6m+7}\mid4131a+7747$.
+Then $a\equiv31\bmod128$ and five steps ending light give
+$64u=243a+211$, $u>3a$, $64(17u+65)=4131a+7747$.
+Whenever $128\mid17u+65$, $u\equiv79\bmod128$ gives word
+$(1,1,1,3)$ and
+\[
+ 64b=81u+65,\qquad 64(17b+65)=81(17u+65).
+\]
+Each block strips six twos, leaving $m$ successive failures:
+$b>u>3a$ and $z>v>c>a$. This excludes no long competitor.
+On the convergent orbit of $2975$ the $v$ test alone never
+fires: the sole deep run with rises starts at $11299$, with
+$v=4237$ but $b=1589$.
+
+Nor does $(d,G,\nu_3(c))$ bound the time needed at a reachable
+endpoint. Locally take even $J\ge4$, $x=2^{J+1}-1$, $a=x+4$,
+$t=2\cdot3^J-1$, $z=16t+5$, $c=(4z-1)/3$, $u=2c+1$.
+Substitution gives $(2,8,1)$ and $b=(3t+1)/4\ge a$.
+The $J$ rises from $x$ reach the least parent $t$; reaching
+even $t$ in $J-1$ steps requires starting at least at
+$Sx\ge a$. Thus $\tau_a(b)=J+1$.
+
+On actual orbits put $K=20736i$, $i\ge1$,
+$a=20423\cdot2^K-1$, $D=20423\cdot3^K$.
+Since $2^{162}\equiv1\bmod243$ and $3^{256}\equiv1\bmod1024$,
+$a\equiv10\bmod243$, $D\equiv967\bmod1024$. The light break
+gives $u=S^Ka=(D-1)/2\equiv3\bmod8$, $4c=D-3$.
+Since $9\mid D$ and $9D+1\equiv512\bmod1024$,
+$(d,G,\nu_3(c))=(2,7,1)$ and $b=(9D+1)/512$.
+The four-step entry from $(64a-73)/81$
+and $(b+1)/(a+1)>(9/512)\rho^K>\rho^{K-10}$ give
+\[
+ K-9\le\tau_a(b)\le K+6.
+\]
+The original start is already shared. The long time is the
+price of visiting this particular endpoint.
+
+\status{Evidence and sources.}
+The v47--v48 audits among $138888$ residual starts through
+three million selected the first deep break through first descent,
+with $d\ge2$. Of $58324$ cases, $22242$ passed the v46 margin,
+$32392$ passed $v<a$, $35052$ passed $\min(v,z)<a$,
+$40048$ passed $C<a$ and $42526$ met without a clock limit.
+For $G=7,8$ the corresponding $2736$ cases gave $2667$ by $C$,
+$2690$ by $T$ and $2695$ unrestricted; all five late additions
+already shared $u$. Independent inverse enumeration through
+$u=30000$ bounded nodes at depth $i$ by
+$\rho^{T-i}(u+1)-1$. It confirmed $C$ on $1172$ bases with
+$G\le6$ and the full rule on all $320$ tested windows above six.
+
+See v46, Sections 6--8 (\code{WaitBound.prefix_success});
+v47, Sections 2--14, \code{RamCollatzExactV47}
+(\code{ExactPred.diagram}, \code{enlarged}, \code{full_test},
+\code{miss_four}, \code{never2975}); v48, Sections 3--13,
+\code{RamCollatzBranchV48} (\code{Branch.window},
+\code{new_window}, \code{family}) and \code{RamCollatzOrbitV48}
+(\code{actual_unbounded}). The minimum reformulation and the
+iteration of the failed-block construction are paper deductions.
+
+\chapter{High Excursions}
+\label{predecessors:high}
+
+At $a=145567$ the competitor $115015$ reaches $a$ in four
+steps, then $u=11\,951\,887$ at step 20 and $b=945413$ at step 24.
+Here $G=7$, $C\ge a$ and no smaller eligible start ever reaches
+$t=630275$ (v48, \code{RamCollatzBarrierV48},
+\code{Barrier.actual_bypass}). This defeats recognition by the
+low branch alone. It leaves a more interesting question: can a
+competitor bypass that branch when even the base is unvisited?
+
+\section{Which path pays for the peak?}
+
+For $d\ge2,G\ge3$ the unrestricted alternatives are $b<a$,
+a reachable member of $\mathcal L$, $R_a(z)$, or a reachable
+parent of $b$ at least $y$. Equivalently $\neg R_a(b)$ demands
+a forward closed set containing all eligible starts below $a$
+but omitting $b$. Their orbit union suffices and need not be
+known finite.
+
+Two finite tests clarify the distinction. If $N+1$ consecutive
+sites from the first break stay below a ceiling containing at
+most $N$ eligible sites $\ge a$ outside the earlier orbit union,
+either $W(a)\le N$ or two sites repeat, giving a cycle avoiding
+one (v46, \code{WaitBound.bounded_test}). An exit leaves this
+test inconclusive. For a peak limit $D$, instead start from all
+eligible $x<\min(a,D)$ and close under edges staying strictly
+below $D$. Induction on path length identifies the resulting
+finite set exactly with targets attainable at peak $<D$. Omitted
+exits matter for unrestricted reachability, not for this test.
+
+Throughout this chapter use the v49--v51 setting
+\begin{equation}\label{predecessors:setup}
+ a\in U,\quad a>1,\quad u=S^ra,\quad d\ge2,\quad
+ G\in\{7,8\},\quad 3\mid c,\quad a\le\min(u,b,z,v).
+\end{equation}
+Write $R=R_a$ and let $F_B(q)$ mean that some reachable site
+at least $B$ continues to $q$ in zero or more steps. Equivalently
+some competing path to $q$ has peak at least $B$, where
+\[
+ \mathcal P(x,j)=\max_{0\le i\le j}S^ix,\qquad S^jx=q.
+\]
+Only the path through the specified arrival counts.
+
+\begin{theorem}[Unrestricted alternatives, v49]
+With $K=16\max(c,v)+5$ one has
+\[
+\begin{aligned}
+ R(b)\iff{}&R(t)\lor R(u)\lor R(H(u))\\
+            &{}\lor R(H(c))\lor R(H^2(c))\lor F_K(b).
+\end{aligned}
+\]
+For a \emph{bypass} impose the additional exclusions
+\begin{equation}\label{predecessors:exclude}
+                 \neg R(t),\qquad\neg R(H(c)).
+\end{equation}
+If also $\neg R(u)$, every arrival $S^jx=b$ from an eligible
+$x<a$ satisfies
+\[
+ \mathcal P(x,j)\ge B-1,\qquad
+ \rho^j(x+1)\ge\rho^d B,\qquad
+ B=\begin{cases}
+ 16c+6 &\neg R(y),\\
+ 4u+2 &\text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Each listed entrance continues to $b$. Conversely trace a fixed
+path backwards. Below $K$ the final choices are $t,z,y$:
+$H(t),H(y)$ are ineligible and $H^2(y)>K$. On the main
+chain from $u$ to $y$ each prescribed parent is least. After
+$u$ it is a rise output $p\equiv2\bmod3$, so changing it costs
+at least $H^2(p)>K$. At $u$ only $u,H(u)$ can remain.
+On the side chain $c,\ldots,w,z$, each prescribed parent after
+$c$ is likewise a rise output at least $v$, so changing it costs
+at least $H^2(v)\ge K$ when present. At $c$ eligibility and
+$H^3(c)>K$ leave $H(c),H^2(c)$. For $d=2$ this comparison
+is made directly at $z$ and $H^2(c)=K$. No trace can stop
+at a prescribed site after either base since these sites are
+at least $a$.
+
+Under the exclusions a change on the main chain at $p_i=S^iu$
+costs a parent $P$ with
+$P+1\ge4\rho^i(u+1)-2\ge\rho^i(4u+2)$.
+On the side chain at $p_i=S^ic$ the bound is
+$P+1\ge16\rho^i(c+1)-10\ge\rho^i(16c+6)$.
+An alternative above $y$ costs at least $H^2(y)$, giving the
+stronger bound at $i=d-1$ as well. If $y$ is unvisited,
+ordinary main-chain entry is impossible. In each case $d-i$
+edges remain from $P$ to $b$. Applying maximal growth to
+the preceding $j-(d-i)$ edges proves the clock inequality
+and the parent itself proves the peak bound.
+\end{proof}
+
+Thus $j\ge d+\lceil\log_\rho(B/a)\rceil$. Under
+\eqref{predecessors:exclude} with $\neg R(u)$, arrival on a
+main rise already costs $4u+1$ by tracing back from that rise.
+Firstness at $b$ instead costs at least $16c+5=8u-3$, or
+at least $K$ when $H^2(c)$ is also absent.
+In particular the older v48 cap, all earlier
+orbits strictly below $4u+1$, reduces reachability of $b$ to
+$R(t)\lor R(u)\lor R(H(c))$ even before imposing
+\eqref{predecessors:exclude}.
+
+\section{Three sharp examples}
+
+\begin{lemma}[Finite certificate, v48--v50]\label{predecessors:trim}
+To exclude a set of targets not containing one, it suffices to
+exclude them on each path from $1<s<a$, $s\in U$, strictly
+before its first drop below $s$. For a target $q\ne1$, a lower
+bound on arrival time checked there holds at all times. If only
+$s=X$ can visit $q$ there, every arrival at $q$ contains a
+suffix starting at $X$.
+\end{lemma}
+\begin{proof}
+On any proposed finite path to a target choose an index of
+minimum value $s$. The remaining segment never drops below
+$s$, and $s\le x<a$. If $s=1$ the suffix is constant. Otherwise
+apply the test to this suffix, whose length cannot exceed the
+original arrival time. In particular, if all such starts drop by
+$N+1$, then $R_a(q)\iff\tau_a(q)\le N$ for every $q$
+(\code{Barrier.cutoff}). A timeout does not certify descent.
+\end{proof}
+
+The v49 examples below satisfy \eqref{predecessors:setup} and
+\eqref{predecessors:exclude}. In each row $S^ma=S^jX=q$ at
+the first original index $m$; $j=\tau_a(q)$ and $M$ is the
+minimum peak to $q$. Here A targets $Su$, B and C target $b$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & $a$ & $u$ & $(r,d,G)$ & $X$ & $(m,j)$\\
+\midrule
+A &3\,290\,351&8\,328\,703&$(4,9,7)$&2\,599\,783&$(5,9)$\\
+B &50\,884\,351&1\,100\,343\,055&$(11,4,7)$&37\,649\,599&$(15,26)$\\
+C &124\,274\,687&4\,031\,046\,415&$(12,4,8)$&102\,053\,095&$(16,37)$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{tabular}{@{}lrrlrr@{}}
+\toprule
+ & $q$ & $M$ & Entry & Starts checked & Drop limit\\
+\midrule
+A &12\,493\,055&33\,314\,813&$H(u)$&1\,096\,782&141\\
+B &87\,038\,855&8\,802\,744\,437&$H^2(c)$&16\,961\,449&181\\
+C &159\,431\,035&193\,490\,227\,925&$H^3(v)$&41\,424\,894&232\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The segment checks exclude $t,H(c)$ and the original
+predecessor ($u$ in A, $y$ otherwise), and reject target visits
+before $j$. Thus \eqref{predecessors:first} and
+Lemma~\ref{predecessors:trim} prove firstness and optimal time.
+Independent \code{Replay-v49.ps1} found one pre-drop target
+visit per row in $207\,748\,929$ steps altogether. In A the eighth
+competitor step reaches $H(u)$; in B step 22 reaches $H^2(c)$
+and the suffix is $v,w,z,b$. Direct iteration through $q$
+in each case attains the respective universal peak bound.
+
+In C the last three edges are
+\[
+ H^3(v)\xrightarrow{7}4\,534\,927\,217=w
+ \xrightarrow{2}3\,401\,195\,413=z\xrightarrow{6}159\,431\,035 ,
+\]
+with exponents over arrows. The check additionally excludes
+$v,H^2(c),H^2(v),H^2(w)$. Below $M$ the final parent must
+be $z$ since $H^2(y)>M$. Its parent must be $w$ because
+$H(w)$ is ineligible, $H^2(w)$ excluded and $H^3(w)>M$.
+Likewise $w$ requires $v$ since $H^3(v)=M$, a contradiction.
+The displayed route attains $M$ at step 34.
+
+In fact no $H^i(c)$ or $H^i(u)$, $i\ge0$, is reachable in C:
+their children lead to the excluded $v$ or $y$. In pullback
+notation $T_F f=f\circ F$, the identities $T_HT_S=T_S$ and
+$I\le T_S I$ for $I=\mathbf1_R$ give $T_H^i I\le T_S I$.
+A single zero at the child removes every enlargement at that
+level. The successful competitor changes level.
+
+\status{What can be lifted.}
+For paired paths of lengths $m',j'$ to $b$ ($j'\ge m'$)
+with exponent sums $E,F$, add $2^{E+1}3^{j'-m'}h$ to $a$
+and $2^{F+1}h$ to $X$. Each intermediate increment is even
+after division by the prescribed power of two; both final
+increments equal $2\cdot3^{j'}h$. For A--C the sums are
+$(20,26),(23,40),(25,58)$, with lengths $(13,17),(15,26),
+(16,37)$. The start order persists for $h\ge0$ and eligibility
+for $3\mid h$. But in A at $h=48$,
+$S^9(6\,789\,847\,679)=8\,157\,017\,327$ is the lifted start itself.
+The paired words do not preserve firstness.
+
+\status{Source map.}
+In v49, Sections 3--11 and 18,
+\code{RamCollatzHeightV49}, \code{RamCollatzClockV49} and
+\code{RamCollatzFamiliesV49} give \code{FirstMeet.refined},
+\code{clock_bound} and \code{no_base_family}. The formal
+height conclusions are existential; the proof above follows
+each fixed witness.
+\code{RamCollatzFirstV49} proves \code{certify};
+\code{RamCollatzSharpV49} combines the path and peak proofs
+in \code{rise_sharp}, \code{seven_sharp}, \code{eight_sharp}.
+The three block evaluations in \code{RamCollatzCensusV49}
+use \code{native_decide}, hence compiler trust. Sections 12--16
+report the separate search and lift experiments.
+
+\section{Entry at the second rise}
+
+Of $99\,999\,999$ eligible starts above one through $300$ million,
+the ordered v49 search found $82$ qualifying bypasses with first
+meeting in $(r,r+d]$: $73$ at $Su$, nine at $b$. Six of those
+nine admitted $H^2(c)$; one more admitted $H^2(v)$ and the
+remaining two $H^3(v)$. Can the first meeting lie strictly
+between $Su$ and $b$?
+
+Take $2\le k\le n=d-1$ and set
+$s=S^{k-2}u$, $p=Ss$, $q=Sp$. Since $3\mid c$ implies
+$3\nmid u+1$, the translated rise fixes the position:
+\begin{equation}\label{predecessors:depth}
+ 2^k(q+1)=3^k(u+1),\qquad
+ k=\nu_3(q+1),\qquad u=2^k(q+1)/3^k-1.
+\end{equation}
+The valuation would include any pre-existing ternary factors
+without the base condition. This inversion identifies a candidate,
+not its occurrence on the original orbit.
+
+\begin{proposition}[v50]\label{predecessors:gate}
+Suppose $\neg R(p)$. Every competing arrival $S^jx=q$ has
+last parent $P=H^2(p)=24s+13$ or $P\ge H^3(p)=96s+53$.
+Writing $M=\mathcal P(x,j)$, one has
+\[
+ 3M\ge128s+67,\qquad
+ 2^j(576s+315)\le4\cdot3^j(x+1)\le4\cdot3^j a .
+\]
+For $k\ge3$ necessarily $M\ge96s+53$.
+\end{proposition}
+\begin{proof}
+The least parent $p$ is excluded and $H(p)$ is divisible by
+three. Since $p\ge Su=2v+1$, $P\ge32a+21$. For $P=24s+13$
+the least parent is $W_0=32s+17$ with $3W_0+1=4P$.
+Every other parent is at least $128s+69$. When $k\ge3$,
+$s\equiv2\bmod3$ makes $W_0$ ineligible. At $k=2$,
+$s=u\equiv1\bmod3$ gives $W_0\equiv1\bmod3$, so its own
+parent $Z$ satisfies $3Z+1\ge4W_0$. These backward steps
+are mandatory whenever the sites occur, since each exceeds $a$.
+This proves the peak bounds.
+
+With $h$ edges left from a site $Y$ we have
+$\rho^j(x+1)\ge\rho^h(Y+1)$. For the large last parent,
+a larger parent of $24s+13$, or entry via $Z,W_0$, the
+respective lower bounds are
+\[
+ \rho(96s+54),\qquad \rho^2(128s+70),\qquad
+ \rho^3(128s+70)/3.
+\]
+The third is smallest. Clearing denominators proves the claim.
+\end{proof}
+
+\begin{theorem}[First interior meeting, v50]
+For $a=13\,269\,184\,603$ the run at $r=17$ has $d=9$, $G=7$.
+It satisfies \eqref{predecessors:setup} and
+\eqref{predecessors:exclude}. The first meeting is at $S^2u$,
+original index 19. The unique fastest start is $X=12\,569\,085\,487$
+at time 67. The minimum peak is $22\,929\,150\,997\,925$.
+\end{theorem}
+\begin{proof}
+The original exponent word to $u$ is
+$(1,2,1,1,2,1,1,1,3,1,1,2,1,1,1,3,2)$.
+Eight rises and the break give
+\[
+\begin{array}{rlrl}
+ u&=51\,068\,802\,559,&p&=76\,603\,203\,839,\\
+ q&=114\,904\,805\,759,&y&=1\,308\,837\,553\,109,\\
+ t&=20\,450\,586\,767,&H(c)&=102\,137\,605\,117,\\
+ v&=38\,301\,601\,919,&b&=30\,675\,880\,151.
+\end{array}
+\]
+Direct iteration of $X$ first reaches $q$ at 67, with peak
+at 51. From step 64 the path is
+\[
+ 8\,715\,742\,303\,493\xrightarrow{4}1\,634\,201\,681\,905
+ \xrightarrow{2}1\,225\,651\,261\,429\xrightarrow{5}q .
+\]
+The middle two sites are $W_0,H^2(p)$. The local clock test
+only requires $j\ge16$.
+
+For the global lower bound, certify on every pre-drop segment
+from $1<s_0<a$ in $U$ that each visited $Y$ satisfies
+\begin{equation}\label{predecessors:guard}
+ Y\notin\{p,t,H(c)\},\qquad Y=q\ \Longrightarrow\ s_0=X .
+\end{equation}
+Here is the finite calculation underlying the v50 proof.
+Use the shortcut $L$ and start with the two progressions
+$5+6i,7+6i$ truncated strictly below $a$. At a node keep starts
+$A_i=A_0+\delta i$ and current values $Y_i=Y_0+2h i$,
+$0\le i\le m$, initially $A_i=Y_i$, $\delta=6,h=3$.
+If both end differences $Y_i-A_i$ are negative, affinity
+discharges the node. Otherwise a nonsingleton must miss all
+four targets, tested by range and congruence modulo $2h$.
+This stronger check may reject an innocent visit by $X$ but
+cannot accept a false certificate.
+
+Now $L(Y_i)=L(Y_0)+\lambda i$ with $\lambda=h$ for even
+$Y_0$, $3h$ otherwise. Split $i=2l+e$, $e=0,1$. Each child
+has first pair $(A_0+e\delta,L(Y_0)+e\lambda)$, strides
+$2\delta,2\lambda$ and last index $\lfloor(m-e)/2\rfloor$.
+At a singleton test \eqref{predecessors:guard} with its own
+start until strict descent. The grouped recursion rejects at
+zero fuel (initially 35); after 2048 singleton steps only an
+actual drop is accepted. Induction on this recursion proves
+coverage until descent. Between odd $Y$ and $SY$ the intervening
+states are positive powers of two times $SY$, so no relevant
+odd segment is lost through an early even drop.
+
+Both root checks returned true. Lemma~\ref{predecessors:trim}
+now excludes $p,t,H(c)$ forever and forces every path to $q$
+through $X$. Thus every arrival contains the first 67 steps
+from $X$, including its peak. Equality in time forces the path
+to start at $X$; no uniqueness of the peak minimizer is needed.
+\end{proof}
+
+\status{Computation and scope.}
+In v50, Sections 5--12, the modules \code{RamCollatzDepthV50},
+\code{RamCollatzGateV50} and \code{RamCollatzTimeV50} give
+\code{Interior.unique_depth}, \code{meet_iff}, \code{first_floor},
+\code{later_floor} and \code{time_bound}. For the grouped test
+see \code{RamCollatzBatchV50}, \code{RamCollatzSoundV50}
+(\code{bundle_ok}) and \code{RamCollatzTransferV50}
+(\code{all_times}, \code{owner}). The path and conditional
+\code{conclusion} in \code{RamCollatzCaseV50} are separate
+from \code{completed} in \code{RamCollatzEvalV50}. The latter
+uses \code{native_decide}; thus \code{RamCollatzInteriorV50}'s
+\code{mandatory_path}, \code{unique_fastest} and
+\code{exact_position} depend on \code{Lean.trustCompiler}
+and \code{Lean.ofReduceBool}, not on external replay counts.
+
+The independent \code{Replay-v50.ps1} discharged $4\,245\,047\,929$
+starts in groups and $178\,013\,604$ individually, totaling
+$4\,423\,061\,533$. There was one pre-drop visit to $q$ and none to
+the forbidden sites. Discovery was separate: the two-sided
+search keyed by \eqref{predecessors:depth} through $40$ billion
+reported $1406$ keys and six matches. One apparent alternative,
+$18\,893\,038\,235$, fails because $S^3(18\,893\,038\,235)=S^9a$.
+No global minimality follows.
+
+A second case (v50, Section 16) starts at $39\,932\,145\,511$ with
+exponents $1,1,2$, eleven ones and a seven, so this time the
+run ends at the very first deep break. With $u'=67\,385\,495\,551$,
+\[
+ S^5(39\,932\,145\,511)=S^2u'=151\,617\,364\,991=S^{19}(35\,017\,487\,599).
+\]
+\code{ReplayWide-v50-Results.txt} reports coverage of
+$13\,310\,715\,169$ nontrivial smaller starts, zero forbidden visits
+and one pre-drop target hit. Together with \code{Paths-v50-Results.txt}
+this gives least time 19 and least peak $5\,111\,314\,625\,537$ at
+step 14 by the same suffix argument. Lean's \code{depth_sample}
+checks both depth identities; the second full result is computational.
+
+Both paths enter through $H^2(p)$. At the next position the
+least parent $32s+17$ of this entrance becomes ineligible.
+That does not remove the entrance: one may reach it through a
+larger parent, or change the last parent itself. These are the
+distinct routes that v51 must compare.

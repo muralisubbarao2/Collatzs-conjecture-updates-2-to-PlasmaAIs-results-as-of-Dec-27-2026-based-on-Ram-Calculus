@@ -1,0 +1,1278 @@
+\chapter{Signed cycle words}\label{words:signed}
+
+The three departures \(011\) return \(-10\) to itself, but \(001\)
+returns \(4/5\), not an integer. Both words give genuine periodic
+orbits. What detects the difference is the additive part of the
+ordered product, together with the requirement that a return lie on
+a particular arithmetic grid. We develop this distinction first for
+arbitrary words, then for words whose every segment obeys a one-sided
+growth restriction.
+
+\section{The word equation}
+
+On rationals with odd reduced denominator let \(e(x)\in\{0,1\}\) be the
+parity of the numerator. Use the shortcut convention
+\[
+ T(x)=\frac{3^{e(x)}x+e(x)}{2}.
+\]
+The numerator before division by two is even on the odd-denominator
+grid. A word \(w=e_0\cdots e_{n-1}\) records \emph{departures}, starting
+at time zero. Put \(J_t=\sum_{j<t}e_j\), \(k=J_n\), and
+\[
+ D(w)=2^n-3^k,\qquad
+ N(w)=\sum_{j=0}^{n-1}e_j2^j3^{k-J_{j+1}}.
+\]
+The formal branch product \(F_w\) is defined even before testing any
+parities. Starting with \(N(\varnothing)=0\), appending \(e\) to a word
+of length \(t\) replaces \(N\) by \(3^eN+2^te\). Hence
+\begin{equation}\label{words:affine}
+ 2^n F_w(x)=3^kx+N(w),\qquad
+ N(uv)=3^{k(v)}N(u)+2^{|u|}N(v),
+\end{equation}
+where \(k(v)\) counts the ones in \(v\). This is the ordered affine
+operator of Report I, Section 2. Interchanging the two words preserves
+the linear coefficient but usually changes the return.
+
+\begin{lemma}[Forced branches]\label{words:grid}
+For \(n>0\), the unique fixed point \(x=N(w)/D(w)\) of \(F_w\)
+follows the prescribed parities under \(T\). If \(k>0\), all its sites
+have the sign of \(D(w)\) and the same reduced denominator
+\[
+ q=\frac{|D(w)|}{\gcd(|D(w)|,N(w))},\qquad \gcd(q,6)=1.
+\]
+The least period is the length of the primitive root of \(w\), the
+shortest word whose power is \(w\).
+\end{lemma}
+\begin{proof}
+The denominator \(D\) is odd, nonzero, and for \(k>0\) prime to three.
+Rotating \(eu\) to \(ue\) gives
+\(2N(ue)=3^eN(eu)+eD\) by \eqref{words:affine}. Only the term at
+position zero can be odd in \(N(eu)\), so the parity is \(e\).
+Division by \(D\) now gives the actual step. Rotation preserves the
+gcd with \(D\) since both \(2\) and \(3\) are units modulo \(|D|\);
+all rotated numerators are positive. Equal rotations give equal sites
+and conversely equal sites force equal parity tails. For \(k=0\) the
+only fixed point is zero and the word is a power of \(0\).
+\end{proof}
+
+Two occurrences of a factor of length \(r\) with \(b\) ones, starting
+at \(u,v\) and ending at \(u',v'\) on the same grid, satisfy
+\begin{equation}\label{words:spacing}
+ 2^r q(u'-v')=3^b q(u-v).
+\end{equation}
+Thus for distinct starts the separation is at least \(2^r/q\) at
+entry and \(3^b/q\) at exit. The second estimate will matter when
+we read a cycle backwards.
+
+Write \(\alpha=\log_3 2\). It is irrational by unique factorization,
+and \(3/5<\alpha<2/3\) by \(27<32\) and \(8<9\). Define
+\(s(w)=k-\alpha n\), so the multiplier is \(3^{s(w)}\).
+A rise is a factor of score greater than \(1\), a fall one of score
+less than \(-1\). No nonempty word has integral score. An offending
+factor contains an inclusion-minimal witness, the convention in
+Plasma's discussion of rising blocks.
+
+\begin{lemma}[Mechanical factors]\label{words:factors}
+A word with prefix counts \(\lfloor t p\rfloor\) or
+\(\lceil t p\rceil\), \(0\le p\le1\), has at most \(r+1\) distinct
+factors of length \(r\).
+\end{lemma}
+\begin{proof}
+For floors, the cumulative counts of such a factor starting at \(j\)
+are \(\lfloor tp+u\rfloor\) for \(1\le t\le r\), where
+\(u=jp-\lfloor jp\rfloor\in[0,1)\). Each coordinate changes at most
+once, taking its new value at the jump. For ceilings take
+\(u=jp-\lceil jp\rceil\in(-1,0]\), with the old value at the jump.
+In either case there are at most \(r+1\) vectors, and successive
+differences recover the letters.
+\end{proof}
+
+\section{Records and excursions}
+
+For a sign \(\sigma\in\{1,-1\}\) call \(\sigma s\) the signed score.
+The following table defines the two kinds of \emph{crossing tile}
+of length \(i\). Admit a length only if the successive count increments
+from \(J_0=0\) are bits.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(\sigma\)&Tile&\(J_t,\ 0<t<i\)&\(J_i\)&First examples\\
+\midrule
+\(1\)&\(c_i\)&\(\lceil\alpha t\rceil\)&\(\lfloor\alpha i\rfloor\)&
+\(0,10,1100,11010\)\\
+\(-1\)&\(f_i\)&\(\lfloor\alpha t\rfloor\)&\(\lceil\alpha i\rceil\)&
+\(1,011,010111\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}[Record decomposition, Report I Fb52]\label{words:records}
+Suppose \(\sigma s(w)<0\). The periodic extension of \(w\) has no
+factor of signed score greater than one if and only if a rotation of
+\(w\) is a product of crossing tiles of sign \(\sigma\). The boundary
+set is intrinsic.
+\end{proposition}
+\begin{proof}
+Extend the signed prefix walk \(W_t=\sigma(J_t-\alpha t)\) in both
+directions by periodic increments. Its values are distinct and tend
+to \(+\infty\) towards the past. The minimum up to each time is
+attained. Times of new minima are invariant as a set under translation
+by \(|w|\). Between successive records, relative heights are in
+\((0,1)\), forcing the interior counts in the table. The final step
+crosses below zero by less than one, forcing the total. Conversely
+in a tile product each boundary lowers the running minimum and each
+interior site is less than one above that minimum. Subtraction from
+any earlier height gives the required bound, and exactly the boundaries
+are records.
+\end{proof}
+
+For example \(10110100=c_2c_5c_1\), with records at \(0,2,7,8\).
+This word will reappear on a denominator other than one. The Fb52
+check \code{r1_strip.py} compared record products with direct cyclic
+factor tests through length \(18\): \(126{,}422\) of \(453{,}166\)
+words with \(D>0\) had no rise and \(8{,}474\) of \(71{,}120\) with
+\(D<0\) had no fall. Whole laps can be deleted in testing a factor
+since their signed score is negative.
+
+\begin{theorem}[Signed excursions, Report I, Theorem 4.1]\label{words:excursion}
+Every positive integer cycle except \(\{1,2\}\) has a rise. Every
+negative integer cycle except \(\{-1\}\) and \(\{-10,-5,-7\}\) has a
+fall. A witness can be taken shorter than the least period.
+\end{theorem}
+\begin{proof}
+Choose the least site in \emph{signed order}, \(x=\sigma a\),
+\(a>0\), of a cycle of least period \(P\). For negative cycles this
+maximizes magnitude. Suppose the required excursion is absent. The
+full lap has negative signed score by Lemma~\ref{words:grid}, so
+there is a first \(i\le P\) with \(W_i<0\). The initial word \(w\)
+of length \(i\) is the crossing tile in the table.
+
+Put \(x_t=T^tx\), \(s_t=J_t-\alpha t\). Dividing each update by
+\(3^{s_{t+1}}\) and summing gives
+\begin{equation}\label{words:normalized}
+ x_t=3^{s_t}(x+A_t),\qquad
+ A_t=\frac13\sum_{0\le j<t}e_j3^{-s_j}.
+\end{equation}
+For \(0<t\le i\), \(A_t\le t/3\) on the positive side and \(A_t<t\)
+on the negative side. Before the crossing \(|x_t|<3a+i\).
+The displacement \(d=x_i-x\) is nonnegative. At the crossing the
+positive multiplier is below one; on the negative side it exceeds
+one but \(a-A_i>0\). Thus in both cases \(d\le A_i\), and
+\begin{equation}\label{words:short}
+ 0\le d<i,\qquad |D(w)|a=N(w)-2^i d .
+\end{equation}
+
+For \(1\le i\le31\) the complete positive-integral quotient test in
+\eqref{words:short} gives the following rows.
+\begin{center}
+\begin{tabular}{@{}crlrrrr@{}}
+\toprule
+\(\sigma\)&\(i\)&\(w\)&\(N\)&\(|D|\)&\(a\)&\(d\)\\
+\midrule
+\( + \)&2&\(10\)&1&1&1&0\\
+\( - \)&1&\(1\)&1&1&1&0\\
+\( - \)&3&\(011\)&10&1&10&0\\
+\( - \)&3&\(011\)&10&1&2&1\\
+\( - \)&11&\(01011011011\)&10138&139&14&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the finite step, at each \(t\ge1\) find the largest
+\(h\) with \(3^h<2^t\); the two rounded values are \(h,h+1\).
+Form the indicated counts, reject nonbinary differences, update \(N\)
+by \eqref{words:affine}, and test every integer \(d=0,\ldots,i-1\).
+The last two starts feed the cycles through \(-1\) and \(-10\)
+respectively, so are not periodic. The other three give the exceptions.
+The Fb52 computation \code{r1_table.py} reproduces these five rows
+of \code{check_signed.py}; the proof needs no search beyond \(31\).
+
+Suppose \(i\ge32\). Put \(r=\lfloor(i-2)/2\rfloor\). The first
+\(i-1\) letters are mechanical and contain \(i-r>r+1\) windows of
+length \(r\). Two agree at distinct sites of this first lap. By
+\eqref{words:spacing} and the common sign,
+\[
+ 2^r<3a+3i,\qquad a>4i^2.
+\]
+Indeed \(2^r>12i^2+3i\) at \(32,33\); advancing by two doubles the
+left side and less than doubles the right.
+
+Restart at \(x_i=x+d\), and put \(l=\lceil\log_2 i\rceil\). A first
+crossing relative to this new origin within \(t\le l\) letters would
+have multiplier \(R=3^{J_{i+t}-J_i}/2^t\) and normalized offset
+\(0\le B<t\). Since \(R(x+d+B)\ge x\) and \(R-1\) has sign
+\(-\sigma\), we get
+\[
+ a\le\frac{R(d+B)}{|1-R|}
+ \le(2^t+1)(d+B)<(2i+1)(i+l)<4i^2.
+\]
+Here \(|1-R|\ge2^{-t}\) and \(l\le i/2\). Thus the next \(l\)
+letters obey the same rounding rule as the first \(l\). Equation
+\eqref{words:spacing} gives \(2^l\mid d\), whence \(d=0\) and \(i=P\).
+The restart may cross the displayed lap boundary.
+
+Write \(m=J_i\). The exact return gives \(3^{-s_i}=1+\sigma A_i/a\);
+using \(|\ln(1+u)|\le |u|/(1-|u|)\) gives
+\[
+ |m-i\alpha|\ln3<1/(4i-1),\qquad |m-i\alpha|<1/i .
+\]
+For \(0<j<i\) the distance from \(j\alpha\) to \(jm/i\) is less
+than \(1/i\). At a nonintegral grid point it cannot cross an integer;
+at an integral point the direction of perturbation matters. Thus
+\(J_j=\lfloor jm/i\rfloor+1\) for \(\sigma=1\), and
+\(J_j=\lceil jm/i\rceil-1\) for \(\sigma=-1\).
+Let \(v\) use the corresponding floor or ceiling without the shift.
+As \(0<m<i\), \(w,v\) exchange their two end bits. Rotate each one
+place left: a common prefix is followed by \(01\) versus \(10\).
+The rotated numerators differ in absolute value by \(2^{i-2}\)
+by \eqref{words:affine}.
+
+If \(\gcd(i,m)=1\), rotate \(v\) left by \(t\) with
+\(tm\equiv-\sigma\pmod i\). The floor phase is \((i-1)/i\) or the
+ceiling phase \(-(i-1)/i\); since \(i\nmid jm\) for interior \(j\),
+these give exactly the counts of \(w\). Thus \(D\) divides both
+rotated numerators and, being odd, has \(|D|=1\). But \(D=1\)
+requires \(3^m\equiv7\pmod8\); \(D=-1\) forces even \(m\) and
+\((3^{m/2}-1)(3^{m/2}+1)=2^i\), whose factors can only be \(2,4\).
+
+If \(g=\gcd(i,m)>1\), every rotation of \(v\) is a \(g\)-fold
+power. Put \(U=2^{i/g}\), \(V=3^{m/g}\). Repeated composition gives
+\[
+ N(u^g)=N(u)H_g,\qquad H_g=\sum_{j=0}^{g-1}U^{g-1-j}V^j
+\]
+for the corresponding root \(u\). The odd integer \(H_g>1\) divides
+\(D=U^g-V^g\), hence also the rotated numerator of \(w\), again
+impossible by the power-of-two difference. This completes the
+exclusion. Removing whole laps from any witness increases its signed
+score, proving the length assertion.
+\end{proof}
+
+\section{What survives without integrality}
+
+\status{A finite alternative.}
+Report I, Corollary 4.2, as extended in Fb52, applies to every
+nonzero integer \(x=\sigma a\), not just \(a\ge15\). Put
+\[
+ r_0=\lceil\log_2(4a)\rceil,\quad H=2r_0+2,\quad
+ J=H+\lceil\log_2 H\rceil .
+\]
+By time \(J\) there is a repeated site, a site strictly below \(x\)
+in signed order, or a factor of signed score above one. Indeed if
+none occurs and \(a\ge15\), then \(H<a\) (check \(15\) and the jumps
+at \(2^j+1,\ j\ge4\)). Without a crossing by \(H\), the mechanical
+prefix gives two equal length-\(r_0\) factors at distinct sites of
+the same sign below \(3a+H<4a\) in magnitude, impossible. The small
+table forces \(i\ge32\); the large-prefix and restart steps above
+only use the first \(i+\lceil\log_2 i\rceil\le J\) steps. For
+\(1\le a\le14\) the Fb52 check iterates both signs directly, testing
+repetition and descent after each step and comparing every new suffix
+of length \(t\) and weight \(b\) by \(3^b>3\cdot2^t\) or
+\(3^{b+1}<2^t\), respectively. An excursion is not a descent.
+
+\begin{proposition}[Several crossing tiles]\label{words:several}
+Let a nonzero rational cycle of reduced denominator \(q\) have a
+primitive lap composed of at least two crossing tiles of its sign.
+Let \(\sigma a\) be its least signed site. It starts a tile, say of
+length \(i\). With \(r=\lfloor(i-2)/2\rfloor\), one has
+\[
+\begin{array}{c|cc}
+ &\text{extremal magnitude}&\text{restriction on length}\\ \hline
+ +& a<4qi^2/9 &2^r<8q^2i^2/9+qi\\
+ -& a<4qi^2   &2^r<4q^2i^2 .
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+From an entry of magnitude \(y\), equation \eqref{words:normalized}
+places each interior site at time \(t\) in \((y,3y+t)\) on the
+positive side, and its magnitude in \(((y-t)/3,y)\) on the negative
+side. This proves the boundary assertion. Let \(j\) be the next tile
+length, \(m=\min(i,j)\), and \(d\) the signed displacement across
+the first tile. Distinct boundaries share \(m-1\) initial bits. Thus
+\[
+ 2^{m-1}\le qd,\qquad 0<d<i/3\ \text{or}\ 0<d<i
+\]
+respectively, using the strict contraction for the positive crossing.
+Apply the restart inequality from the preceding proof to the shorter
+tile, with initial displacement \(d_*=0\) if \(i\le j\) and
+\(d_*=d\) otherwise. In the positive case \(R/(1-R)<2^m\),
+so \(a<2^m(2i/3)<4qi^2/9\). In the negative case
+\(R/(R-1)\le2^m+1\) and the integer \(qd\ge2^{m-1}\) is less
+than \(qi\); hence \(2^m+1<2qi\) and \(a<4qi^2\).
+For \(i\ge4\) repeat the factor argument within the first \(i-1\)
+letters: the diameter available to two equal-factor starts is less
+than \(2a+i\) or \(a\), respectively. Multiply by \(q\) and substitute.
+The displayed length bounds for \(i<4\) follow directly.
+\end{proof}
+
+The Fb52 check \code{r1_tiles.py} tests the boundary estimates on
+\(221{,}867\) primitive positive-side products and \(9{,}601\)
+negative-side products through total length \(20\). These count
+products at specified cuts, not orbits up to rotation.
+
+\status{One tile.}
+For a single crossing tile of length \(i\ge4\) and weight \(m\),
+keep \(r=\lfloor(i-2)/2\rfloor\) and let \(a\) be the entry
+magnitude. Report I Fb52, Section 4, gives a different conclusion:
+\begin{equation}\label{words:one}
+ 2^r\ge q
+ \begin{cases}
+  2i^2/3+i&(\sigma=1),\\
+  i^2+i&(\sigma=-1)
+ \end{cases}
+ \quad\Longrightarrow\quad
+ \gcd(i,m)=1,\qquad q=|2^i-3^m|.
+\end{equation}
+Indeed the tile is primitive, since a proper power would have a
+proper prefix with the sign of its total score. The same diameter
+argument gives \(a>i^2/3\) or \(a>i^2+i\). The log error
+\(|m-i\alpha|\ln3\) is at most \(A_i/a\) on the positive side and
+\(A_i/(a-A_i)\) on the negative side, hence less than \(1/i\).
+Repeat the end-bit exchange with \(G=|D|/q\), which divides all
+rotated numerators of the crossing word. In the coprime case
+\(G\mid2^{i-2}\), giving \(G=1\). Otherwise \(\gcd(G,H_g)=1\)
+by the same difference, so \(H_g\mid q\), impossible since
+\(H_g>2^{i/2}>2^r\ge q\).
+
+At \(q=1\) this gives the Fb52 alternative finite finish.
+For several tiles the length inequalities fail from \(20\) and
+\(26\) respectively (check two successive lengths, then double);
+\(19\) is not positive-admissible. Hence \(a<144\) or \(a<2500\).
+The v3 checks below give a smaller positive iterate for \(2\le a<144\)
+and classify every negative cycle wholly within that magnitude
+bound of \(2500\). The row through \(-17\) has a fall. For single
+tiles \eqref{words:one} applies at all admissible lengths from \(18\)
+and \(22\), respectively; \(|D|=1\) is impossible there. Below those
+thresholds the nonzero single-tile denominators, in increasing order
+of admissible length, are
+\[
+\begin{aligned}
+ c:&\quad 1,7,5,47,13,59,1909,233,13085,6487,\\
+ f:&\quad 1,1,17,217,139,3299,485,7153 .
+\end{aligned}
+\]
+These use the gcd in Lemma~\ref{words:grid}; for example \(c_{10}\)
+has \(D=295\) but \(q=59\).
+
+\status{Changing the odd increment.}
+For odd \(d\ge1\), replace \(1\) by \(d\) in the odd branch to
+obtain \(T_d\). Since \(T_d(dx)=dT(x)\) when \(q\mid d\), integer
+cycles are exactly these scaled rational cycles, with parities
+unchanged. Thus for each \(d\) there are finitely many positive
+cycles without a rise and negative cycles without a fall. Indeed
+Proposition~\ref{words:several} with \(q\le d\) bounds \(i\) and
+then the least signed integer site. For a single tile, sufficiently
+large \(i\) forces \(|D|=q\le d\) by \eqref{words:one}; here the
+finiteness argument uses the external separation estimate quoted
+in Report I Fb52, Section 4 (Ellison),
+\(|2^i-3^m|>2^i e^{-i/10}\) for \(i\ge28\). The integer excursion
+proof for \(d=1\) needed no such input.
+
+The following are the computed least signed sites in the two restricted
+classes (\code{r1_Td.py}); the independent graph comparison used
+\(|x|\le1{,}500{,}000\). The unrestricted graph is not asserted
+complete outside that box.
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+\(d\)&Positive, no rise&Negative, no fall\\
+\midrule
+1&\(1\)&\(-1,-10\)\\
+5&\(1,5,23\)&\(-5,-50\)\\
+7&\(5,7\)&\(-7,-70\)\\
+11&\(1,11\)&\(-11,-38,-110\)\\
+13&\(1,13,319\)&\(-13,-130\)\\
+17&\(1,17\)&\(-17,-170,-206\)\\
+25&\(5,17,25,115\)&\(-25,-250\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(d=25\), the earlier word \(c_2c_5c_1\) reads
+\(17,38,19,41,74,37,68,34\). Two uses of \(d=1\) are visible:
+the finite numerator test now uses \(dN\) and displacements below
+\(di\); the final coprime divisibility becomes \(D\mid d\), as for
+\(c_5\) with \(D=5\). Thus the score argument alone cannot exclude
+these returns.
+
+\status{Proof map.}
+Report I, Sections 2--4, including the Fb52 record and rational
+extensions, supplies the paper argument. Plasma snapshot
+\code{e501190a}, \code{rising_blocks.tex}, \code{lem_rising_cycles},
+uses the signed version; the positive case predates that extension.
+The end-bit argument is not a Lean theorem in this series.
+The Fb52 v1 addendum \code{RamCollatzNoRise.lean},
+\code{NR.no_rise_repeats} and \code{NR.large_repeat}, proves that
+an integer orbit starting at its least signed site, of matching sign
+and with all signed factor scores below one, repeats a site, by index
+\(2\lfloor\log_2 a\rfloor+7\) if \(a\ge8192\). This need not be a
+return to the start: \(-2\) feeds \(-1\).
+
+\chapter{Christoffel heights}\label{words:heights}
+
+The lower words \(001\) and \(01011\) have slopes \(1/3\) and \(3/5\).
+Both contract, yet their fixed points are \(4/5\) and \(58/5\).
+What controls the height after an arbitrary succession of such
+contractions, especially when one multiplier is almost one? We first
+isolate two properties of the parity sequence that survive a change
+of origin. Only then will we choose where to start the product.
+
+\section{Two restrictions on a lap}
+
+A lower Christoffel tile of parameters \((\ell,k)\), \(0\le k\le\ell\),
+\(\ell\ge1\), has prefix counts \(\lfloor tk/\ell\rfloor\)
+for \(0\le t\le\ell\); an upper tile uses ceilings. Unless specified,
+use reduced parameters \(\gcd(\ell,k)=1\). Unreduced parameters give
+a power of the reduced tile because the count increases by the
+reduced weight over every reduced length. Tiles are read at the
+indicated cuts, not individually rotated. A lap may be rotated as a
+whole and need not be primitive.
+
+Say the slopes are on one side if all are below \(\alpha\)
+(\(\sigma=1\)) or all above (\(\sigma=-1\)). This is the integer
+test \(\sigma(2^\ell-3^k)>0\). A mixed-slope lap uses at least two
+different rational slopes. This is distinct from mixing orientations.
+
+\begin{lemma}[Segment and period tests]\label{words:pressure}
+For a one-side lap of common orientation every factor of its periodic
+extension satisfies \(\sigma s<1\). If the slopes are mixed, every
+positive period \(p\) of its letters, with \(b\) ones per period,
+satisfies, for some tile length \(\ell<p\),
+\[
+ \sigma(p\alpha-b)>1/\ell,\qquad p|p\alpha-b|>1 .
+\]
+The period assertion alone also holds for mixed orientations.
+\end{lemma}
+\begin{proof}
+Interpolate the signed prefix score linearly between tile boundaries.
+The interpolant is strictly decreasing. The actual score differs from
+it by a rounding error in one common half-open interval of length
+one, since each orientation fixes the sign of that error. Subtract
+the endpoint scores. Equivalently, in a lower product a suffix count
+is a ceiling and a prefix count a floor, so only one end of a cut
+can contribute an error in the adverse direction. For arbitrary
+tiles the same reasoning works if internal signed scores are below
+one, totals nonpositive and suffix and prefix scores bounded above
+by \(c\) and \(1-c\) respectively for a common \(c\in[0,1]\):
+split at the first and last joins and use irrationality for strictness.
+
+Let \(P\) be the displayed lap length. Counting \(pP\) letters gives
+\(pJ_P=Pb\). Hence the integers
+\(\sigma(pk_j-\ell_j b)\) sum to zero and are not all zero.
+Choose one positive term, dropping its subscript. If \(p\le\ell\),
+the first and last \(p\) positions of this tile both have count \(b\).
+These counts are \(\lfloor pk/\ell\rfloor,\lceil pk/\ell\rceil\)
+in some order, forcing \(pk=\ell b\), a contradiction. Thus
+\[
+ 1\le\sigma(pk-\ell b)
+   =p\sigma(k-\ell\alpha)+\ell\sigma(p\alpha-b)
+   <\ell\sigma(p\alpha-b).
+\]
+This argument did not place the ends of a period at tile boundaries.
+\end{proof}
+
+For instance, in \((001\,01011)^2\) the period \(p=8\) has \(b=4\).
+Each copy contributes \(-4,4\) to the determinant sum. Using only the
+displayed length \(16\) would miss a constraint on the actual return.
+
+\begin{theorem}[Common orientation]\label{words:common}
+If a length-\(P\) string read from time \(u\) along an integer orbit
+of \(z\) is a mixed-slope, one-side tiling of common orientation,
+then \(T^{u+P}z\ne T^uz\) and \(T^Pz\ne z\). Its rational return
+has \(q\ge5\).
+\end{theorem}
+\begin{proof}
+An integer return would have the sign of the side since a one occurs.
+By the segment test and Theorem~\ref{words:excursion}, the least
+period and count would be \((2,1),(1,1)\) or \((3,2)\).
+Each has \(p|p\alpha-b|<1\) by \(3/5<\alpha<2/3\).
+The period test rules them out. A return of \(z\) would also return
+the site at time \(u\). Now use \(\gcd(q,6)=1\).
+\end{proof}
+
+\status{The v1 proof.}
+In \code{RamCollatzChristoffel.lean}, \code{CP.christoffel_pairs}
+uses two distinct primitive types, both present;
+\code{CP.no_mixed_rotation} allows a finite partition with unreduced
+parameters and unequal slopes. Neither requires a neighbor determinant.
+The proof combines \code{CP.tile_bounds} with \code{CP.no_large}
+and \code{CP.small_impossible}, not the end-bit exchange.
+
+Here is the large-site argument in the notation of the first chapter.
+From the least signed site of magnitude \(a\ge8192\) set
+\(h=\lfloor\log_2 a\rfloor+3,\ H=2h+1\). Then \(4a<2^h\)
+and \(6H^2<a\) by \(6\cdot33^2<8192\) and dyadic induction.
+Without a crossing by \(H\), two length-\(h\) factors coincide by
+Lemma~\ref{words:factors}; their sites have magnitude below \(4a\)
+and hence coincide by \eqref{words:spacing}. Their distance in
+time would then be a period with nonnegative signed prefix score,
+contrary to Lemma~\ref{words:pressure}. Thus a first crossing occurs
+at \(i\le H\) (\code{CP.first_short}), with displacement at most \(H\).
+From either \(0\) or \(i\), a first crossing of length \(t\le H\)
+with multiplier \(R\) has \(U=\min(R,1/R)\) satisfying
+\[
+ (2^t+1)(1-U)\ge1,\qquad a(1-U)\le2H .
+\]
+The first follows by integrality of \(2^tR\); the second follows
+from \(x\le R(x+2H)\), dividing by \(R\) for negative \(x\).
+Thus \(2^t\le2H\) is impossible. Choose \(j\) with
+\(H<2^j\le2H\). Both starts have the same rounded \(j\) bits,
+forcing zero displacement. For the resulting return at \(i\)
+the period test gives \(U^i\le1/3\), whereas Bernoulli gives
+\(U^i\ge1-i(1-U)\). Hence \(2a/3\le2H^2\), a contradiction.
+
+For smaller nonzero magnitudes the local check \code{CP.small}
+tests both signs through \(8192\) inclusive using \(23\) sites:
+a lower signed value contradicts minimality, \(111\) on the positive
+side or \(00\) on the negative side violates the segment test, and a
+hit of \(1,-1,-10\) supplies a short return on a cycle. The Fb52
+recheck finds \(-4350\) still unresolved at \(22\) sites:
+\(T^{22}(-4350)=-4942\) settles it at the next site.
+
+The Fb52 file \code{RamCollatzChristoffelExt.lean} distinguishes the
+original conclusion at \(z\) from the one at the reading site
+(\code{CPX.no_mixed_rotation_at}, \code{CPX.no_mixed_int}).
+Its \code{CPX.near_critical_count} extracts a return with
+\(p\sigma(p\alpha-b)<1\) on a cycle from its least site with the
+segment restriction. Passing to the least period divides this
+quantity by the square of the repetition count. Conjugating by
+negation preserves parity and gives \(T_{-1}(x)=-T(-x)\);
+\code{CPX.christoffel_pairs_mirror} treats the pair case. The same
+denominator argument excludes such integer returns for increments
+\(\pm3^j\), since a denominator prime to six dividing \(3^j\)
+would be one.
+
+A rational consequence from Fb52 v1 is useful even when \(q>1\).
+Let \(\mu\) be the least magnitude of an odd site and use the
+\(p,b,\ell\) of Lemma~\ref{words:pressure}. Multiplying the ratios
+\(x_{j+1}/x_j\) around the period gives
+\(2^p/3^b=\prod_{j:\,e_j=1}(1+1/(3x_j))\).
+For positive sites use \(\ln(1+v)<v\); for negative odd sites
+\(3|x_j|>1\) by the sign of the successor, so use
+\(-\ln(1-v)\le v/(1-v)\). Consequently
+\[
+ \frac{\ln3}{\ell}<|p\alpha-b|\ln3
+ \le\begin{cases} b/(3\mu)&(\sigma=1),\\
+ b/(3\mu-1)&(\sigma=-1).
+ \end{cases}
+\]
+This bounds a small odd site, not the maximum of the orbit.
+
+\section{The largest boundary}
+
+\begin{theorem}[Elementary heights]\label{words:height}
+For the rational cycle in Theorem~\ref{words:common}, let \(L\) be
+the largest reduced tile length. Then
+\[
+ |x_j|\le6qL^2+L,\qquad
+ 2^r\le6q^2L^2+qL,\qquad q\ge\frac{2^{r/2}}{\sqrt7\,L},
+ \quad r=\lfloor(L-1)/2\rfloor ,
+\]
+where the last two assertions are for \(L\ge3\).
+\end{theorem}
+\begin{proof}
+Read positive sites forward and negative magnitudes backwards,
+undoing the prescribed branches. The latter single step is
+\(z\mapsto(2z+e)/3^e\). In the chosen order every tile contracts:
+\begin{equation}\label{words:contract}
+ z'=Rz+c,\quad Q=\max(2^\ell,3^k),\quad
+ R=\frac{\min(2^\ell,3^k)}{Q},\quad
+ c=\frac{N}{Q},\quad \delta=1-R\ge1/Q .
+\end{equation}
+A factor inside a tile has count differing from its slope times
+length by less than one. Its multiplier in the chosen direction is
+therefore below three. Each odd letter inserts \(1/2\) forward or
+\(1/3\) backward; multiply this by the remaining factor multiplier.
+Thus any partial intercept is less than \(L\), since forward
+\(3k/2<\ell\) and backward \(k\le\ell\) with each contribution
+strictly below one. For lower tiles the partial multiplier is at
+most one by the floor prefix or ceiling suffix. For upper tiles the
+\emph{whole} intercept improves: after each insertion the remaining
+forward suffix has floor count or the original prefix in reverse
+has ceiling count, giving multiplier at most one. Thus \(c\le k/2\)
+forward or \(c\le k/3\) backward, both at most \(L/3\).
+Write \(B=L\) for lower and \(B=L/3\) for upper.
+
+Let \(Z\) be the largest boundary magnitude. The update into \(Z\)
+gives \(\delta_{\min}Z\le B\). Call a tile near if
+\(\delta<1/(3qL)\). Such a tile satisfies
+\[
+ |\ell\ln2-k\ln3|=-\ln(1-\delta)
+ \le\delta/(1-\delta)<1/(2L).
+\]
+For two near tiles, cross multiplication gives
+\(|\ell_1 k_2-\ell_2 k_1|\ln3<1\). The determinant is zero; reduced
+parameters and common orientation force identical words. The near
+slope is closest to \(\alpha\): its distance is less than
+\(1/(2L\ell)\), while another slope is at least \(1/(L\ell)\)
+away from it. Hence it is a strict extreme among the different slopes.
+
+Consecutive near tiles would have entries separated by
+\[
+ |z'-z|=|c-\delta_{\min} z|\le B .
+\]
+If distinct, \eqref{words:spacing} gives separation at least
+\(Q/q>3L\), using the exit estimate for reverse reading. If equal,
+the tile length is a period and its slope is the full mean, impossible
+for the strict extreme. This also excludes adjacency across the join.
+The last two updates entering \(Z\) therefore give
+\[
+ Z\le(1-1/(3qL))Z+2B,\qquad Z\le6qLB .
+\]
+Interior magnitudes are at most \(Z+L\) for lower, \(3Z+L\) for
+upper, giving the same bound in either case.
+
+A longest tile is unbordered: its prefix and suffix of any equal
+proper positive length have counts differing by one by coprimality.
+Two equal sites at offsets \(0\le a<b<L\) would give the periodic
+orbit a period \(b-a\), producing a border. There are
+\(L-r+1>r+1\) length-\(r\) windows in the tile, so by
+Lemma~\ref{words:factors} two agree at distinct sites. Their separation
+is at least \(2^r/q\) in a common-sign interval of length at most
+\(6qL^2+L\). Finally \(qL\le q^2L^2\).
+\end{proof}
+
+\status{Which constants are formal.}
+Theorem~\ref{words:height} is the paper refinement in Report I Fb52,
+Proposition 6.2. The v2 file \code{RamCollatzDenominator-v2.lean}
+proves the lower-tile version with intercept allowance \(2L\):
+\begin{equation}\label{words:v2}
+ |x_j|\le12qL^2+2L,\qquad 2^r\le12q^2L^2+2qL .
+\end{equation}
+See \code{RH.height_denominator} for a given orbit,
+\code{RH.word_bound} for the word, and \code{RH.integral_cutoff}.
+The grid assertions are separate (\code{RH.fixed_iff},
+\code{RH.forced_grid}, \code{RH.den_constant}); the Fb52 file
+\code{RamCollatzHeightAddendaL2.lean} transfers them to the word
+via \code{RH.word_den_constant} and \code{RH.word_sign}.
+
+The same spacing argument works for \emph{any} shared prefix of
+distinct rotations of the primitive lap (\code{RH.word_spacing}
+for the v2 constants). A repeated longest tile at incongruent sites
+therefore permits \(r=L\) in the separation estimate. Also the
+primitive length is at most \(12q^2L^2+2qL+1\) by counting distinct
+scaled integers of one sign. This corrects a possible reading of v2:
+repetitions of a displayed lap are unlimited, not the number of
+letters in its primitive root for fixed \(q,L\).
+
+\section{An exact finite graph}
+
+At \(q=1\), \eqref{words:v2} fails for \(L=29,30\) and thereafter:
+in steps of two its left side doubles and the right grows more slowly.
+Thus \(L\le28\), giving height \(9464\). For the Fb52 constants
+the comparison at \(25,26\) is \(4096>3775,4082\), giving \(L\le24\)
+and height \(3480\). The v3 graph was certified for the larger box.
+
+\begin{proposition}[v3 census]\label{words:census}
+On the integers of \([-9464,9464]\), retain \(x\to T(x)\) only if
+the target is in the interval. The table lists all cycles, up to
+rotation. The last column counts starts reaching the row before exit.
+\begin{center}
+\small
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+Start&Period&Parity lap&Maximum magnitude&Starts\\
+\midrule
+\(0\)&1&\(0\)&0&1\\
+\(-1\)&1&\(1\)&1&1,953\\
+\(1\)&2&\(10\)&2&5,816\\
+\(-5\)&3&\(110\)&10&1,750\\
+\(-17\)&11&\(11110111000\)&136&1,783\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+\begin{proof}
+Let \(S\) be the five starts. The finite certificate checks each
+\(x\notin S\) for a \(1\le t\le59\) with
+\[
+ |T^t x|<|x|\quad\text{or}\quad |T^t x|>9464 .
+\]
+Start at \(y=x\); replace \(y\) by \(T(y)\) until either comparison
+succeeds, failing if all \(59\) tests fail. The reference magnitude
+is fixed. In \code{RamCollatzGraphV3.lean}, \code{FG.checked_blocks}
+evaluates both signs of \(i+1\) for \(0\le i<9464\) in
+\(72\) blocks of \(128\) and two of \(124\); zero is separate.
+The Boolean implication is proved by induction on remaining steps
+and exported as \code{FG.descent}. The horizon is necessary:
+\(31\le T^t(27)\le4616\) for \(1\le t<59\), but \(T^{59}(27)=23\)
+(\code{FG.tight}).
+
+A vertex of least magnitude on any internal cycle cannot drop or
+exit, hence belongs to \(S\). The long row runs through
+\[
+ -17,-25,-37,-55,-82,-41,-61,-91,-136,-68,-34
+\]
+and returns to \(-17\). Direct iteration verifies all rows and
+distinctness within each. Thus a positive closed length is precisely
+a multiple of the indicated period at a site of that row.
+This is \code{FG.closed_iff}; the five-cycle reading combines
+\code{FG.cyclic_iff}, \code{FG.census} and \code{FG.first_iff}.
+
+For the supplementary numerical column, mark each row with its
+representative and follow unmarked starts until reaching a mark or
+leaving; propagate the outcome back along the path. No unmarked
+cycle remains by the certificate. The \(18{,}929\) vertices give
+\(15{,}775\) retained edges, \(3{,}154\) immediate exits and
+\(7{,}626\) eventual exits. These are different from the first
+witness counts: \(14{,}007\) drops and \(4{,}917\) exits in
+\(33{,}268\) steps over the \(18{,}924\) nonrepresentatives.
+A drop can precede an exit. An exit says nothing about divergence.
+\end{proof}
+
+For every smaller symmetric box retain precisely the rows whose
+maximum fits, by inclusion in the certified graph. Fb52
+\code{RamCollatzGraphBoxesL3.lean} supplies \code{FG.closedIn_iff},
+\code{FG.negative_cycle_top} and, without allowing an exit,
+\code{FG.small_descent} for \(2\le x<144\).
+The stronger numerical experiment \code{l3_descent.py} reports a
+strict magnitude drop without a box for every nonrepresentative
+with \(0<|x|\le5\cdot10^8\); the longest positive and negative drop
+times were \(395\) and \(368\). By the same minimum argument no
+additional cycle \emph{meeting} this range was found possible. This
+last computation is not part of the Lean certificate.
+
+Fb52 v3 also measures the saving from checking residue classes.
+On a fixed class modulo \(2^k\), the first \(k\) bits are forced:
+each step consumes at most one power of two from a difference.
+If their weight is \(b\) and \(3^b<2^k\), \eqref{words:affine}
+gives a drop for every negative member and for positive members
+above \(N/(2^k-3^b)\). Split a class into its two lifts until
+this test is available or only one start remains, checking exceptions
+to the threshold separately. In \code{l3_panels.py} the nonzero
+box yields \(284\) contracting classes and \(847\) singletons;
+the only positive threshold exception is \(1\). This is a count
+of \(1131\) leaves, not the computation used by \code{FG.descent}.
+No fixed depth \(K\) suffices on all large integers: starts
+congruent to \(-1\bmod 2^K\) begin with \(K\) odd steps.
+
+For an independent exclusion of lower mixed-slope returns, use
+\eqref{words:v2}, not Theorem~\ref{words:excursion}. The first four
+rows violate the period test, including \(p=1,b=0\) at zero.
+In the last row \(-136,-68\) give \(00\) with signed score
+\(2\alpha>1\). This is the route of \code{RamCollatzFinishV3.lean},
+\code{RH.pressure_local}, \code{RH.forbid_center} and
+\code{RH.finite_finish}. In fact \(3^{76}<2^{121}\) also gives
+\(11(7-11\alpha)<1\). The lower bound \(q\ge5\) is attained by
+\(0\cdot01\): \(F_{001}(x)=(3x+4)/8\), and
+\(4/5\to2/5\to1/5\to4/5\).
+The declaration \code{RH.sharp_minimum} proves leastness, not
+uniqueness of the minimizing orbit.
+
+\status{The Fb52 denominator census.}
+For \(T_d\) with \(d\) odd positive, let \(L^*(d)\) be the largest
+\(L\le2\) or \(L\ge3\) satisfying the second inequality of
+\eqref{words:v2} with \(q=d\). Since \(q\mid d\), the integer
+orbit lies in the box of radius \(12d^2 L^*(d)^2+2dL^*(d)\).
+This is effective: \(L\le u+4\log_2 L\) for
+\(u=4\log_2d+2\log_2 14+2\); maximizing
+\(4\log_2 L-L/2\) gives less than \(8.345\), hence
+\(L<8\log_2 d+36\). The v2 addendum is
+\code{RH.affine_cycle_bound}.
+
+For \(d=5\), \(L^*=38\) and the radius is \(433580\).
+Fb52 v3, \code{l3_bridge.py}, finds cycles prime to five through
+\(1,19,23,187,347\). To test a primitive lap, join position \(i\)
+to \(i+\ell\) modulo the period for each admissible lower tile read
+there. No longer tile than the period is possible by unborderedness.
+A closed walk using two slopes exists exactly when some strongly
+connected component contains internal edges of two slopes: paths
+inside it connect both edges in both directions. Only the row through
+\(1\) passes, giving the single minimizing orbit above, with lower
+cuts possible at \(4/5\) and \(2/5\). This uniqueness is computed.
+In the Fb52 v2 enumeration \code{td_cycles.py}, for \(d\le31\)
+prime to six the passing \(d\)'s are \(5,11,13,17,23,25,29\);
+each gives one such cycle except \(25\), which gives two. Multiples
+of three reduce by scaling since \(3\nmid q\).
+
+\section{When orientations change}
+
+At a change of orientation both ends can contribute positive
+rounding errors. The lower tile \(01011\) followed by its upper
+reversal \(11010\) contains \(1111\), a rise. Raising the signed
+threshold to two does not repair the excursion theorem: on the
+cycle through \(-17\) the least factor score is \(-3\alpha>-2\).
+Indeed its lap has positive score, so it suffices to minimize over
+the eleven starting positions and lengths one through eleven;
+\(000\) attains the minimum. Retain the
+one-side assumption but allow arbitrary orientations and even a
+single slope. Put
+\[
+ \Phi=\max_{\tau}\frac{N(\tau)}{|D(\tau)|}
+\]
+over the actual tiles. At a maximizing boundary the incoming map
+in \eqref{words:contract} gives \(Z\le RZ+c\), hence
+\(Z\le c/(1-R)\le\Phi\). The interior and unbordered-factor
+arguments now give
+\[
+ |x_j|\le3\Phi+L,\qquad 2^r<q(3\Phi+L)\quad(L\ge3).
+\]
+The strict inequality uses the common nonzero sign; an all-zero
+reduced tiling has \(L=1\).
+
+\begin{theorem}[Report I Fb52, Theorem 6.4]\label{words:mixed}
+With one side and any orientations, the only integral return words
+at tile boundaries are powers of \(0,1,01,10,011,110\). In particular
+mixed slopes still force \(q\ge5\).
+\end{theorem}
+\begin{proof}
+We specify the two inputs beyond the preceding elementary estimates.
+Report I Fb52 invokes Rhin's estimate, quoted there through secondary
+sources, \(\Lambda=|\ell\ln2-k\ln3|\ge\ell^{-13.3}\) for
+\(\ell\ge2\). Since \(1-e^{-\Lambda}\ge\Lambda/(1+\Lambda)\)
+and \(c<\ell\), all tile fixed magnitudes are at most \(2L^{14.3}\)
+(singletons are immediate). Thus
+\(q>2^r/(6L^{14.3}+L)\). At \(q=1\) this excludes \(231,232\)
+and all larger lengths by doubling in steps of two.
+
+The remaining input is finite. For each length up to \(230\) run
+\(0\le k\le\ell\) with \(\gcd(k,\ell)=1\), construct both words by
+successive rounded differences and update \(N\) by \eqref{words:affine}.
+Keep a running maximum \(\Phi_L\) of \(N/|D|\) on each side by
+cross multiplication. The test \(2^r<3\Phi_L+L\) for \(L\ge3\)
+gives the following exact data (\code{r1_heights.py} in Fb52
+extends the calculation through \(400\)).
+\begin{center}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Side&Surviving \(L\)&Largest \(\Phi_L\) there&Attaining slope\\
+\midrule
+Below&\(3\)--\(16\)&\(842/13\)&\(5/8\)\\
+Above&\(3\)--\(16,\ 19\)--\(22\)&\(4436782/7153\)&\(12/19\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(L\le2\), \(\Phi\le2\). Thus every integral site has magnitude
+below \(1883\), and Proposition~\ref{words:census} applies.
+The finite argument through \(400\) is independent of Rhin's estimate.
+
+Constant rows are immediate. On the alternating row, any slope
+strictly above \(1/2\) would force \(11\): a lower tile starts with
+zero and cannot have more ones than zeros without \(11\); reverse
+for upper. The mean therefore forces every slope to be \(1/2\).
+On the three-cycle any slope in \((\alpha,2/3)\) gives the lower
+prefix \(010\) or upper suffix \(010\), absent from this row.
+The mean forces all slopes to be \(2/3\). Switching orientations
+within either row creates \(00\) or a forbidden run of ones. On the
+last row \(000\) is impossible: each tile above \(\alpha\) has no
+\(00\) by its internal count, so the middle zero would have to be
+a singleton tile. The remaining powers all return by the table.
+\end{proof}
+
+\status{Scale and attribution.}
+For lengths through ten there are \(21\) reduced types below and
+\(12\) above. Ordered distinct same-side pairs, with both labels
+used in two through seven places, give
+\((21\cdot20+12\cdot11)\sum_{j=2}^7(2^j-2)=132480\)
+products per common orientation. Fb52 v2 counts only \(9958\)
+primitive cyclic words in the lower sample. Its short lengths cannot
+stress \eqref{words:v2} even at \(q=1\); they test the grid and
+heights. A different count in Report I Fb52 illustrates scope:
+among \(230{,}964\) words of length \(18\) with \(D>0\), counting
+rotations as words, \(57{,}672\) have no rise, \(24{,}723\) admit
+a one-side mixed-slope tiling of common orientation up to rotation,
+and \(74{,}004\) admit one allowing either orientation at each tile.
+
+Plasma \code{cycles.tex}, \code{cycles_mixed_tiles} and
+\code{cycles_longest_tile} (L15019, author-recorded tier 0), adopts
+the common-orientation result; the pairs question is no longer
+listed as open in \code{e501190a}. Plasma also gives
+\(q\gg2^r L^{-5.12}\) there with unspecified constant. The arbitrary
+orientation extension above is a separate Fb52 paper result. None
+of these restrictions covers arbitrary positive cycles (L526).
+
+\chapter{Two expanding blocks}\label{words:blocks}
+
+The words \(110\) and \(101\) are rotations of the same three-cycle
+word, but now allow a fresh choice at every block boundary. Both have
+multiplier \(9/8>1\). On positive integers the issue is not whether
+a product returns; it is whether the choices can remain legal
+forever. Report I, Section 7, and v4 change variables so that the
+whole block contributes one binary digit to a single recurrence.
+
+\section{The exact dictionary}
+
+Let \(x\) be odd and \(y=T^3x\). With \(b=0\) for \(110\) and
+\(b=1\) for \(101\), the affine law is \(8y=9x+5+2b\).
+Require the endpoint \(y\) to be odd, even for the last block of a
+finite path. Set \(x=2h-5,\ y=2h'-5\). The translation places the
+fixed point of \(110\) at height zero and gives
+\begin{equation}\label{words:walk}
+ 8h'=9h+b,\qquad b\in\{0,1\}.
+\end{equation}
+Conversely the two possible residues force the actual branches:
+\begin{center}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+\(h\)&\(b\)&\(x\)&\(Tx\)&\(T^2x\)&\(T^3x\)\\
+\midrule
+\(8u\)&0&\(16u-5\)&\(24u-7\)&\(36u-10\)&\(18u-5\)\\
+\(8u+7\)&1&\(16u+9\)&\(24u+14\)&\(12u+7\)&\(18u+11\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the digit and successor are forced whenever defined. For example,
+\(x=1\) reads \(101\) but ends at \(2\), so gives no step. Height
+\(7\) gives \(7,8,9\) with digits \(1,0\), then stops.
+
+An \(n\)-step path consists of integer heights \(h_0,\ldots,h_n\)
+and digits \(b_0,\ldots,b_{n-1}\) satisfying \eqref{words:walk}.
+An infinite positive walk has \(h_0\ge3\), exactly positivity of
+the odd shortcut start. Put \(\lambda=9/8\). On positive paths
+\[
+ 8(h_{t+1}-h_t)=h_t+b_t>0,\qquad
+ h_j+1\le(h_0+1)\lambda^j ,
+\]
+the second by \(8(h_{t+1}+1)\le9(h_t+1)\).
+
+\begin{theorem}[Escape dictionary]\label{words:dictionary}
+The following assertion is equivalent to nonexistence of an infinite
+positive walk, hence to nonexistence of a positive shortcut orbit
+consisting entirely of the two blocks:
+\[
+ \mathcal E:\quad
+ \forall\theta>0\ \forall N\in\mathbb N\ \exists n\ge N:
+ \quad \min_{k\in\mathbb Z}|\theta\lambda^n-k|>1/9 .
+\]
+\end{theorem}
+\begin{proof}
+If \(\mathcal E\) fails, shift the trapped tail far enough that
+\(x_t=\theta\lambda^{m+t}>1\) for all \(t\ge0\). Write
+\(x_t=k_t+e_t\), \(k_t\) integral, \(|e_t|\le1/9\).
+The carry
+\[
+ D_t=8k_{t+1}-9k_t=9e_t-8e_{t+1}
+\]
+is integral of magnitude at most \(17/9\). If \(e_t=0\), then
+\(|D_t|\le8/9\), forcing \(e_{t+1}=0\) and inductively
+\(8^j\mid k_t\) for every \(j\), impossible. If
+\(e_t=\pm1/9\), then \(8x_{t+1}\) is integral and within \(8/9\)
+of \(8k_{t+1}\), giving the same impossibility.
+
+Put \(b_t=1\) for \(e_t<0\), zero otherwise. A carry of zero
+preserves sign; a carry of one requires \(e_t>0>e_{t+1}\) by the
+strict interior bounds, and minus one reverses these signs. Therefore
+\(D_t=b_{t+1}-b_t\). Substitution gives the walk
+\(h_t=8k_t-b_t\) with \(h_0\ge7\).
+
+Conversely the intervals
+\[
+ I_t=[h_t\lambda^{-t},(h_t+1)\lambda^{-t}]
+\]
+are nested: the left endpoint increases by \(b_t/(8\lambda^{t+1})\)
+and the right decreases by \((1-b_t)/(8\lambda^{t+1})\).
+Their widths tend to zero, so they determine one \(A>0\).
+Writing \(z_t=A\lambda^t-h_t\in[0,1]\) gives
+\(9z_t=b_t+8z_{t+1}\), whence
+\[
+ z_t=\frac19\sum_{j\ge0}b_{t+j}(8/9)^j,\qquad A=h_0+z_0 .
+\]
+The remainder after \(j\) terms is bounded by \((8/9)^j\).
+Equality \(z_t=0\) or \(1\) would force a constant tail, making
+\(h_t\) or \(h_t+1\) divisible by all powers of eight. Hence
+\(0<z_t<1\). For \(\theta=A/8\) the appropriate integer is not
+the height but its difference:
+\[
+ K_t=h_{t+1}-h_t=(h_t+b_t)/8,\qquad
+ \theta\lambda^t-K_t=(z_t-b_t)/8=(z_{t+1}-b_t)/9 .
+\]
+Its absolute error is strictly between zero and \(1/9\), at every
+time. This violates \(\mathcal E\).
+\end{proof}
+
+In particular \(h_t=\lfloor8\theta\lambda^t\rfloor\) for the
+reconstructed witness. In the forward construction the shifted real
+also satisfies this floor identity since \(0<|8e_t|<1\).
+Thus the eventually trapped parameters form at most a countable set:
+a starting height determines the walk and \(A\), and the initial
+shift has countably many choices. This does not prove emptiness.
+The v4 modules \code{RamCollatzEscapeV4.lean} and
+\code{RamCollatzRealV4.lean} give \code{Escape.block_iff},
+\code{Escape.escape_iff_blocks} and \code{Escape.escape_iff}.
+The series and strict reconstruction above are the Fb52 paper
+refinement, corresponding to Plasma's \code{prop_rational_path_dictionary}
+in \code{two_block_words.tex}.
+
+\section{Finite differences and exact tests}
+
+Let \(E\) be forward shift, \((Eu)_t=u_{t+1}\), and
+\(C(E)=\sum_{j=0}^m c_j E^j\) an integer stencil. Equal offsets may
+be combined. The usefulness of this operator is commutation with
+the same recurrence at every time, not formal inversion of a shift.
+
+\begin{proposition}[The zero alternative]\label{words:stencil}
+On an integer path, put \(H=C(E)h\). If
+\((C(E)b)_{t+k}=d\in\mathbb Z\) for \(0\le k<r\), with
+\(t+k+j<n\) for every used shift and step, then
+\[
+ 8^r\mid H_t+d,\qquad H_t=-d\quad\text{or}\quad |H_t+d|\ge8^r .
+\]
+\end{proposition}
+\begin{proof}
+Apply \(C(E)\) to \((8E-9I)h=b\) on the available indices.
+Then \(8H_{t+k+1}=9H_{t+k}+d\); centering by \emph{adding}
+\(d\) gives \(8^r(H_{t+r}+d)=9^r(H_t+d)\).
+Coprimality and integrality give both conclusions. Positivity was
+not used.
+\end{proof}
+
+For \(0\le s\le R\), \(h_s=9^s8^{R-s}\) realizes \(R\) zero
+digits. With \(C=I\) the lower bound is attained at \(t=0,r=R\);
+with \(C=8E-9I\) the centered value vanishes on all available
+windows. Thus a nonzero operator need not give a nonzero obstruction.
+See \code{Escape.commute}, \code{Escape.stencil} and
+\code{Escape.zero_run} in \code{RamCollatzEscapeV4.lean}.
+
+Write \(B_i(r)=b_i\cdots b_{i+r-1}\) and use an overline for bitwise
+complementation. For \(i+r,j+r\le n\) the precise tests are
+\begin{align}
+ B_i(r)=B_j(r)&\ \Longleftrightarrow\ 8^r\mid h_j-h_i ,
+ \label{words:equal}\\
+ B_i(r)=\overline{B_j(r)}&\ \Longleftrightarrow\ 8^r\mid h_j+h_i+1 .
+ \label{words:opposite}
+\end{align}
+For \(i\le j\) the forward implications use \(E^{j-i}-I\) at
+target zero and \(E^{j-i}+I\) at target one. In the example
+\(7,8,9\) the first digits are complementary and \(7+8+1=16\);
+omitting the one fails already here.
+
+For the converses and the Fb52 generalization take coprime integers
+\(p,q\), \(q>1\), and binary steps \(qh'=ph+(p-q)b\).
+In the two cases set \(u_k=h_{j+k}-h_{i+k}\) or
+\(h_{j+k}+h_{i+k}+1\), respectively. Then
+\[
+ q u_{k+1}=p u_k+(p-q)d_k,\qquad
+ d_k=b_{j+k}-b_{i+k}\quad\text{or}\quad b_{j+k}+b_{i+k}-1.
+\]
+If \(q^r\mid u_0\) and \(r>0\), reduction modulo \(q\) forces
+\(q\mid d_0\), hence \(d_0=0\) since \(|d_0|<q\).
+Now \(q^{r-1}\mid u_1\); induction proves the converse even for
+overlap. If all discrepancies vanish, \(q^ru_r=p^ru_0\) gives the
+forward implication. Agreement works for digits \(0,\ldots,q-1\)
+and any coefficient prime to \(q\) replacing \(p-q\). For the binary
+law the stencil proof likewise gives \(q^r\mid H_t+d\), since the
+constant forcing is \((p-q)d\).
+
+Report I, Proposition 7.1, gives the divisibilities; v4 supplies the
+converses in \code{RamCollatzWordsV4.lean},
+\code{Escape.repeat_iff} and \code{Escape.complement_iff}.
+Fb52 \code{RamCollatzRevisionV4.lean} proves
+\code{EscapeRatio.agree_iff}, \code{EscapeRatio.oppose_iff} and
+\code{EscapeRatio.agree_iff_alphabet}. Plasma's
+\code{ratio_exact_tests} (L15088) uses \(p>q\ge2\).
+
+\section{Complexity and prediction}
+
+Let \(P_n(r)\) count length-\(r\) factors of an \(n\)-digit path
+up to complementation. For an infinite walk write \(P(r)\) for
+the number of classes occurring anywhere. Return to \(\lambda=9/8\).
+If \(J+r\le n\) and \(2(h_0+1)9^J\le8^{J+r}\), then for
+\(0\le i<j\le J\),
+\[
+ 0<h_j-h_i<h_j+h_i+1<2(h_J+1)\le8^r.
+\]
+Neither exact test permits a collision. Thus \(P_n(r)\ge J+1\).
+Taking \(J=n-r\) gives all \(n-r+1\) classes distinct whenever
+\[
+ r\ge(1-\log_9 8)n+\log_9(2(h_0+1)).
+\]
+On an infinite walk take \(J=P(r)\); the height condition must fail
+or there would be \(P(r)+1\) classes. Consequently
+\[
+ r\ln8<\ln(2(h_0+1))+P(r)\ln\lambda,\qquad
+ \liminf_{r\to\infty}\frac{P(r)}r\ge
+ \frac{\ln8}{\ln(9/8)}=17.6548\ldots .
+\]
+As corrected in Fb52 v4, this explicit bound is \emph{linear}, not
+logarithmic (\code{RamCollatzFactorsV4.lean},
+\code{Escape.strict_count}, \code{Escape.complexity}). It does not
+replace Plasma's stronger asymptotic factor results. In the opposite
+direction \(P_n(r)\le2^{r-1}\) for \(r\ge1\). Thus for
+\(n\ge2^{r-1}+r\) the same contradiction forces
+\(h_0\ge\lfloor8^r(8/9)^{2^{r-1}}/2\rfloor\). This gives \(3024\)
+at \(r=6,n\ge38\), but zero for \(r\ge9\). The factor count alone
+does not make the least start tend to infinity.
+
+\begin{proposition}[Sharp clean interval, Fb52 v4]\label{words:memory}
+Suppose a fixed rule using the last \(m\) digits predicts every next
+digit whose history and target lie in \([T,U)\) of a positive path.
+For \(J=T+2^m\) and \(U\ge J\),
+\[
+ 8^U<(h_0+1)9^J .
+\]
+\end{proposition}
+\begin{proof}
+Put \(r=U-J\). Among the \(2^m+1\) starts \(T,\ldots,J\), two
+agree for \(\min(m,r)\) digits. If \(r>m\), the rule forces each
+subsequent digit to agree by sliding the history one place, until
+\(r\) digits agree. By \eqref{words:equal},
+\(8^r\le h_j-h_i<h_J+1\le(h_0+1)\lambda^J\).
+Complements are irrelevant, removing the factor two of the original
+v4 test.
+\end{proof}
+
+For \(h_0=5{,}545{,}023\) the digits are \(11001010101000\);
+the next height \(28{,}842{,}885\) is \(5\bmod8\).
+With \(T=3,m=1,J=5\), the complement rule fits \([3,12)\)
+and fails on extending to \([3,13)\), precisely as
+\(8^{12}<327{,}428{,}122{,}176=(h_0+1)9^5<8^{13}\) requires.
+
+If a nonzero stencil after collecting coefficients has leading term
+\(c_mE^m\), a constant response would force
+\[
+ c_m b_{i+m}=d-\sum_{j<m}c_j b_{i+j}.
+\]
+Equal histories have equal right sides, so there is a consistent
+rule on observed histories, extendible arbitrarily elsewhere.
+For fixed \(T,m\) the clean interval inequality fails as
+\(U\to\infty\). Thus even in the zero case of
+Proposition~\ref{words:stencil}, no infinite positive walk can have
+an eventually constant response to such a stencil, including any
+\((E-I)^m\). In \code{RamCollatzMemoryV4.lean},
+\code{Escape.no_flat_tail} assumes a separated leading term.
+Fb52 adds \code{Escape.no_rule_sharp}, \code{Escape.clean_interval}
+and \code{Escape.no_flat_tail_any}; the latter allows repeated top
+shifts with nonzero coefficient sum. Completely cancelled higher
+shifts must first be discarded.
+
+For a rule making \(e\) errors at positions \(m\le t<n\), split
+at each error, omitting that digit. Set \(T_0=0\), let \(U_j\)
+be the next error position or \(n\) for the last interval, and
+\(T_{j+1}=U_j+1\). Put \(A=\log_8 9\), \(H=\log_9(h_0+1)\).
+Then \(T_{j+1}<AT_j+A(2^m+H)+1\), also trivially on short
+intervals \(U_j<T_j+2^m\). Summing yields the finite inequality
+\[
+ n+1<\bigl(A(2^m+H)+1\bigr)\frac{A^{e+1}-1}{A-1}.
+\]
+This iteration is the Fb52 paper specialization of Plasma's
+\code{ratio_predictor}, not another Lean certificate. In the local
+Plasma records L15089 concerns factor profiles and L15088, L15090
+concern prediction; these are tier 0 records, distinct from local
+Lean declarations.
+
+\section{Finite cylinders}
+
+At depth \(j\) represent the starts for one prescribed digit prefix by
+\[
+ h_0=s+8^j u,\qquad h_j=v+9^j u.
+\]
+Begin with \(s=v=0\), \(u\in\mathbb Z\). Appending \(d\in\{0,1\}\)
+requires \(u=k+8w\) where \(k=(-v-d)\bmod8\) in \(0,\ldots,7\),
+since \(9^j\equiv1\pmod8\). The new pair is
+\[
+ s'=s+8^j k,\qquad v'=\frac{9(v+9^jk)+d}{8}.
+\]
+Both children exist and use different lifts. Induction gives exactly
+one residue modulo \(8^n\) per word, hence \(2^n\) legal residues
+and fraction \(4^{-n}\). Equivalently, solving backwards gives
+\[
+ h_0\equiv-\sum_{i=0}^{n-1}8^i9^{-i-1}b_i\pmod{8^n},
+\]
+where the powers of nine are units. The density tending to zero
+cannot exclude a single fixed positive start.
+
+Let \(M_n\) be the least \(h_0\ge3\) admitting \(n\) steps.
+For \(n\ge1\) it equals Plasma's \(m_n\) and the wiki quantity
+\(E(n)-1\) in the translated coordinate \(h+1\): neither \(1\)
+nor \(2\) is legal, and the zero class has least positive member
+\(8^n\). To certify a proposed \(M_n=L\), instead initialize
+\(s=v=3,\ u\ge0\). The same lift has \(w\ge0\), and \(s\) is
+always the least represented start. Prune if \(s\ge L\), reject
+the proposed lower bound at any depth-\(n\) leaf with \(s<L\),
+and otherwise require both children to pass. This is exhaustive by
+the disjoint lift. Separately iterate \(L\) to prove attainment.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rr rr rr rr@{}}
+\toprule
+\(n\)&\(M_n\)&\(n\)&\(M_n\)&\(n\)&\(M_n\)&\(n\)&\(M_n\)\\
+\midrule
+1&7&5&1,927&9&198,535&13&5,545,023\\
+2&7&6&3,640&10&2,295,687&14&5,545,023\\
+3&56&7&9,664&11&5,545,023&15&891,711,488\\
+4&56&8&63,608&12&5,545,023&16&891,711,488\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In \code{RamCollatzCylindersV4.lean}, \code{Escape.clear_sound}
+and \code{Escape.certify} justify the kernel evaluations
+\code{Escape.minimum1} through \code{Escape.minimum16}.
+The separate \code{Escape.exact_count} in \code{RamCollatzWordsV4.lean}
+holds for all \(n\). At depth \(16\) the \(65536\) words give
+\(120\) pairs of starts each. Flipping the earlier bit exchanges
+initial agreement and disagreement, yielding \(3{,}932{,}160\) each
+(\code{Escape.pair_totals}). That count is about words. The replay
+of \(48\) shortcut steps per representative and \(7{,}864{,}320\)
+longest agreement or complement comparisons in \code{check_signed.py}
+is a separate computation. Fb52 v4 also cross-checks through depth
+\(46\) by splitting the modular sum into two halves, sorting the
+second list and testing the smallest positive sum on either side of
+modular wraparound (\code{l4_minima.py}). This is finite evidence.
+
+The all-zero construction ensures existence for every depth, and
+truncation makes \(M_n\) nondecreasing. If bounded, a fixed start
+occurs for unbounded depths, and determinism makes its paths
+compatible. Conversely an infinite walk bounds every minimum. Hence
+\(\mathcal E\) is equivalent to \(M_n\to\infty\).
+Fb52 adds \code{Escape.minimum_exists}, \code{Escape.minimum_unique},
+\code{Escape.minimum_mono} and \code{Escape.escape_iff_minima};
+the original v4 finite certificates alone do not assert this limit.
+
+\section{The larger no-fall question}
+
+The link back to signed words is an inequality on every factor, not
+just on complete blocks. A factor of length \(l\) containing \(z\)
+zeros has score \(l(1-\alpha)-z\). With at most one zero this is
+at least \(-\alpha\). Otherwise its extreme zeros occupy blocks
+\(z-1\) apart, each zero in position two or three. Hence
+\(l\ge3z-3\) and
+\[
+ s\ge z(2-3\alpha)-3(1-\alpha)\ge1-3\alpha>-1 ,
+\]
+with overall minimum only at \(z=2,l=3\), that is, \(010\).
+No two-block word has a fall.
+
+For a general one-sided word with no fall, cut at each new record
+high of the prefix score, starting at zero. The argument of
+Proposition~\ref{words:records} gives consecutive \(f_i\)'s and,
+if there is a last record, a prefix of the floor word of slope
+\(\alpha\) afterwards. Conversely those conditions keep each score
+less than one below the running maximum and preclude every fall.
+
+For an infinite positive integer orbit with no fall,
+\eqref{words:normalized} gives \(T^v x>T^u x/3\) for \(u<v\).
+A periodic tail is impossible since repeating a positive cycle's
+negative lap score eventually gives a fall. The orbit is therefore
+unbounded, and the preceding inequality forces \(T^t x\to\infty\).
+A last record at \(\tau\) would give a mechanical tail with
+\(T^{\tau+t}x<T^\tau x+t\) for \(t>0\), by \eqref{words:normalized}
+and \(-1<s_t<0\) relative to \(\tau\). Among \(r+2\) consecutive
+starts from \(\tau\) two would share \(r\) letters, forcing
+\(2^r<T^\tau x+r+2\) for every \(r\), impossible. Thus the word
+would be an infinite product of completed crossing tiles.
+
+Fb52 v4, \code{l4_nofall.py}, checks all \(510\) nonempty products
+through eight blocks. Its separate residue search for unrestricted
+no-fall prefixes gives the least positive shortcut starts \(4591\)
+at length \(30\), \(557127\) at \(48\), and \(62{,}847{,}285{,}339\)
+at \(101\); no start below \(2^{36}\) passes at \(102\).
+For comparison the restricted odd-endpoint starts at \(30,48\)
+are \(2M_{10}-5=4{,}591{,}369\) and
+\(2M_{16}-5=1{,}783{,}422{,}971\).
+
+\status{Limit of the obstruction.}
+For \(2h'=3h+b\) both residues are legal and every positive start
+continues forever despite the analogous divisibilities. Even at
+\(9/8\), allowing all eight digits in \(8M'=9M-D\),
+\(D=M\bmod8\), gives \(M'=M+\lfloor M/8\rfloor\), growing forever
+from \(8\) while retaining the agreement test. Restricting at time
+\(t\) to the two digits \(\beta_t,\beta_t+1\), with \(\beta_t\)
+the largest even integer at most that orbit's digit, keeps this
+orbit and one residue per binary word. But subtracting two shifted
+recurrences for the binary codes leaves the extra difference of
+the two \(\beta\)'s. The homogeneous comparison has been lost.
+These controls separate the use of a fixed alphabet from simple
+residue counting. Excluding every positive no-fall word would imply
+\(\mathcal E\); excluding all divergent orbits (Plasma L529,
+split into L527 and L528) would imply both. Neither the larger
+no-fall question nor the two-block question L9960 is settled here.

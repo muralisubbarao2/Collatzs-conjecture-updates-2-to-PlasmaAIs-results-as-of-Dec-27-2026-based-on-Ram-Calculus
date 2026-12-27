@@ -1,0 +1,26 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+
+Statement 762ab06c60120e90f07bb6c83c1bc0d14307b3742721f4191f832b3fd9942c76
+
+Fidelity a9ce70b8bb4ae4ab406ba94b9758eed2a3a864ba7fe9603492aa2d0268b4f9bf
+
+Proof aa0c2f360912666ea68239de53448dfdd1e63db1a140bcca07c47a960a08f9ba
+
+Statement 61c3437c7053b29c4a5243263a05f6cfeb62b21ee6bb5c3bfb1415fa2f717159
+
+Fidelity c3715424ebd3fb8ef523b5c82f9f0c01ac26e26e28cff365b908c96a94cf8611
+
+Proof 77d31d6613eee6cfd989f15fa35c22b7d2e568b5fc6924adb243e2a591412eae
+
+def Collatz.RamTwoBlock.statement : Prop :=
+Collatz.RamTwoBlock.originalToHeights ∧ Collatz.RamTwoBlock.heightsToShifted
+'Collatz.RamTwoBlock.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.RamTwoBlock.long' depends on axioms: [propext, Quot.sound]
+def Collatz.RamSignedBox.statement : Prop :=
+∀ (x : Int) (P : Nat),
+  Collatz.RamSignedBox.Closed x P ↔ 0 < P ∧ ∃ a, a ∈ Collatz.RamSignedBox.table ∧ x ∈ a.nodes ∧ a.len ∣ P
+'Collatz.RamSignedBox.claim' depends on axioms: [propext, Quot.sound]
+'Collatz.RamSignedBox.first_iff' depends on axioms: [propext, Quot.sound]
+'Collatz.RamSignedBox.cyclic_iff' depends on axioms: [propext, Quot.sound]
+
+PASS: statement, scope pins, and classification; standalone, not the upstream gate.
