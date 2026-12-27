@@ -5,6 +5,9 @@ A comprehensive technical report as well as supporting material including Lean f
 Ram Calculus theory which is described in part on www.integralresearch.net. The results here were prepared with the assistance of OpenAI's GPT 6.3 Astra at Extra High effort level.
 The results here have not been reviewed or verified by any human expert as of 12/27/2026, but Lean formalization code generated and verified by GPT 6.3 Astra are provided to facilitate verification.
 
+The pdf and latex files posted here provide a comprehensive description of the results. 
+The zip file posted here includes all the material including the Lean source code provided by GPT 6.3.
+
 Results to use directly. A mixed collection of same-side Christoffel blocks with a common
 rounding direction cannot encode an integral return. There are quantitative lower bounds for
 the reduced denominator of a rational return, and an exact classification of closed walks in a
